@@ -5,7 +5,7 @@
 // IT: Evita ostacoli. Va avanti; quando il sensore a ultrasuoni vede qualcosa a meno di 20 cm,
 //     si ferma, torna indietro e gira senza toccare l'ostacolo.
 //
-// Ports / 端口 / Porte: B = left motor 左马达 motore sinistro, C = right motor 右马达 motore destro,
+// Ports / 端口 / Porte: B = left motor 左电机 motore sinistro, C = right motor 右电机 motore destro,
 //                       2 = ultrasonic 超声波 ultrasuoni
 
 brick.showString("Press centre button", 1)

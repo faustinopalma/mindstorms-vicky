@@ -5,7 +5,7 @@
 // IT: Battimano per partire e fermarsi. Un battito forte fa partire il robot, il successivo lo ferma.
 //     Se il robot reagisce anche a chi parla, alza il numero 60; se non sente il battito, abbassalo.
 //
-// Ports / 端口 / Porte: B = left motor 左马达 motore sinistro, C = right motor 右马达 motore destro, 4 = sound 声音 suono
+// Ports / 端口 / Porte: B = left motor 左电机 motore sinistro, C = right motor 右电机 motore destro, 4 = sound 声音 suono
 
 let running = false
 brick.showString("Clap!", 1)

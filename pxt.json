@@ -1,7 +1,7 @@
 {
     "name": "nxt-ultrasonic",
-    "version": "1.0.1",
-    "description": "NXT Ultrasonic Sensor blocks for BrickCode / MakeCode EV3; also loads the NXT touch, light and sound sensor extensions",
+    "version": "1.0.2",
+    "description": "NXT 超声波传感器积木 / NXT Ultrasonic Sensor blocks for BrickCode (EV3); also loads the NXT touch, light and sound sensor extensions",
     "license": "MIT",
     "dependencies": {
         "core": "*",

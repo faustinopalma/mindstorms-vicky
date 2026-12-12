@@ -1,8 +1,8 @@
 // EN: Bumper robot. Drives forward; when the touch sensor hits something, it beeps, backs up and turns.
 // 中文：碰撞机器人。机器人向前走；触碰传感器碰到东西时，它会发出提示音，后退并转弯。
-// IT: Robot paraurti. Va avanti; quando il sensore di tocco urta qualcosa, emette un suono, torna indietro e gira.
+// IT: Robot paraurti. Va avanti; quando il sensore di contatto urta qualcosa, emette un suono, torna indietro e gira.
 //
-// Ports / 端口 / Porte: B = left motor 左马达 motore sinistro, C = right motor 右马达 motore destro, 3 = touch 触碰 tocco
+// Ports / 端口 / Porte: B = left motor 左电机 motore sinistro, C = right motor 右电机 motore destro, 3 = touch 触碰 contatto
 
 sensors.nxtTouch3.onEvent(ButtonEvent.Pressed, function () {
     music.playTone(880, 200)

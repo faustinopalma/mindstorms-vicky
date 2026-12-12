@@ -5,7 +5,7 @@
 // IT: Pannello sensori. Mostra sullo schermo il valore di ogni sensore. Serve a controllare i cavi e a trovare
 //     i numeri per i propri programmi (per esempio il valore della luce sul bianco e sul nero).
 //
-// Ports / 端口 / Porte: 1 = light 光 luce, 2 = ultrasonic 超声波 ultrasuoni, 3 = touch 触碰 tocco, 4 = sound 声音 suono
+// Ports / 端口 / Porte: 1 = light 光线 luce, 2 = ultrasonic 超声波 ultrasuoni, 3 = touch 触碰 contatto, 4 = sound 声音 suono
 
 forever(function () {
     brick.showValue("light", sensors.nxtLight1.light(NXTLightIntensityMode.Reflected), 1)

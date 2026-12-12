@@ -7,7 +7,7 @@
 //     Prima avvia il pannello sensori (02) e annota il valore della luce sul bianco e sul nero;
 //     metti in "target" il numero a metà tra i due.
 //
-// Ports / 端口 / Porte: B = left motor 左马达 motore sinistro, C = right motor 右马达 motore destro, 1 = light 光 luce
+// Ports / 端口 / Porte: B = left motor 左电机 motore sinistro, C = right motor 右电机 motore destro, 1 = light 光线 luce
 
 let target = 45
 let error = 0

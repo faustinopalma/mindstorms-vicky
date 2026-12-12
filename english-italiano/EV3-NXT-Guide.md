@@ -1,6 +1,6 @@
 # LEGO MINDSTORMS EV3 brick with NXT motors and sensors – User guide
 
-![The EV3 brick, an NXT motor and the four NXT sensors](images/kit-overview.png)
+![The EV3 brick, an NXT motor and the four NXT sensors](../guide/images/kit-overview.png)
 
 This guide covers the parts of the kit: one **EV3 brick** (the computer) and six **NXT** devices from the previous MINDSTORMS generation. It explains how each part works, how to connect it, how to test it without writing code, and how to program it.
 
@@ -25,12 +25,12 @@ This guide covers the parts of the kit: one **EV3 brick** (the computer) and six
 
 | Image | Device | LEGO part no. | What it does |
 |---|---|---|---|
-| ![](images/ev3-brick.png) | EV3 Intelligent Brick | 45500 | The robot's computer: runs programs, reads sensors, drives motors |
-| ![](images/nxt-motor.png) | NXT Interactive Servo Motor (×4) | 9842 | Turns wheels, arms and grippers; measures how far it has turned |
-| ![](images/nxt-touch.png) | NXT Touch Sensor | 9843 | A button: pressed or released |
-| ![](images/nxt-light.png) | NXT Light Sensor | 9844 | Measures brightness (light or dark surface, room light) |
-| ![](images/nxt-sound.png) | NXT Sound Sensor | 9845 | Measures how loud the surroundings are |
-| ![](images/nxt-ultrasonic.png) | NXT Ultrasonic Sensor | 9846 | Measures the distance to an object, like a bat |
+| ![](../guide/images/ev3-brick.png) | EV3 Intelligent Brick | 45500 | The robot's computer: runs programs, reads sensors, drives motors |
+| ![](../guide/images/nxt-motor.png) | NXT Interactive Servo Motor (×4) | 9842 | Turns wheels, arms and grippers; measures how far it has turned |
+| ![](../guide/images/nxt-touch.png) | NXT Touch Sensor | 9843 | A button: pressed or released |
+| ![](../guide/images/nxt-light.png) | NXT Light Sensor | 9844 | Measures brightness (light or dark surface, room light) |
+| ![](../guide/images/nxt-sound.png) | NXT Sound Sensor | 9845 | Measures how loud the surroundings are |
+| ![](../guide/images/nxt-ultrasonic.png) | NXT Ultrasonic Sensor | 9846 | Measures the distance to an object, like a bat |
 
 **NXT and EV3 together.** All NXT motors and these four NXT sensors work on the EV3 brick, using the same cables. The EV3 brick recognises them automatically.
 
@@ -38,7 +38,7 @@ This guide covers the parts of the kit: one **EV3 brick** (the computer) and six
 
 ## 2. The EV3 brick
 
-![EV3 brick](images/ev3-brick.png)
+![EV3 brick](../guide/images/ev3-brick.png)
 
 ### What is inside
 
@@ -95,7 +95,7 @@ The four tabs at the top of the screen are:
 - The plugs have an off-centre clip and fit only one way. Push until you hear a click; press the clip to remove.
 - Old NXT cables and new EV3 cables are interchangeable.
 
-A port layout that works for most robots, and that the examples in this guide use:
+A port layout that works for most robots, and that this guide and the [examples](../examples/) use:
 
 | Port | Device |
 |---|---|
@@ -103,16 +103,16 @@ A port layout that works for most robots, and that the examples in this guide us
 | C | Right drive motor |
 | A | Extra motor (arm, gripper) |
 | D | Extra motor |
-| 1 | Touch sensor |
-| 2 | Sound sensor |
-| 3 | Light sensor |
-| 4 | Ultrasonic sensor |
+| 1 | Light sensor |
+| 2 | Ultrasonic sensor |
+| 3 | Touch sensor |
+| 4 | Sound sensor |
 
 ---
 
 ## 4. NXT servo motors (×4)
 
-![NXT motor](images/nxt-motor.png)
+![NXT motor](../guide/images/nxt-motor.png)
 
 ### How it works
 
@@ -138,7 +138,7 @@ Inside the white case there is a small electric motor and a chain of gears that 
 
 ## 5. Touch sensor
 
-![Touch sensor](images/nxt-touch.png)
+![Touch sensor](../guide/images/nxt-touch.png)
 
 ### How it works
 
@@ -163,7 +163,7 @@ A beam or axle in the orange cross makes the sensitive area larger.
 
 ## 6. Light sensor
 
-![Light sensor](images/nxt-light.png)
+![Light sensor](../guide/images/nxt-light.png)
 
 ### How it works
 
@@ -191,7 +191,7 @@ A white surface reflects a lot of light; a black surface reflects little. The br
 
 ## 7. Sound sensor
 
-![Sound sensor](images/nxt-sound.png)
+![Sound sensor](../guide/images/nxt-sound.png)
 
 ### How it works
 
@@ -223,7 +223,7 @@ Approximate values:
 
 ## 8. Ultrasonic sensor (distance)
 
-![Ultrasonic sensor](images/nxt-ultrasonic.png)
+![Ultrasonic sensor](../guide/images/nxt-ultrasonic.png)
 
 ### How it works
 
@@ -283,9 +283,10 @@ LEGO no longer maintains its EV3 programming apps. Two free tools are recommende
 | NXT touch | ✅ | ✅ |
 | NXT light | ✅ | ✅ |
 | NXT sound | ✅ | ✅ |
-| NXT ultrasonic | ❌ (supports only the EV3 ultrasonic sensor) | ✅ |
+| NXT ultrasonic | ✅ with the *mindstorms-vicky* extension (see 10.1) | ✅ |
+| Languages | Interface and blocks in many languages, including Chinese and Italian | English commands |
 
-**Suggested path:** start with BrickCode for motors, touch, light and sound. Move to Pybricks for projects with the ultrasonic sensor.
+**Suggested path:** start with BrickCode, which covers every device in this kit. Move to Pybricks later to learn Python.
 
 ### 10.1 BrickCode (blocks in the browser)
 
@@ -293,27 +294,36 @@ BrickCode is the community-maintained version of Microsoft MakeCode for EV3.
 
 **Requirement:** brick firmware **1.10E** or newer. Check it under **Settings → Brick Info**. If it is older, update it with LEGO's EV3 firmware updater (EV3 Device Manager or the EV3 Lab app, if available).
 
-1. Open [brickcode.org](https://brickcode.org) in Edge or Chrome and click **New Project**.
-2. Add the NXT sensor blocks: **gear icon → Extensions**, search for **nxt** and add *nxt-touch-sensor*, *nxt-light-sensor* and *nxt-sound-sensor*.
-3. Build the program by dragging blocks. The simulator on the left shows what will happen.
-4. Click **Download**:
-   - **USB:** connect the brick with the mini-USB cable. It appears on the computer as a drive called **EV3**. Save or copy the downloaded `.uf2` file onto it.
-   - **Bluetooth:** pair the brick first, then choose Bluetooth in the download window.
-5. On the brick, open **File Navigation**, select the program and press the centre button.
+1. Open [brickcode.org](https://brickcode.org) in Edge or Chrome and click **New Project**. To change the language, use **gear icon → Language** (for example 简体中文 or Italiano).
+2. Add the extension for this kit, once per project:
+   - **gear icon → Extensions**;
+   - paste `https://github.com/faustinopalma/mindstorms-vicky` in the search box and press Enter;
+   - click the **nxt-ultrasonic** card.
+
+   The extension adds the NXT ultrasonic sensor blocks and also loads the NXT touch, light and sound sensor blocks. They all appear under **Sensors**, in the **NXT** group.
+3. Build the program by dragging blocks. The simulator on the left shows what will happen; drag the slider under a sensor to change its value.
+4. Click **Download** and save the `.uf2` file.
+5. Connect the brick with the mini-USB cable. It appears on the computer as a drive called **EV3**. Copy the `.uf2` file onto it. The drive disappears for a moment and **the program starts by itself** when the copy is complete.
+6. To run the program again later: on the brick open **File Navigation → BrkProg_SAVE**, select the program and press the centre button. Press **Back** to stop it.
 
 Useful blocks:
 
 | Category | Block | Use |
 |---|---|---|
-| Brick | `on button enter pressed` | Start actions with a brick button |
-| Brick | `show string` / `show value` | Write on the screen |
-| Motors | `run large motor B at 50 %` | Start a motor |
-| Motors | `tank motors B+C 50 % 50 %` | Drive with two motors |
+| Brick | `pause until button enter pressed` | Wait for the centre button |
+| Brick | `show string` / `show value` | Write on the screen (use English text: the brick screen shows Latin letters only) |
+| Motors | `run large motor A at 50 %` | Start a motor |
+| Motors | `tank motors large motors B+C 50 % 50 %` | Drive with two motors |
 | Motors | `stop all motors` | Stop everything |
-| Sensors | `pause until nxt touch sensor 1 pressed` | Wait for the button |
-| Sensors | `nxt light sensor 3 reflected light` | Read the light value (0–100) |
-| Sensors | `nxt sound sensor 2 sound level dBA` | Read the sound level (0–100) |
-| Music | `play sound effect` / `play tone` | Make sounds |
+| Sensors | `pause until nxt touch sensor 3 pressed` | Wait for the touch sensor |
+| Sensors | `nxt light sensor 1 reflected light` | Read the light value (0–100) |
+| Sensors | `nxt sound sensor 4 sound level dBA` | Read the sound level (0–100) |
+| Sensors | `nxt ultrasonic 2 distance` | Read the distance in cm (0–255) |
+| Sensors | `on nxt ultrasonic 2 object near` | Run blocks when something comes closer than the threshold |
+| Sensors | `set nxt ultrasonic 2 object near to 20` | Change the threshold (cm) |
+| Music | `play tone` / `play sound effect` | Make sounds |
+
+**Ready-made examples.** The [examples](../examples/) folder has seven complete programs, from a motor check to a line follower, with comments in English, Chinese and Italian. To use one: create a project, add the extension (step 2), switch to **JavaScript** at the top, replace the code with the example's code, then switch back to **Blocks**.
 
 ### 10.2 Pybricks EV3 MicroPython (Python)
 
@@ -355,10 +365,10 @@ left_motor = Motor(Port.B)
 right_motor = Motor(Port.C)
 arm_motor = Motor(Port.A)
 
-touch = TouchSensor(Port.S1)
-sound = SoundSensor(Port.S2)
-light = LightSensor(Port.S3)
-distance = UltrasonicSensor(Port.S4)
+touch = TouchSensor(Port.S3)
+sound = SoundSensor(Port.S4)
+light = LightSensor(Port.S1)
+distance = UltrasonicSensor(Port.S2)
 
 # Measure your wheels and the distance between them (in mm) and update these numbers
 robot = DriveBase(left_motor, right_motor, wheel_diameter=56, axle_track=115)
@@ -391,6 +401,8 @@ Main commands:
 
 All projects assume the port layout in [section 3](#3-connecting-motors-and-sensors) and a simple two-wheeled vehicle (motors on B and C). The LEGO building instructions for the "Robot Educator" base, or any vehicle with two driven wheels and a caster or skid at the back, are suitable.
 
+The [examples](../examples/) folder contains BrickCode programs for the same ideas (clap start, line follower, obstacle avoider, bumper), ready to paste.
+
 ### Project 1 – Start with a button (touch, BrickCode)
 
 The robot waits for the touch sensor, drives forward for 2 seconds and plays a sound.
@@ -400,27 +412,28 @@ Blocks:
 ```
 on start
     show string "Press the button" at line 1
-    pause until nxt touch sensor 1 pressed
-    tank motors B+C 50 % 50 %
+    pause until nxt touch sensor 3 pressed
+    tank motors large motors B+C 50 % 50 %
     pause 2000 ms
     stop all motors
-    play sound effect "Fanfare"
+    play sound effect expressions fanfare until done
 ```
 
 ### Project 2 – Clap to go, clap to stop (sound, BrickCode)
 
 ```
-on start
-    forever
-        pause until (nxt sound sensor 2 sound level dBA) > 40
-        tank motors B+C 40 % 40 %
+forever
+    if (nxt sound sensor 4 sound level dB) > 60 then
+        set running to (not running)
+        if running then
+            tank motors large motors B+C 50 % 50 %
+        else
+            stop large motors B+C
         pause 500 ms
-        pause until (nxt sound sensor 2 sound level dBA) > 40
-        stop all motors
-        pause 500 ms
+    pause 10 ms
 ```
 
-The 500 ms pauses prevent the same clap from being counted twice.
+The 500 ms pause prevents the same clap from being counted twice. Full program: [05-clap-start.ts](../examples/05-clap-start.ts).
 
 ### Project 3 – Follow a black line (light, Python)
 
@@ -487,7 +500,9 @@ while True:
 | The robot turns when it should go straight | One motor mounted the other way; wheels of different size; tyres slipping |
 | The ultrasonic sensor always shows 255 cm | Nothing within range, or the object is soft or at an angle |
 | Light sensor values change from day to day | Room light changes: measure black and white again |
-| BrickCode cannot download | Firmware older than 1.10E; try USB instead of Bluetooth |
+| BrickCode cannot download | Firmware older than 1.10E (update it with [Update-EV3-Firmware.ps1](../tools/Update-EV3-Firmware.ps1) or EV3 Lab); use the USB cable |
+| BrickCode: no NXT blocks under Sensors | Add the extension again (section 10.1, step 2); each project needs it |
+| BrickCode: the program does not start | It starts by itself after the copy; to restart it use **File Navigation → BrkProg_SAVE** |
 | Pybricks: VS Code cannot find the brick | Brick started from the microSD card? USB cable connected? Wait until start-up has finished |
 | The brick is frozen | Hold **Back**, then also hold **Centre + Left**; when the screen goes blank release **Back**; release **Centre + Left** when "Starting" appears |
 
@@ -506,5 +521,6 @@ while True:
 - Pybricks EV3 MicroPython installation: <https://pybricks.com/ev3-micropython/startinstall.html>
 - BrickCode (pxt-ev3) v1.6.0 release notes, NXT sensor support: <https://forum.makecode.com/t/brickcode-pxt-ev3-v1-6-0-released/46912>
 - BrickCode source code: <https://github.com/THEb0nny/pxt-ev3>
+- Kit project with the NXT ultrasonic extension and examples: <https://github.com/faustinopalma/mindstorms-vicky>
 
 Images: device renders from the Pybricks documentation (<https://github.com/pybricks/pybricks-api>), MIT licence, © The Pybricks Authors. LEGO® and MINDSTORMS® are trademarks of the LEGO Group.
