@@ -1,0 +1,7 @@
+*.HEIC
+*.heic
+node_modules/
+built/
+pxt_modules/
+.venv/
+*.uf2

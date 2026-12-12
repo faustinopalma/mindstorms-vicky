@@ -1,0 +1,14 @@
+{
+  "sensors.NXTUltrasonicSensor.distance": "Distanza misurata dal sensore a ultrasuoni NXT, in centimetri (255 se davanti non c'è nulla)",
+  "sensors.NXTUltrasonicSensor.onEvent": "Esegue il codice quando un oggetto è vicino o viene rilevato",
+  "sensors.NXTUltrasonicSensor.onEvent|param|event": "la condizione da controllare",
+  "sensors.NXTUltrasonicSensor.onEvent|param|handler": "il codice da eseguire",
+  "sensors.NXTUltrasonicSensor.pauseUntil": "Attende che si verifichi l'evento",
+  "sensors.NXTUltrasonicSensor.pauseUntil|param|event": "la condizione da attendere",
+  "sensors.NXTUltrasonicSensor.port": "Numero della porta (1-4) a cui è collegato il sensore",
+  "sensors.NXTUltrasonicSensor.setThreshold": "Imposta una soglia",
+  "sensors.NXTUltrasonicSensor.setThreshold|param|condition": "la condizione \"vicino\" o \"rilevato\"",
+  "sensors.NXTUltrasonicSensor.setThreshold|param|value": "la soglia in centimetri",
+  "sensors.NXTUltrasonicSensor.threshold": "Legge il valore di soglia",
+  "sensors.NXTUltrasonicSensor.threshold|param|condition": "la condizione \"vicino\" o \"rilevato\""
+}

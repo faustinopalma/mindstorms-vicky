@@ -1,0 +1,11 @@
+{
+  "NXTUltrasonicSensorEvent.ObjectDetected|block": "oggetto rilevato",
+  "NXTUltrasonicSensorEvent.ObjectNear|block": "oggetto vicino",
+  "sensors.NXTUltrasonicSensor.distance|block": "**ultrasuoni NXT** %this|distanza",
+  "sensors.NXTUltrasonicSensor.onEvent|block": "quando **ultrasuoni NXT** %this|%event",
+  "sensors.NXTUltrasonicSensor.pauseUntil|block": "attendi finché **ultrasuoni NXT** %this| %event",
+  "sensors.NXTUltrasonicSensor.setThreshold|block": "imposta **ultrasuoni NXT** %this|%condition|a %value",
+  "sensors.NXTUltrasonicSensor.threshold|block": "**ultrasuoni NXT** %this|%condition",
+  "{id:group}Ultrasonic Sensor": "Sensore a ultrasuoni",
+  "{id:subcategory}NXT": "NXT"
+}

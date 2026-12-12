@@ -1,0 +1,11 @@
+{
+  "NXTUltrasonicSensorEvent.ObjectDetected|block": "检测到物体",
+  "NXTUltrasonicSensorEvent.ObjectNear|block": "物体靠近",
+  "sensors.NXTUltrasonicSensor.distance|block": "**NXT 超声波** %this|距离",
+  "sensors.NXTUltrasonicSensor.onEvent|block": "当 **NXT 超声波** %this|%event 时",
+  "sensors.NXTUltrasonicSensor.pauseUntil|block": "暂停直到 **NXT 超声波** %this| %event",
+  "sensors.NXTUltrasonicSensor.setThreshold|block": "设置 **NXT 超声波** %this|%condition|为 %value",
+  "sensors.NXTUltrasonicSensor.threshold|block": "**NXT 超声波** %this|%condition",
+  "{id:group}Ultrasonic Sensor": "超声波传感器",
+  "{id:subcategory}NXT": "NXT"
+}

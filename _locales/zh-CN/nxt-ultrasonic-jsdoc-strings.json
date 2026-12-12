@@ -1,0 +1,14 @@
+{
+  "sensors.NXTUltrasonicSensor.distance": "读取 NXT 超声波传感器测得的距离（厘米）；前方没有物体时为 255",
+  "sensors.NXTUltrasonicSensor.onEvent": "当物体靠近或被检测到时运行代码",
+  "sensors.NXTUltrasonicSensor.onEvent|param|event": "要监测的情况",
+  "sensors.NXTUltrasonicSensor.onEvent|param|handler": "检测到时运行的代码",
+  "sensors.NXTUltrasonicSensor.pauseUntil": "等待直到事件发生",
+  "sensors.NXTUltrasonicSensor.pauseUntil|param|event": "要等待的情况",
+  "sensors.NXTUltrasonicSensor.port": "传感器所连接的端口号（1-4）",
+  "sensors.NXTUltrasonicSensor.setThreshold": "设置阈值",
+  "sensors.NXTUltrasonicSensor.setThreshold|param|condition": "“靠近”或“检测到”条件",
+  "sensors.NXTUltrasonicSensor.setThreshold|param|value": "阈值（厘米）",
+  "sensors.NXTUltrasonicSensor.threshold": "读取阈值",
+  "sensors.NXTUltrasonicSensor.threshold|param|condition": "“靠近”或“检测到”条件"
+}
