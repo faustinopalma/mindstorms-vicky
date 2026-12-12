@@ -13,6 +13,7 @@
     <a class="brand" href="../index.html"><img src="../../assets/img/ev3-brick.png" alt=""><span>Il kit robot di Vicky</span></a>
     <nav class="menu">
       <a href="../index.html">Home</a>
+      <a href="../learn/index.html">Impara</a>
       <a href="../guide.html">Guida</a>
       <a class="active" href="../index.html#projects">Progetti</a>
       <a href="../index.html#print">Da stampare</a>
@@ -33,6 +34,13 @@
 </div>
 <h2>Come si usa</h2>
 <ol class="steps"><li>In BrickCode crea un progetto e aggiungi l'estensione <code>https://github.com/faustinopalma/mindstorms-vicky</code>.</li><li>Fai clic su <strong>JavaScript</strong> in alto e cancella il codice presente.</li><li>Fai clic su <strong>Copia codice</strong> e incolla in BrickCode.</li><li>Torna a <strong>Blocchi</strong>, prova nel simulatore e poi fai <strong>Download</strong> sul mattoncino.</li></ol>
+<h2>Lezioni da fare prima</h2>
+<p class="chip-links"><a class="lesson-chip" href="../learn/01-hello.html">Lezione 1 · Ciao, Vicky!</a><a class="lesson-chip" href="../learn/03-motor.html">Lezione 3 · Fai girare un motore</a><a class="lesson-chip" href="../learn/07-touch.html">Lezione 7 · Aspetta un tocco</a></p>
+<h2>Come funziona il programma</h2>
+<div class="flow-wrap"><svg class="flow" viewBox="0 0 190 474" width="247" height="616" role="img" style="font-family:&quot;Segoe UI&quot;, &quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Noto Sans SC&quot;, sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah100" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a6573"/></marker></defs><rect x="48.6" y="12.0" width="93.1" height="33" rx="16.5" fill="#009FE3" stroke="#1d2733" stroke-opacity="0.25" stroke-width="2"/><text x="95.1" y="34.0" fill="#fff" font-size="14" font-weight="bold" text-anchor="middle">on start</text><polyline points="95.1,45.0 95.1,67.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah100)"/><rect x="12.0" y="67.0" width="166.2" height="31" rx="8" fill="#68C3E2"/><text x="95.1" y="87.0" fill="#1d2733" font-size="13" font-weight="normal" text-anchor="middle">Schermo: premi ENTER</text><polyline points="95.1,98.0 95.1,120.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah100)"/><rect x="35.5" y="120.0" width="119.2" height="31" rx="8" fill="#68C3E2"/><text x="95.1" y="140.0" fill="#1d2733" font-size="13" font-weight="normal" text-anchor="middle">Aspetta ENTER</text><polyline points="95.1,151.0 95.1,173.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah100)"/><rect x="31.6" y="173.0" width="126.9" height="31" rx="8" fill="#00852B"/><text x="95.1" y="193.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">Motore A: 1 giro</text><polyline points="95.1,204.0 95.1,226.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah100)"/><rect x="31.6" y="226.0" width="126.9" height="31" rx="8" fill="#00852B"/><text x="95.1" y="246.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">Motore B: 1 giro</text><polyline points="95.1,257.0 95.1,279.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah100)"/><rect x="31.6" y="279.0" width="126.9" height="31" rx="8" fill="#00852B"/><text x="95.1" y="299.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">Motore C: 1 giro</text><polyline points="95.1,310.0 95.1,332.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah100)"/><rect x="31.6" y="332.0" width="126.9" height="31" rx="8" fill="#00852B"/><text x="95.1" y="352.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">Motore D: 1 giro</text><polyline points="95.1,363.0 95.1,385.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah100)"/><rect x="37.6" y="385.0" width="114.9" height="31" rx="8" fill="#68C3E2"/><text x="95.1" y="405.0" fill="#1d2733" font-size="13" font-weight="normal" text-anchor="middle">Schermo: Done</text><polyline points="95.1,416.0 95.1,438.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah100)"/><rect x="69.6" y="438.0" width="51.1" height="24" rx="12" fill="#fff" stroke="#5a6573" stroke-width="2"/><text x="95.1" y="454.0" fill="#5a6573" font-size="12" font-weight="bold" text-anchor="middle">fine</text></svg></div>
+<h2>Il programma a blocchi</h2>
+<div class="blocks-wrap"><a class="blk-link" href="../../assets/blocks/en/p01.png"><img class="blk blk-big" src="../../assets/blocks/en/p01.png" width="375" height="439" alt="" loading="lazy"></a></div>
+<details class="code-block"><summary>Mostra il codice JavaScript (da copiare)</summary>
 <div class="code-head"><h2>Programma · 01-motor-check.ts</h2>
 <button class="button copy" data-copied="Copiato">Copia codice</button>
 <a class="button" href="https://github.com/faustinopalma/mindstorms-vicky/blob/main/examples/01-motor-check.ts">Apri su GitHub</a></div>
@@ -53,6 +61,7 @@ brick.showLargeString(&quot;Motor D&quot;, 4)
 motors.largeD.run(40, 1, MoveUnit.Rotations)
 brick.showLargeString(&quot;Done&quot;, 4)
 </code></pre>
+</details>
 <nav class="pager"><span></span><a href="02-sensor-dashboard.html">02 Esploratore del mattoncino →</a></nav>
 </article>
 </main>

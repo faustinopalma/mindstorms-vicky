@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 4 · Make the robot drive – Vicky&#x27;s robot kit</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="../../assets/img/ev3-brick.png">
+</head>
+<body class="lang-en">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../index.html"><img src="../../assets/img/ev3-brick.png" alt=""><span>Vicky's robot kit</span></a>
+    <nav class="menu">
+      <a href="../index.html">Home</a>
+      <a class="active" href="index.html">Learn</a>
+      <a href="../guide.html">Guide</a>
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#print">Print</a>
+    </nav>
+    <nav class="langs"><a href="../../learn/04-drive.html" lang="zh-CN">中文</a><a class="current" href="04-drive.html" lang="en">English</a><a href="../../it/learn/04-drive.html" lang="it">Italiano</a></nav>
+  </div>
+</header>
+<main>
+<article class="wrap lesson">
+<p class="crumbs"><a href="index.html">← All lessons</a></p>
+<h1><span class="lesson-num">4</span> Make the robot drive <span class="badge sim">Works in the simulator</span></h1>
+<p class="lead"><strong>Goal:</strong> Use two wheels to drive forward, backward and turn.</p>
+<div class="callout"><h3>Set-up</h3><p>Build a small car: left wheel motor on <strong>B</strong>, right wheel motor on <strong>C</strong>.</p></div>
+<div class="keep"><h2>New blocks</h2><div class="newblocks"><div class="newblock"><div class="newblock-img"><img class="blk" src="../../assets/blocks/en/b-tank.png" width="677" height="58" alt="" loading="lazy"></div><div><p class="newblock-cat"><span class="cat" style="background:#00852B;color:#fff">Motors</span></p><p>Drives two wheels together: the first number is the left wheel (B), the second the right wheel (C).</p></div></div></div></div>
+<div class="keep"><h2>The program in blocks</h2><div class="program"><div class="program-flow"><h3>How the program works</h3><svg class="flow" viewBox="0 0 193 315" width="251" height="410" role="img" style="font-family:&quot;Segoe UI&quot;, &quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Noto Sans SC&quot;, sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah48" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a6573"/></marker></defs><rect x="50.2" y="12.0" width="93.1" height="33" rx="16.5" fill="#009FE3" stroke="#1d2733" stroke-opacity="0.25" stroke-width="2"/><text x="96.7" y="34.0" fill="#fff" font-size="14" font-weight="bold" text-anchor="middle">on start</text><polyline points="96.7,45.0 96.7,67.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah48)"/><rect x="31.4" y="67.0" width="130.6" height="31" rx="8" fill="#00852B"/><text x="96.7" y="87.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">Brake on for B+C</text><polyline points="96.7,98.0 96.7,120.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah48)"/><rect x="32.2" y="120.0" width="128.9" height="31" rx="8" fill="#00852B"/><text x="96.7" y="140.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">Forward 2 turns</text><polyline points="96.7,151.0 96.7,173.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah48)"/><rect x="12.0" y="173.0" width="169.4" height="31" rx="8" fill="#00852B"/><text x="96.7" y="193.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">Spin on the spot 1 turn</text><polyline points="96.7,204.0 96.7,226.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah48)"/><rect x="28.8" y="226.0" width="135.9" height="31" rx="8" fill="#00852B"/><text x="96.7" y="246.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">Backward 2 turns</text><polyline points="96.7,257.0 96.7,279.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah48)"/><rect x="73.0" y="279.0" width="47.4" height="24" rx="12" fill="#fff" stroke="#5a6573" stroke-width="2"/><text x="96.7" y="295.0" fill="#5a6573" font-size="12" font-weight="bold" text-anchor="middle">end</text></svg></div><div class="program-blocks"><h3>The program in blocks</h3><a class="blk-link" href="../../assets/blocks/en/l04.png"><img class="blk" src="../../assets/blocks/en/l04.png" width="711" height="274" alt="" loading="lazy"></a></div></div></div><details class="code-block"><summary>Show the JavaScript code (to copy)</summary><div class="code-head"><button class="button copy" data-copied="Copied">Copy code</button></div><pre class="code"><code>motors.largeBC.setBrake(true)
+motors.largeBC.tank(50, 50, 2, MoveUnit.Rotations)
+motors.largeBC.tank(50, -50, 1, MoveUnit.Rotations)
+motors.largeBC.tank(-50, -50, 2, MoveUnit.Rotations)
+</code></pre></details>
+<div class="keep"><h2>How it works</h2>
+<ul class="plain explain"><li><strong>tank motors</strong> drives two wheels at once, like the two tracks of a tank: the first number is the speed of the left wheel (B), the second of the right wheel (C).</li><li>Same numbers → straight line. One positive, one negative → spin on the spot. One faster than the other → curve. Both negative → backward.</li><li>How far the robot turns depends on the size of the wheels and the distance between them, so you find it by trying.</li></ul></div>
+<div class="keep"><h2>Try it</h2>
+<ol class="steps"><li>Put a sheet of paper on the floor as the start, run the program and see where the robot ends up.</li><li>Change the spin from 1 turn to 0.5 and try again.</li><li>Try tank 50 20: the robot drives in a curve.</li></ol></div>
+<div class="challenge"><h3>Challenge</h3><p>Drive away, turn round and come back to the start.</p></div>
+<h2>Projects that use this lesson</h2><p class="chip-links"><a class="lesson-chip" href="../projects/03-bumper.html">03 Bumper robot</a><a class="lesson-chip" href="../projects/04-obstacle-avoider.html">04 Obstacle avoider</a><a class="lesson-chip" href="../projects/05-clap-start.html">05 Clap start</a><a class="lesson-chip" href="../projects/06-line-follower.html">06 Line follower</a><a class="lesson-chip" href="../projects/11-remote-control-car.html">11 Remote control car</a><a class="lesson-chip" href="../projects/13-robot-pet.html">13 Robot pet</a><a class="lesson-chip" href="../projects/15-sumo.html">15 Sumo robot</a><a class="lesson-chip" href="../projects/16-drawing-robot.html">16 Drawing robot</a></p>
+<nav class="pager"><a href="03-motor.html">← Lesson 3 · Make a motor turn</a><a href="05-repeat.html">Lesson 5 · Repeat and forever →</a></nav>
+</article>
+</main>
+<footer class="bottom">
+  <div class="wrap">
+    <p>LEGO® and MINDSTORMS® are trademarks of the LEGO Group, which is not associated with this project. Device images from the Pybricks documentation (MIT licence).</p>
+    <p><a href="https://github.com/faustinopalma/mindstorms-vicky">github.com/faustinopalma/mindstorms-vicky</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

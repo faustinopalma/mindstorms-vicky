@@ -121,7 +121,7 @@ T = {
         "start_h": "第一个程序",
         "start": [
             "用 Edge 或 Chrome 打开 **brickcode.org**，点 **新建项目**，起一个名字。",
-            "点右上角的齿轮图标 → **扩展**，粘贴 `" + EXT_URL + "`，按回车，点 **nxt-ultrasonic** 卡片。NXT 传感器的积木会出现在 **传感器** 里。",
+            "点右上角的齿轮图标 → **扩展**，粘贴 `" + EXT_URL + "`，按回车，点 **nxt-ultrasonic** 卡片。NXT 传感器的积木会出现在新的 **NXT** 类别里。",
             "从左边的分类里把积木拖到工作区，拼成程序。左边的模拟器会马上显示效果。",
             "用 USB 线连接程序块和电脑，点 **下载**。",
             "把下载的 `.uf2` 文件复制到名为 **EV3** 的驱动器。复制完成后程序会自动运行，以后在 **BrkProg_SAVE** 文件夹里还能找到它。",
@@ -219,7 +219,7 @@ T = {
         "start_h": "The first program",
         "start": [
             "Open **brickcode.org** in Edge or Chrome, click **New Project** and give it a name.",
-            "Click the gear icon at the top right → **Extensions**, paste `" + EXT_URL + "`, press Enter and click the **nxt-ultrasonic** card. The NXT sensor blocks appear under **Sensors**.",
+            "Click the gear icon at the top right → **Extensions**, paste `" + EXT_URL + "`, press Enter and click the **nxt-ultrasonic** card. The NXT sensor blocks appear in a new **NXT** category.",
             "Drag blocks from the categories on the left into the workspace. The simulator on the left shows the result straight away.",
             "Connect the brick to the computer with the USB cable and click **Download**.",
             "Copy the downloaded `.uf2` file to the drive called **EV3**. The program starts when the copy is complete, and stays in the **BrkProg_SAVE** folder for later.",
@@ -317,7 +317,7 @@ T = {
         "start_h": "Il primo programma",
         "start": [
             "Apri **brickcode.org** in Edge o Chrome, fai clic su **New Project** e dagli un nome.",
-            "Fai clic sull'ingranaggio in alto a destra → **Extensions**, incolla `" + EXT_URL + "`, premi Invio e fai clic sulla scheda **nxt-ultrasonic**. I blocchi dei sensori NXT compaiono in **Sensori**.",
+            "Fai clic sull'ingranaggio in alto a destra → **Extensions**, incolla `" + EXT_URL + "`, premi Invio e fai clic sulla scheda **nxt-ultrasonic**. I blocchi dei sensori NXT compaiono nella nuova categoria **NXT**.",
             "Trascina i blocchi dalle categorie a sinistra nell'area di lavoro. Il simulatore a sinistra mostra subito il risultato.",
             "Collega il mattoncino al computer con il cavo USB e fai clic su **Download**.",
             "Copia il file `.uf2` scaricato sull'unità chiamata **EV3**. Finita la copia il programma parte da solo, e resta nella cartella **BrkProg_SAVE** per le volte successive.",

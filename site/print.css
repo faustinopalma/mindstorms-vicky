@@ -93,3 +93,51 @@ ol.steps li::before { content: counter(step); position: absolute; left: 0; top: 
 .back-qr .qr { width: 60mm; height: 60mm; }
 .fine { color: var(--muted); font-size: 9pt !important; margin-top: 20mm; }
 .back h2::after { margin-left: auto; margin-right: auto; }
+
+/* learning path */
+.lesson h2 { font-size: 13pt; margin: 9px 0 5px; }
+.lesson h2::after { width: 30px; height: 3px; margin-top: 2px; }
+.lesson h3 { font-size: 10.5pt; }
+.lesson .lead { font-size: 10.5pt; }
+.lesson-title { display: flex; align-items: center; gap: 4mm; justify-content: space-between; }
+.lesson-title h2 { font-size: 17pt; display: flex; align-items: center; gap: 3mm; flex-wrap: wrap; }
+.lesson-title h2::after { display: none; }
+.lesson-num { display: inline-flex; align-items: center; justify-content: center; width: 9mm; height: 9mm; border-radius: 50%; background: var(--red); color: #fff; font-weight: 800; font-size: 13pt; flex: none; }
+.cat { display: inline-block; border-radius: 4px; padding: 0 6px; font-weight: 700; font-size: 8.5pt; }
+.badge { display: inline-block; border-radius: 10px; padding: 0 8px; font-size: 8pt; font-weight: 600; border: 1px solid var(--line); }
+.badge.sim { background: #e7f6ec; color: var(--green); border-color: #b9e2c6; }
+.badge.robot { background: #fff6cc; color: #7a5b00; border-color: #e8c400; }
+.newblocks { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm; }
+.newblock { display: flex; flex-direction: column; gap: 1mm; border: 1px solid var(--line); border-radius: 6px; padding: 2mm; break-inside: avoid; }
+.newblock p { margin: 1px 0; font-size: 9pt; line-height: 1.35; }
+img.blk { max-width: 100%; height: auto; display: block; }
+.program { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; align-items: start; break-inside: avoid; margin-bottom: 2mm; }
+.program h3 { color: var(--muted); font-size: 9pt; }
+.program-flow, .program-blocks { background: var(--soft); border-radius: 6px; padding: 2mm; }
+svg.flow { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+.explain li, .lesson ol.steps li { font-size: 9.5pt; margin-bottom: 2px; }
+.lesson ol.steps li { padding: 2px 0 3px 30px; }
+.lesson ol.steps li::before { width: 20px; height: 20px; font-size: 9pt; top: 2px; }
+.challenge { background: #fff6cc; border-left: 5px solid var(--yellow); border-radius: 6px; padding: 2mm 4mm; margin-top: 2mm; break-inside: avoid; }
+.challenge p { margin: 2px 0; }
+.editor-shot { width: 100%; border: 1px solid var(--line); border-radius: 6px; }
+.shapes { display: grid; gap: 2mm; }
+.shape { display: grid; grid-template-columns: 62mm 1fr; gap: 3mm; align-items: center; border: 1px solid var(--line); border-radius: 6px; padding: 2mm; break-inside: avoid; }
+.shape-imgs { display: flex; flex-direction: column; gap: 1.5mm; }
+.shape p { font-size: 9pt; line-height: 1.4; margin: 1px 0; }
+.field-imgs { display: flex; gap: 4mm; flex-wrap: wrap; align-items: center; }
+ul.cats { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5mm 4mm; font-size: 9pt; }
+ul.cats .cat { min-width: 20mm; text-align: center; margin-right: 2mm; }
+.flow-legend { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; align-items: center; break-inside: avoid; }
+.flow-legend > div { background: var(--soft); border-radius: 6px; padding: 2mm; }
+.flow-legend li { font-size: 9pt; }
+.sheet.lesson { page-break-after: auto; break-after: auto; }
+.sheet.lesson + .sheet.lesson { margin-top: 7mm; border-top: 2px solid var(--line); padding-top: 5mm; }
+.sheet.lesson + .sheet:not(.lesson) { page-break-before: always; break-before: page; }
+.sheet.lesson h2, .sheet.lesson h3, .lesson-title { break-after: avoid; page-break-after: avoid; }
+.sheet.lesson li, .lesson .lead, .lesson .callout, .shape, .flow-legend { break-inside: avoid; }
+.sheet.lesson.lesson0 { page-break-after: always; break-after: page; }
+.sheet.lesson0 + .sheet.lesson { margin-top: 0; border-top: 0; padding-top: 0; }
+.keep { break-inside: avoid; page-break-inside: avoid; }
+.program.wide { display: block; break-inside: auto; page-break-inside: auto; }
+.program.wide > * { margin-bottom: 3mm; break-inside: avoid; page-break-inside: avoid; }

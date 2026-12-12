@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 1 · Hello, Vicky! – Vicky&#x27;s robot kit</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="../../assets/img/ev3-brick.png">
+</head>
+<body class="lang-en">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../index.html"><img src="../../assets/img/ev3-brick.png" alt=""><span>Vicky's robot kit</span></a>
+    <nav class="menu">
+      <a href="../index.html">Home</a>
+      <a class="active" href="index.html">Learn</a>
+      <a href="../guide.html">Guide</a>
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#print">Print</a>
+    </nav>
+    <nav class="langs"><a href="../../learn/01-hello.html" lang="zh-CN">中文</a><a class="current" href="01-hello.html" lang="en">English</a><a href="../../it/learn/01-hello.html" lang="it">Italiano</a></nav>
+  </div>
+</header>
+<main>
+<article class="wrap lesson">
+<p class="crumbs"><a href="index.html">← All lessons</a></p>
+<h1><span class="lesson-num">1</span> Hello, Vicky! <span class="badge sim">Works in the simulator</span></h1>
+<p class="lead"><strong>Goal:</strong> Make the brick write on its screen and play three notes.</p>
+
+<div class="keep"><h2>New blocks</h2><div class="newblocks"><div class="newblock"><div class="newblock-img"><img class="blk" src="../../assets/blocks/en/b-onstart.png" width="180" height="130" alt="" loading="lazy"></div><div><p class="newblock-cat"><span class="cat" style="background:#009FE3;color:#fff">Basic</span></p><p>Runs once when the program starts.</p></div></div><div class="newblock"><div class="newblock-img"><img class="blk" src="../../assets/blocks/en/b-showLargeString.png" width="375" height="58" alt="" loading="lazy"></div><div><p class="newblock-cat"><span class="cat" style="background:#68C3E2;color:#1d2733">Brick</span></p><p>Writes large text on one line of the screen. The screen has 6 lines of about 14 letters.</p></div></div><div class="newblock"><div class="newblock-img"><img class="blk" src="../../assets/blocks/en/b-playTone.png" width="364" height="58" alt="" loading="lazy"></div><div><p class="newblock-cat"><span class="cat" style="background:#D67923;color:#fff">Music</span></p><p>Plays one note. Choose the pitch and the length in beats.</p></div></div></div></div>
+<div class="keep"><h2>The program in blocks</h2><div class="program"><div class="program-flow"><h3>How the program works</h3><svg class="flow" viewBox="0 0 132 262" width="171" height="341" role="img" style="font-family:&quot;Segoe UI&quot;, &quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Noto Sans SC&quot;, sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah45" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a6573"/></marker></defs><rect x="19.3" y="12.0" width="93.1" height="33" rx="16.5" fill="#009FE3" stroke="#1d2733" stroke-opacity="0.25" stroke-width="2"/><text x="65.8" y="34.0" fill="#fff" font-size="14" font-weight="bold" text-anchor="middle">on start</text><polyline points="65.8,45.0 65.8,67.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah45)"/><rect x="15.5" y="67.0" width="100.6" height="31" rx="8" fill="#68C3E2"/><text x="65.8" y="87.0" fill="#1d2733" font-size="13" font-weight="normal" text-anchor="middle">Line 1: Hello</text><polyline points="65.8,98.0 65.8,120.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah45)"/><rect x="12.0" y="120.0" width="107.6" height="31" rx="8" fill="#68C3E2"/><text x="65.8" y="140.0" fill="#1d2733" font-size="13" font-weight="normal" text-anchor="middle">Line 2: Vicky!</text><polyline points="65.8,151.0 65.8,173.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah45)"/><rect x="18.4" y="173.0" width="94.8" height="31" rx="8" fill="#D67923"/><text x="65.8" y="193.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">Play C, E, G</text><polyline points="65.8,204.0 65.8,226.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah45)"/><rect x="42.1" y="226.0" width="47.4" height="24" rx="12" fill="#fff" stroke="#5a6573" stroke-width="2"/><text x="65.8" y="242.0" fill="#5a6573" font-size="12" font-weight="bold" text-anchor="middle">end</text></svg></div><div class="program-blocks"><h3>The program in blocks</h3><a class="blk-link" href="../../assets/blocks/en/l01.png"><img class="blk" src="../../assets/blocks/en/l01.png" width="400" height="322" alt="" loading="lazy"></a></div></div></div><details class="code-block"><summary>Show the JavaScript code (to copy)</summary><div class="code-head"><button class="button copy" data-copied="Copied">Copy code</button></div><pre class="code"><code>brick.showLargeString(&quot;Hello&quot;, 1)
+brick.showLargeString(&quot;Vicky!&quot;, 2)
+music.playTone(Note.C, music.beat(BeatFraction.Half))
+music.playTone(Note.E, music.beat(BeatFraction.Half))
+music.playTone(Note.G, music.beat(BeatFraction.Whole))
+</code></pre></details>
+<div class="keep"><h2>How it works</h2>
+<ul class="plain explain"><li><strong>on start</strong> is where the program begins. When it starts, the blocks hanging under it run from top to bottom, one at a time: each block finishes before the next one starts.</li><li><strong>show large string</strong> writes one line in large letters. The white oval holds the text and the number after it is the line: the screen has 6 lines from top to bottom.</li><li><strong>play tone</strong> plays one note. Click the note name to pick another note, and the beat to make it longer or shorter. A few notes in a row make a tune.</li></ul></div>
+<div class="keep"><h2>Try it</h2>
+<ol class="steps"><li>Open BrickCode and create a new project.</li><li>From the <strong>Brick</strong> category, drag <strong>show large string</strong> into <strong>on start</strong> and change the text to Hello.</li><li>Add another one with your name and set the line to 2.</li><li>From <strong>Music</strong>, add three <strong>play tone</strong> blocks below and choose three different notes.</li><li>Watch the simulator on the left: the screen shows the text and you hear the tune.</li></ol></div>
+<div class="challenge"><h3>Challenge</h3><p>Use three lines for your name and your favourite animal, and compose a five-note tune.</p></div>
+<h2>Projects that use this lesson</h2><p class="chip-links"><a class="lesson-chip" href="../projects/01-motor-check.html">01 Motor check</a></p>
+<nav class="pager"><a href="00-blocks.html">← Lesson 0 · How blocks work</a><a href="02-countdown.html">Lesson 2 · Countdown →</a></nav>
+</article>
+</main>
+<footer class="bottom">
+  <div class="wrap">
+    <p>LEGO® and MINDSTORMS® are trademarks of the LEGO Group, which is not associated with this project. Device images from the Pybricks documentation (MIT licence).</p>
+    <p><a href="https://github.com/faustinopalma/mindstorms-vicky">github.com/faustinopalma/mindstorms-vicky</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

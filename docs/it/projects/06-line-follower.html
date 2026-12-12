@@ -13,6 +13,7 @@
     <a class="brand" href="../index.html"><img src="../../assets/img/ev3-brick.png" alt=""><span>Il kit robot di Vicky</span></a>
     <nav class="menu">
       <a href="../index.html">Home</a>
+      <a href="../learn/index.html">Impara</a>
       <a href="../guide.html">Guida</a>
       <a class="active" href="../index.html#projects">Progetti</a>
       <a href="../index.html#print">Da stampare</a>
@@ -33,6 +34,13 @@
 </div>
 <h2>Come si usa</h2>
 <ol class="steps"><li>In BrickCode crea un progetto e aggiungi l'estensione <code>https://github.com/faustinopalma/mindstorms-vicky</code>.</li><li>Fai clic su <strong>JavaScript</strong> in alto e cancella il codice presente.</li><li>Fai clic su <strong>Copia codice</strong> e incolla in BrickCode.</li><li>Torna a <strong>Blocchi</strong>, prova nel simulatore e poi fai <strong>Download</strong> sul mattoncino.</li></ol>
+<h2>Lezioni da fare prima</h2>
+<p class="chip-links"><a class="lesson-chip" href="../learn/04-drive.html">Lezione 4 · Fai muovere il robot</a><a class="lesson-chip" href="../learn/08-sensors.html">Lezione 8 · Leggi i sensori</a><a class="lesson-chip" href="../learn/10-variables.html">Lezione 10 · Variabili: un programma che conta</a></p>
+<h2>Come funziona il programma</h2>
+<div class="flow-wrap"><svg class="flow" viewBox="0 0 406 209" width="528" height="272" role="img" style="font-family:&quot;Segoe UI&quot;, &quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Noto Sans SC&quot;, sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah105" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a6573"/></marker></defs><rect x="48.6" y="12.0" width="93.1" height="33" rx="16.5" fill="#009FE3" stroke="#1d2733" stroke-opacity="0.25" stroke-width="2"/><text x="95.1" y="34.0" fill="#fff" font-size="14" font-weight="bold" text-anchor="middle">on start</text><polyline points="95.1,45.0 95.1,67.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah105)"/><rect x="12.0" y="67.0" width="166.2" height="31" rx="8" fill="#68C3E2"/><text x="95.1" y="87.0" fill="#1d2733" font-size="13" font-weight="normal" text-anchor="middle">Schermo: premi ENTER</text><polyline points="95.1,98.0 95.1,120.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah105)"/><rect x="35.5" y="120.0" width="119.2" height="31" rx="8" fill="#68C3E2"/><text x="95.1" y="140.0" fill="#1d2733" font-size="13" font-weight="normal" text-anchor="middle">Aspetta ENTER</text><polyline points="95.1,151.0 95.1,173.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah105)"/><rect x="69.6" y="173.0" width="51.1" height="24" rx="12" fill="#fff" stroke="#5a6573" stroke-width="2"/><text x="95.1" y="189.0" fill="#5a6573" font-size="12" font-weight="bold" text-anchor="middle">fine</text><rect x="274.0" y="12.0" width="90.0" height="33" rx="16.5" fill="#009FE3" stroke="#1d2733" stroke-opacity="0.25" stroke-width="2"/><text x="319.0" y="34.0" fill="#fff" font-size="14" font-weight="bold" text-anchor="middle">forever</text><polyline points="319.0,45.0 319.0,67.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah105)"/><rect x="253.8" y="67.0" width="130.4" height="31" rx="8" fill="#B40000"/><text x="319.0" y="87.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">error = luce − 45</text><polyline points="319.0,98.0 319.0,120.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah105)"/><rect x="244.2" y="120.0" width="149.6" height="48" rx="8" fill="#00852B"/><text x="319.0" y="140.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">Sinistra 30 + error,</text><text x="319.0" y="157.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">destra 30 − error</text><polyline points="319.0,168.0 319.0,184.0 226.2,184.0 226.2,56.0 316.0,56.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah105)"/></svg></div>
+<h2>Il programma a blocchi</h2>
+<div class="blocks-wrap"><a class="blk-link" href="../../assets/blocks/en/p06.png"><img class="blk blk-big" src="../../assets/blocks/en/p06.png" width="534" height="379" alt="" loading="lazy"></a></div>
+<details class="code-block"><summary>Mostra il codice JavaScript (da copiare)</summary>
 <div class="code-head"><h2>Programma · 06-line-follower.ts</h2>
 <button class="button copy" data-copied="Copiato">Copia codice</button>
 <a class="button" href="https://github.com/faustinopalma/mindstorms-vicky/blob/main/examples/06-line-follower.ts">Apri su GitHub</a></div>
@@ -58,6 +66,7 @@ forever(function () {
     pause(10)
 })
 </code></pre>
+</details>
 <nav class="pager"><a href="05-clap-start.html">← 05 Via con un applauso</a><a href="07-distance-alarm.html">07 Allarme di distanza →</a></nav>
 </article>
 </main>

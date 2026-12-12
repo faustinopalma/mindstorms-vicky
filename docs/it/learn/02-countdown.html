@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lezione 2 · Conto alla rovescia – Il kit robot di Vicky</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="../../assets/img/ev3-brick.png">
+</head>
+<body class="lang-it">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../index.html"><img src="../../assets/img/ev3-brick.png" alt=""><span>Il kit robot di Vicky</span></a>
+    <nav class="menu">
+      <a href="../index.html">Home</a>
+      <a class="active" href="index.html">Impara</a>
+      <a href="../guide.html">Guida</a>
+      <a href="../index.html#projects">Progetti</a>
+      <a href="../index.html#print">Da stampare</a>
+    </nav>
+    <nav class="langs"><a href="../../learn/02-countdown.html" lang="zh-CN">中文</a><a href="../../en/learn/02-countdown.html" lang="en">English</a><a class="current" href="02-countdown.html" lang="it">Italiano</a></nav>
+  </div>
+</header>
+<main>
+<article class="wrap lesson">
+<p class="crumbs"><a href="index.html">← Tutte le lezioni</a></p>
+<h1><span class="lesson-num">2</span> Conto alla rovescia <span class="badge sim">Funziona nel simulatore</span></h1>
+<p class="lead"><strong>Obiettivo:</strong> Far aspettare il programma e costruire un conto alla rovescia 3, 2, 1, VIA!</p>
+
+<div class="keep"><h2>Blocchi nuovi</h2><div class="newblocks"><div class="newblock"><div class="newblock-img"><img class="blk" src="../../assets/blocks/en/b-pause.png" width="173" height="58" alt="" loading="lazy"></div><div><p class="newblock-cat"><span class="cat" style="background:#009FE3;color:#fff">Basic</span></p><p>Fa aspettare il programma. 1000 ms = 1 secondo.</p></div></div><div class="newblock"><div class="newblock-img"><img class="blk" src="../../assets/blocks/en/b-showLargeNumber.png" width="333" height="58" alt="" loading="lazy"></div><div><p class="newblock-cat"><span class="cat" style="background:#68C3E2;color:#1d2733">Brick</span></p><p>Scrive un numero grande su una riga dello schermo.</p></div></div><div class="newblock"><div class="newblock-img"><img class="blk" src="../../assets/blocks/en/b-statusLight.png" width="273" height="58" alt="" loading="lazy"></div><div><p class="newblock-cat"><span class="cat" style="background:#68C3E2;color:#1d2733">Brick</span></p><p>Accende la luce intorno ai pulsanti: verde, arancione o rossa, fissa o lampeggiante, oppure la spegne.</p></div></div><div class="newblock"><div class="newblock-img"><img class="blk" src="../../assets/blocks/en/b-soundEffect.png" width="483" height="58" alt="" loading="lazy"></div><div><p class="newblock-cat"><span class="cat" style="background:#D67923;color:#fff">Music</span></p><p>Riproduce un suono salvato nel mattoncino (voci, animali, macchine…) e aspetta che finisca.</p></div></div></div></div>
+<div class="keep"><h2>Il programma a blocchi</h2><div class="program"><div class="program-flow"><h3>Come funziona il programma</h3><svg class="flow" viewBox="0 0 205 650" width="267" height="845" role="img" style="font-family:&quot;Segoe UI&quot;, &quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Noto Sans SC&quot;, sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah89" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a6573"/></marker></defs><rect x="56.0" y="12.0" width="93.1" height="33" rx="16.5" fill="#009FE3" stroke="#1d2733" stroke-opacity="0.25" stroke-width="2"/><text x="102.5" y="34.0" fill="#fff" font-size="14" font-weight="bold" text-anchor="middle">on start</text><polyline points="102.5,45.0 102.5,67.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah89)"/><rect x="24.2" y="67.0" width="156.7" height="48" rx="8" fill="#68C3E2"/><text x="102.5" y="87.0" fill="#1d2733" font-size="13" font-weight="normal" text-anchor="middle">Luce rossa, schermo:</text><text x="102.5" y="104.0" fill="#1d2733" font-size="13" font-weight="normal" text-anchor="middle">Ready?</text><polyline points="102.5,115.0 102.5,137.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah89)"/><rect x="53.8" y="137.0" width="97.4" height="31" rx="8" fill="#009FE3"/><text x="102.5" y="157.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">Aspetta 1 s</text><polyline points="102.5,168.0 102.5,190.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah89)"/><rect x="61.7" y="190.0" width="81.7" height="31" rx="8" fill="#68C3E2"/><text x="102.5" y="210.0" fill="#1d2733" font-size="13" font-weight="normal" text-anchor="middle">Mostra 3</text><polyline points="102.5,221.0 102.5,243.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah89)"/><rect x="53.8" y="243.0" width="97.4" height="31" rx="8" fill="#009FE3"/><text x="102.5" y="263.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">Aspetta 1 s</text><polyline points="102.5,274.0 102.5,296.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah89)"/><rect x="61.7" y="296.0" width="81.7" height="31" rx="8" fill="#68C3E2"/><text x="102.5" y="316.0" fill="#1d2733" font-size="13" font-weight="normal" text-anchor="middle">Mostra 2</text><polyline points="102.5,327.0 102.5,349.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah89)"/><rect x="53.8" y="349.0" width="97.4" height="31" rx="8" fill="#009FE3"/><text x="102.5" y="369.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">Aspetta 1 s</text><polyline points="102.5,380.0 102.5,402.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah89)"/><rect x="61.7" y="402.0" width="81.7" height="31" rx="8" fill="#68C3E2"/><text x="102.5" y="422.0" fill="#1d2733" font-size="13" font-weight="normal" text-anchor="middle">Mostra 1</text><polyline points="102.5,433.0 102.5,455.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah89)"/><rect x="53.8" y="455.0" width="97.4" height="31" rx="8" fill="#009FE3"/><text x="102.5" y="475.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">Aspetta 1 s</text><polyline points="102.5,486.0 102.5,508.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah89)"/><rect x="12.0" y="508.0" width="181.1" height="31" rx="8" fill="#68C3E2"/><text x="102.5" y="528.0" fill="#1d2733" font-size="13" font-weight="normal" text-anchor="middle">Luce verde, schermo: GO!</text><polyline points="102.5,539.0 102.5,561.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah89)"/><rect x="60.8" y="561.0" width="83.4" height="31" rx="8" fill="#D67923"/><text x="102.5" y="581.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">Suono: Go</text><polyline points="102.5,592.0 102.5,614.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah89)"/><rect x="77.0" y="614.0" width="51.1" height="24" rx="12" fill="#fff" stroke="#5a6573" stroke-width="2"/><text x="102.5" y="630.0" fill="#5a6573" font-size="12" font-weight="bold" text-anchor="middle">fine</text></svg></div><div class="program-blocks"><h3>Il programma a blocchi</h3><a class="blk-link" href="../../assets/blocks/en/l02.png"><img class="blk" src="../../assets/blocks/en/l02.png" width="472" height="658" alt="" loading="lazy"></a></div></div></div><details class="code-block"><summary>Mostra il codice JavaScript (da copiare)</summary><div class="code-head"><button class="button copy" data-copied="Copiato">Copia codice</button></div><pre class="code"><code>brick.setStatusLight(StatusLight.Red)
+brick.showLargeString(&quot;Ready?&quot;, 1)
+pause(1000)
+brick.showLargeNumber(3, 3)
+pause(1000)
+brick.showLargeNumber(2, 3)
+pause(1000)
+brick.showLargeNumber(1, 3)
+pause(1000)
+brick.setStatusLight(StatusLight.Green)
+brick.showLargeString(&quot;GO!&quot;, 3)
+music.playSoundEffectUntilDone(sounds.communicationGo)
+</code></pre></details>
+<div class="keep"><h2>Come funziona</h2>
+<ul class="plain explain"><li>Il mattoncino è velocissimo. Senza <strong>pause</strong>, 3, 2, 1 passerebbero in un lampo e vedresti solo l'ultimo. <strong>pause</strong> fa aspettare il programma: 1000 ms sono un secondo.</li><li><strong>show large number</strong> funziona come <strong>show large string</strong> ma scrive un numero. I tre numeri vanno tutti sulla riga 3, così ognuno sostituisce il precedente.</li><li><strong>set status light</strong> comanda la luce intorno ai pulsanti. <strong>play sound effect until done</strong> riproduce uno dei suoni salvati nel mattoncino e aspetta che finisca.</li></ul></div>
+<div class="keep"><h2>Prova</h2>
+<ol class="steps"><li>Costruisci il programma come nell'immagine. <strong>pause</strong> è in <strong>Basic</strong>, <strong>set status light</strong> in <strong>Brick</strong>.</li><li>Eseguilo nel simulatore. Poi togli tutti i blocchi <strong>pause</strong> e riprova: cosa cambia?</li></ol></div>
+<div class="challenge"><h3>Sfida</h3><p>Conta alla rovescia da 5, dai a ogni numero un colore diverso della luce di stato e finisci con un suono che ti piace.</p></div>
+
+<nav class="pager"><a href="01-hello.html">← Lezione 1 · Ciao, Vicky!</a><a href="03-motor.html">Lezione 3 · Fai girare un motore →</a></nav>
+</article>
+</main>
+<footer class="bottom">
+  <div class="wrap">
+    <p>LEGO® e MINDSTORMS® sono marchi del Gruppo LEGO, che non è collegato a questo progetto. Immagini dei dispositivi dalla documentazione Pybricks (licenza MIT).</p>
+    <p><a href="https://github.com/faustinopalma/mindstorms-vicky">github.com/faustinopalma/mindstorms-vicky</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 9 · If… then… else – Vicky&#x27;s robot kit</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="../../assets/img/ev3-brick.png">
+</head>
+<body class="lang-en">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../index.html"><img src="../../assets/img/ev3-brick.png" alt=""><span>Vicky's robot kit</span></a>
+    <nav class="menu">
+      <a href="../index.html">Home</a>
+      <a class="active" href="index.html">Learn</a>
+      <a href="../guide.html">Guide</a>
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#print">Print</a>
+    </nav>
+    <nav class="langs"><a href="../../learn/09-if.html" lang="zh-CN">中文</a><a class="current" href="09-if.html" lang="en">English</a><a href="../../it/learn/09-if.html" lang="it">Italiano</a></nav>
+  </div>
+</header>
+<main>
+<article class="wrap lesson">
+<p class="crumbs"><a href="index.html">← All lessons</a></p>
+<h1><span class="lesson-num">9</span> If… then… else <span class="badge robot">Needs the real robot (sensors)</span></h1>
+<p class="lead"><strong>Goal:</strong> Let the program decide: red light if something is too close, otherwise green.</p>
+<div class="callout"><h3>Set-up</h3><p>Ultrasonic sensor on port <strong>2</strong>.</p></div>
+<div class="keep"><h2>New blocks</h2><div class="newblocks"><div class="newblock"><div class="newblock-img"><img class="blk" src="../../assets/blocks/en/b-ifelse.png" width="196" height="186" alt="" loading="lazy"></div><div><p class="newblock-cat"><span class="cat" style="background:#1E5AA8;color:#fff">Logic</span></p><p>If the answer in the hexagon is yes, runs the blocks in <strong>then</strong>; otherwise runs the blocks in <strong>else</strong>.</p></div></div><div class="newblock"><div class="newblock-img"><img class="blk" src="../../assets/blocks/en/b-compare.png" width="184" height="42" alt="" loading="lazy"></div><div><p class="newblock-cat"><span class="cat" style="background:#1E5AA8;color:#fff">Logic</span></p><p>Compares two numbers: less than &lt;, greater than &gt;, equal =… The result is yes or no.</p></div></div><div class="newblock"><div class="newblock-img"><img class="blk" src="../../assets/blocks/en/b-touchPressed.png" width="359" height="56" alt="" loading="lazy"></div><div><p class="newblock-cat"><span class="cat" style="background:#C8509B;color:#fff">NXT</span></p><p>Answers "is the touch sensor pressed right now?": yes or no.</p></div></div></div></div>
+<div class="keep"><h2>The program in blocks</h2><div class="program"><div class="program-flow"><h3>How the program works</h3><svg class="flow" viewBox="0 0 322 301" width="419" height="391" role="img" style="font-family:&quot;Segoe UI&quot;, &quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Noto Sans SC&quot;, sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah54" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a6573"/></marker></defs><rect x="123.7" y="12.0" width="90.0" height="33" rx="16.5" fill="#009FE3" stroke="#1d2733" stroke-opacity="0.25" stroke-width="2"/><text x="168.7" y="34.0" fill="#fff" font-size="14" font-weight="bold" text-anchor="middle">forever</text><polyline points="168.7,45.0 168.7,67.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah54)"/><polyline points="89.6,83.5 73.6,83.5 73.6,122.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah54)"/><rect x="34.0" y="122.0" width="79.2" height="31" rx="8" fill="#68C3E2"/><text x="73.6" y="142.0" fill="#1d2733" font-size="13" font-weight="normal" text-anchor="middle">Red light</text><polyline points="73.6,153.0 73.6,175.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah54)"/><rect x="38.6" y="175.0" width="70.0" height="31" rx="8" fill="#D67923"/><text x="73.6" y="195.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">Beep</text><polyline points="73.6,206.0 73.6,220.0 168.7,220.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round"/><text x="85.6" y="78.5" fill="#00852b" font-size="11" font-weight="bold" text-anchor="end">yes</text><polyline points="247.7,83.5 263.7,83.5 263.7,122.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah54)"/><rect x="217.1" y="122.0" width="93.2" height="31" rx="8" fill="#68C3E2"/><text x="263.7" y="142.0" fill="#1d2733" font-size="13" font-weight="normal" text-anchor="middle">Green light</text><polyline points="263.7,153.0 263.7,220.0 168.7,220.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round"/><text x="251.7" y="78.5" fill="#d01012" font-size="11" font-weight="bold" text-anchor="start">no</text><polygon points="89.6,83.5 103.6,67.0 233.7,67.0 247.7,83.5 233.7,100.0 103.6,100.0" fill="#C8509B"/><text x="168.7" y="88.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">Distance &lt; 20 cm?</text><polyline points="168.7,220.0 168.7,242.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah54)"/><rect x="124.7" y="242.0" width="87.9" height="31" rx="8" fill="#009FE3"/><text x="168.7" y="262.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">Wait 0.1 s</text><polyline points="168.7,273.0 168.7,289.0 16.0,289.0 16.0,56.0 165.7,56.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah54)"/></svg></div><div class="program-blocks"><h3>The program in blocks</h3><a class="blk-link" href="../../assets/blocks/en/l09.png"><img class="blk" src="../../assets/blocks/en/l09.png" width="587" height="424" alt="" loading="lazy"></a></div></div></div><details class="code-block"><summary>Show the JavaScript code (to copy)</summary><div class="code-head"><button class="button copy" data-copied="Copied">Copy code</button></div><pre class="code"><code>forever(function () {
+    if (sensors.nxtUltrasonic2.distance() &lt; 20) {
+        brick.setStatusLight(StatusLight.Red)
+        music.playTone(Note.C5, music.beat(BeatFraction.Eighth))
+    } else {
+        brick.setStatusLight(StatusLight.Green)
+    }
+    pause(100)
+})
+</code></pre></details>
+<div class="keep"><h2>How it works</h2>
+<ul class="plain explain"><li>The <strong>if</strong> block first asks the question in the hexagon. If the answer is yes, it runs the blocks in <strong>then</strong>; if it is no, the blocks in <strong>else</strong>. Only one of the two paths runs, then the program carries on below.</li><li>Write the question with a <strong>compare</strong> block: put <strong>distance</strong> on the left, choose &lt;, write 20 on the right. It means "is the distance less than 20 cm?".</li><li>Inside <strong>forever</strong> the program asks ten times a second, so the light changes immediately. The hexagonal <strong>touch sensor is pressed</strong> block can also go straight into <strong>if</strong>.</li></ul></div>
+<div class="keep"><h2>Try it</h2>
+<ol class="steps"><li>Build it and bring your hand slowly towards the sensor: at 20 cm the light changes.</li><li>Change 20 to 50 and try again.</li></ol></div>
+<div class="challenge"><h3>Challenge</h3><p>Click ⊕ on the <strong>if</strong> block to add an <strong>else if</strong>: red below 10 cm, orange below 30 cm, green otherwise.</p></div>
+<h2>Projects that use this lesson</h2><p class="chip-links"><a class="lesson-chip" href="../projects/02-sensor-dashboard.html">02 Brick explorer</a><a class="lesson-chip" href="../projects/04-obstacle-avoider.html">04 Obstacle avoider</a><a class="lesson-chip" href="../projects/05-clap-start.html">05 Clap start</a><a class="lesson-chip" href="../projects/07-distance-alarm.html">07 Distance alarm</a><a class="lesson-chip" href="../projects/08-theremin.html">08 Theremin</a><a class="lesson-chip" href="../projects/09-reaction-game.html">09 Reaction game</a><a class="lesson-chip" href="../projects/11-remote-control-car.html">11 Remote control car</a><a class="lesson-chip" href="../projects/12-secret-treasure-box.html">12 Secret treasure box</a><a class="lesson-chip" href="../projects/13-robot-pet.html">13 Robot pet</a><a class="lesson-chip" href="../projects/15-sumo.html">15 Sumo robot</a><a class="lesson-chip" href="../projects/17-sorting-machine.html">17 Sorting machine</a></p>
+<nav class="pager"><a href="08-sensors.html">← Lesson 8 · Read the sensors</a><a href="10-variables.html">Lesson 10 · Variables: a program that counts →</a></nav>
+</article>
+</main>
+<footer class="bottom">
+  <div class="wrap">
+    <p>LEGO® and MINDSTORMS® are trademarks of the LEGO Group, which is not associated with this project. Device images from the Pybricks documentation (MIT licence).</p>
+    <p><a href="https://github.com/faustinopalma/mindstorms-vicky">github.com/faustinopalma/mindstorms-vicky</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

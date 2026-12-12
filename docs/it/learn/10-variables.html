@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lezione 10 · Variabili: un programma che conta – Il kit robot di Vicky</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="../../assets/img/ev3-brick.png">
+</head>
+<body class="lang-it">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../index.html"><img src="../../assets/img/ev3-brick.png" alt=""><span>Il kit robot di Vicky</span></a>
+    <nav class="menu">
+      <a href="../index.html">Home</a>
+      <a class="active" href="index.html">Impara</a>
+      <a href="../guide.html">Guida</a>
+      <a href="../index.html#projects">Progetti</a>
+      <a href="../index.html#print">Da stampare</a>
+    </nav>
+    <nav class="langs"><a href="../../learn/10-variables.html" lang="zh-CN">中文</a><a href="../../en/learn/10-variables.html" lang="en">English</a><a class="current" href="10-variables.html" lang="it">Italiano</a></nav>
+  </div>
+</header>
+<main>
+<article class="wrap lesson">
+<p class="crumbs"><a href="index.html">← Tutte le lezioni</a></p>
+<h1><span class="lesson-num">10</span> Variabili: un programma che conta <span class="badge robot">Serve il robot vero (sensori)</span></h1>
+<p class="lead"><strong>Obiettivo:</strong> Usare una variabile per ricordare un numero: contare quante volte viene premuto il sensore di contatto.</p>
+<div class="callout"><h3>Preparazione</h3><p>Sensore di contatto sulla porta <strong>3</strong>.</p></div>
+<div class="keep"><h2>Blocchi nuovi</h2><div class="newblocks"><div class="newblock"><div class="newblock-img"><img class="blk" src="../../assets/blocks/en/b-touchEvent.png" width="370" height="120" alt="" loading="lazy"></div><div><p class="newblock-cat"><span class="cat" style="background:#C8509B;color:#fff">NXT</span></p><p>Esegue i blocchi che contiene ogni volta che premi il sensore di contatto.</p></div></div><div class="newblock"><div class="newblock-img"><img class="blk" src="../../assets/blocks/en/b-setVar.png" width="212" height="58" alt="" loading="lazy"></div><div><p class="newblock-cat"><span class="cat" style="background:#B40000;color:#fff">Variables</span></p><p>Mette un numero nella variabile.</p></div></div><div class="newblock"><div class="newblock-img"><img class="blk" src="../../assets/blocks/en/b-changeVar.png" width="232" height="58" alt="" loading="lazy"></div><div><p class="newblock-cat"><span class="cat" style="background:#B40000;color:#fff">Variables</span></p><p>Aggiunge un numero alla variabile (con un numero negativo sottrae).</p></div></div><div class="newblock"><div class="newblock-img"><img class="blk" src="../../assets/blocks/en/b-getVar.png" width="90" height="42" alt="" loading="lazy"></div><div><p class="newblock-cat"><span class="cat" style="background:#B40000;color:#fff">Variables</span></p><p>Legge il numero contenuto ora nella variabile.</p></div></div></div></div>
+<div class="program wide"><div class="keep"><h2>Il programma a blocchi</h2><div class="program-flow"><h3>Come funziona il programma</h3><svg class="flow" viewBox="0 0 827 226" width="1075" height="294" role="img" style="font-family:&quot;Segoe UI&quot;, &quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Noto Sans SC&quot;, sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah98" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a6573"/></marker></defs><rect x="37.0" y="12.0" width="93.1" height="33" rx="16.5" fill="#009FE3" stroke="#1d2733" stroke-opacity="0.25" stroke-width="2"/><text x="83.6" y="34.0" fill="#fff" font-size="14" font-weight="bold" text-anchor="middle">on start</text><polyline points="83.6,45.0 83.6,67.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah98)"/><rect x="12.0" y="67.0" width="143.1" height="31" rx="8" fill="#68C3E2"/><text x="83.6" y="87.0" fill="#1d2733" font-size="13" font-weight="normal" text-anchor="middle">Schermo: COUNTER</text><polyline points="83.6,98.0 83.6,120.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah98)"/><rect x="58.0" y="120.0" width="51.1" height="24" rx="12" fill="#fff" stroke="#5a6573" stroke-width="2"/><text x="83.6" y="136.0" fill="#5a6573" font-size="12" font-weight="bold" text-anchor="middle">fine</text><rect x="199.1" y="12.0" width="211.2" height="50" rx="18.0" fill="#C8509B" stroke="#1d2733" stroke-opacity="0.25" stroke-width="2"/><text x="304.7" y="34.0" fill="#fff" font-size="14" font-weight="bold" text-anchor="middle">Quando premi il sensore di</text><text x="304.7" y="51.0" fill="#fff" font-size="14" font-weight="bold" text-anchor="middle">contatto</text><polyline points="304.7,62.0 304.7,84.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah98)"/><rect x="263.6" y="84.0" width="82.2" height="31" rx="8" fill="#B40000"/><text x="304.7" y="104.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">count + 1</text><polyline points="304.7,115.0 304.7,137.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah98)"/><rect x="269.7" y="137.0" width="70.0" height="31" rx="8" fill="#D67923"/><text x="304.7" y="157.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">Beep</text><polyline points="304.7,168.0 304.7,190.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah98)"/><rect x="279.2" y="190.0" width="51.1" height="24" rx="12" fill="#fff" stroke="#5a6573" stroke-width="2"/><text x="304.7" y="206.0" fill="#5a6573" font-size="12" font-weight="bold" text-anchor="middle">fine</text><rect x="454.3" y="12.0" width="173.5" height="33" rx="16.5" fill="#68C3E2" stroke="#1d2733" stroke-opacity="0.25" stroke-width="2"/><text x="541.1" y="34.0" fill="#1d2733" font-size="14" font-weight="bold" text-anchor="middle">Quando premi ENTER</text><polyline points="541.1,45.0 541.1,67.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah98)"/><rect x="500.0" y="67.0" width="82.2" height="31" rx="8" fill="#B40000"/><text x="541.1" y="87.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">count = 0</text><polyline points="541.1,98.0 541.1,120.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah98)"/><rect x="515.5" y="120.0" width="51.1" height="24" rx="12" fill="#fff" stroke="#5a6573" stroke-width="2"/><text x="541.1" y="136.0" fill="#5a6573" font-size="12" font-weight="bold" text-anchor="middle">fine</text><rect x="709.2" y="12.0" width="90.0" height="33" rx="16.5" fill="#009FE3" stroke="#1d2733" stroke-opacity="0.25" stroke-width="2"/><text x="754.2" y="34.0" fill="#fff" font-size="14" font-weight="bold" text-anchor="middle">forever</text><polyline points="754.2,45.0 754.2,67.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah98)"/><rect x="693.8" y="67.0" width="120.7" height="31" rx="8" fill="#68C3E2"/><text x="754.2" y="87.0" fill="#1d2733" font-size="13" font-weight="normal" text-anchor="middle">Schermo: count</text><polyline points="754.2,98.0 754.2,120.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah98)"/><rect x="699.4" y="120.0" width="109.6" height="31" rx="8" fill="#009FE3"/><text x="754.2" y="140.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">Aspetta 0,1 s</text><polyline points="754.2,151.0 754.2,167.0 675.8,167.0 675.8,56.0 751.2,56.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah98)"/></svg></div></div><div class="program-blocks"><h3>Il programma a blocchi</h3><a class="blk-link" href="../../assets/blocks/en/l10.png"><img class="blk" src="../../assets/blocks/en/l10.png" width="737" height="576" alt="" loading="lazy"></a></div></div><details class="code-block"><summary>Mostra il codice JavaScript (da copiare)</summary><div class="code-head"><button class="button copy" data-copied="Copiato">Copia codice</button></div><pre class="code"><code>let count = 0
+brick.showLargeString(&quot;COUNTER&quot;, 1)
+sensors.nxtTouch3.onEvent(ButtonEvent.Pressed, function () {
+    count += 1
+    music.playTone(Note.C5, music.beat(BeatFraction.Eighth))
+})
+brick.buttonEnter.onEvent(ButtonEvent.Pressed, function () {
+    count = 0
+})
+forever(function () {
+    brick.showLargeNumber(count, 3)
+    pause(100)
+})
+</code></pre></details>
+<div class="keep"><h2>Come funziona</h2>
+<ul class="plain explain"><li>Una <strong>variabile</strong> è come una scatola con un nome che contiene un numero. Il programma può metterci un numero e rileggerlo.</li><li>Nella categoria <strong>Variables</strong> fai clic su <strong>Make a Variable</strong> e chiamala count. Avrai tre tipi di blocco: <strong>set</strong> mette un numero nuovo, <strong>change</strong> ci aggiunge qualcosa, il blocco tondo <strong>count</strong> legge il numero attuale.</li><li>Questo programma ha quattro parti che lavorano insieme: on start scrive il titolo, ogni tocco aggiunge 1, ENTER azzera, forever continua a mostrare count.</li></ul></div>
+<div class="keep"><h2>Prova</h2>
+<ol class="steps"><li>Crea la variabile count e costruisci le quattro parti come nell'immagine.</li><li>Premi il sensore di contatto dieci volte, poi premi ENTER.</li></ol></div>
+<div class="challenge"><h3>Sfida</h3><p>Conta i battiti di mani: in forever, se il suono è &gt; 60, aggiungi 1 a count e aspetta 0,3 secondi.</p></div>
+<h2>Progetti che usano questa lezione</h2><p class="chip-links"><a class="lesson-chip" href="../projects/02-sensor-dashboard.html">02 Esploratore del mattoncino</a><a class="lesson-chip" href="../projects/03-bumper.html">03 Robot paraurti</a><a class="lesson-chip" href="../projects/05-clap-start.html">05 Via con un applauso</a><a class="lesson-chip" href="../projects/06-line-follower.html">06 Segui-linea</a><a class="lesson-chip" href="../projects/07-distance-alarm.html">07 Allarme di distanza</a><a class="lesson-chip" href="../projects/08-theremin.html">08 Theremin</a><a class="lesson-chip" href="../projects/09-reaction-game.html">09 Gioco dei riflessi</a><a class="lesson-chip" href="../projects/10-clap-o-meter.html">10 Applausometro</a><a class="lesson-chip" href="../projects/11-remote-control-car.html">11 Auto radiocomandata</a><a class="lesson-chip" href="../projects/12-secret-treasure-box.html">12 Scrigno segreto</a><a class="lesson-chip" href="../projects/13-robot-pet.html">13 Robot cucciolo</a><a class="lesson-chip" href="../projects/14-radar.html">14 Radar</a><a class="lesson-chip" href="../projects/16-drawing-robot.html">16 Robot disegnatore</a><a class="lesson-chip" href="../projects/17-sorting-machine.html">17 Smistatore</a></p>
+<nav class="pager"><a href="09-if.html">← Lezione 9 · Se… allora… altrimenti</a><a href="11-design.html">Lezione 11 · Progetta il tuo robot →</a></nav>
+</article>
+</main>
+<footer class="bottom">
+  <div class="wrap">
+    <p>LEGO® e MINDSTORMS® sono marchi del Gruppo LEGO, che non è collegato a questo progetto. Immagini dei dispositivi dalla documentazione Pybricks (licenza MIT).</p>
+    <p><a href="https://github.com/faustinopalma/mindstorms-vicky">github.com/faustinopalma/mindstorms-vicky</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

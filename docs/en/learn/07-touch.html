@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 7 · Wait for a touch – Vicky&#x27;s robot kit</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="../../assets/img/ev3-brick.png">
+</head>
+<body class="lang-en">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../index.html"><img src="../../assets/img/ev3-brick.png" alt=""><span>Vicky's robot kit</span></a>
+    <nav class="menu">
+      <a href="../index.html">Home</a>
+      <a class="active" href="index.html">Learn</a>
+      <a href="../guide.html">Guide</a>
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#print">Print</a>
+    </nav>
+    <nav class="langs"><a href="../../learn/07-touch.html" lang="zh-CN">中文</a><a class="current" href="07-touch.html" lang="en">English</a><a href="../../it/learn/07-touch.html" lang="it">Italiano</a></nav>
+  </div>
+</header>
+<main>
+<article class="wrap lesson">
+<p class="crumbs"><a href="index.html">← All lessons</a></p>
+<h1><span class="lesson-num">7</span> Wait for a touch <span class="badge robot">Needs the real robot (sensors)</span></h1>
+<p class="lead"><strong>Goal:</strong> First sensor: the robot drives forward and stops when it bumps into something.</p>
+<div class="callout"><h3>Set-up</h3><p>Car: B left wheel, C right wheel. Touch sensor on port <strong>3</strong>, mounted at the front as a bumper.</p></div>
+<div class="keep"><h2>New blocks</h2><div class="newblocks"><div class="newblock"><div class="newblock-img"><img class="blk" src="../../assets/blocks/en/b-pauseUntilButton.png" width="369" height="58" alt="" loading="lazy"></div><div><p class="newblock-cat"><span class="cat" style="background:#68C3E2;color:#1d2733">Brick</span></p><p>The program stops here until the button is pressed.</p></div></div><div class="newblock"><div class="newblock-img"><img class="blk" src="../../assets/blocks/en/b-touchPauseUntil.png" width="449" height="72" alt="" loading="lazy"></div><div><p class="newblock-cat"><span class="cat" style="background:#C8509B;color:#fff">NXT</span></p><p>The program stops here until the touch sensor is pressed.</p></div></div><div class="newblock"><div class="newblock-img"><img class="blk" src="../../assets/blocks/en/b-tankStop.png" width="262" height="58" alt="" loading="lazy"></div><div><p class="newblock-cat"><span class="cat" style="background:#00852B;color:#fff">Motors</span></p><p>Stops both wheels.</p></div></div></div></div>
+<div class="keep"><h2>The program in blocks</h2><div class="program"><div class="program-flow"><h3>How the program works</h3><svg class="flow" viewBox="0 0 188 544" width="244" height="707" role="img" style="font-family:&quot;Segoe UI&quot;, &quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Noto Sans SC&quot;, sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah52" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a6573"/></marker></defs><rect x="47.3" y="12.0" width="93.1" height="33" rx="16.5" fill="#009FE3" stroke="#1d2733" stroke-opacity="0.25" stroke-width="2"/><text x="93.8" y="34.0" fill="#fff" font-size="14" font-weight="bold" text-anchor="middle">on start</text><polyline points="93.8,45.0 93.8,67.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah52)"/><rect x="21.2" y="67.0" width="145.2" height="31" rx="8" fill="#68C3E2"/><text x="93.8" y="87.0" fill="#1d2733" font-size="13" font-weight="normal" text-anchor="middle">Screen: ENTER = go</text><polyline points="93.8,98.0 93.8,120.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah52)"/><rect x="32.6" y="120.0" width="122.5" height="31" rx="8" fill="#68C3E2"/><text x="93.8" y="140.0" fill="#1d2733" font-size="13" font-weight="normal" text-anchor="middle">Wait for ENTER</text><polyline points="93.8,151.0 93.8,173.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah52)"/><rect x="12.0" y="173.0" width="163.7" height="31" rx="8" fill="#00852B"/><text x="93.8" y="193.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">Start driving forward</text><polyline points="93.8,204.0 93.8,226.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah52)"/><rect x="19.1" y="226.0" width="149.5" height="48" rx="8" fill="#C8509B"/><text x="93.8" y="246.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">Wait until the touch</text><text x="93.8" y="263.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">sensor is pressed</text><polyline points="93.8,274.0 93.8,296.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah52)"/><rect x="58.8" y="296.0" width="70.0" height="31" rx="8" fill="#00852B"/><text x="93.8" y="316.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">Stop</text><polyline points="93.8,327.0 93.8,349.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah52)"/><rect x="58.8" y="349.0" width="70.0" height="31" rx="8" fill="#D67923"/><text x="93.8" y="369.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">Beep</text><polyline points="93.8,380.0 93.8,402.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah52)"/><rect x="45.1" y="402.0" width="97.4" height="31" rx="8" fill="#00852B"/><text x="93.8" y="422.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">Back 1 turn</text><polyline points="93.8,433.0 93.8,455.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah52)"/><rect x="37.9" y="455.0" width="111.9" height="31" rx="8" fill="#68C3E2"/><text x="93.8" y="475.0" fill="#1d2733" font-size="13" font-weight="normal" text-anchor="middle">Screen: Bump!</text><polyline points="93.8,486.0 93.8,508.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah52)"/><rect x="70.2" y="508.0" width="47.4" height="24" rx="12" fill="#fff" stroke="#5a6573" stroke-width="2"/><text x="93.8" y="524.0" fill="#5a6573" font-size="12" font-weight="bold" text-anchor="middle">end</text></svg></div><div class="program-blocks"><h3>The program in blocks</h3><a class="blk-link" href="../../assets/blocks/en/l07.png"><img class="blk" src="../../assets/blocks/en/l07.png" width="711" height="480" alt="" loading="lazy"></a></div></div></div><details class="code-block"><summary>Show the JavaScript code (to copy)</summary><div class="code-head"><button class="button copy" data-copied="Copied">Copy code</button></div><pre class="code"><code>brick.showLargeString(&quot;ENTER = go&quot;, 1)
+brick.buttonEnter.pauseUntil(ButtonEvent.Pressed)
+motors.largeBC.tank(40, 40)
+sensors.nxtTouch3.pauseUntil(ButtonEvent.Pressed)
+motors.largeBC.stop()
+music.playTone(Note.C5, music.beat(BeatFraction.Half))
+motors.largeBC.tank(-40, -40, 1, MoveUnit.Rotations)
+brick.showLargeString(&quot;Bump!&quot;, 3)
+</code></pre></details>
+<div class="keep"><h2>How it works</h2>
+<ul class="plain explain"><li><strong>pause until</strong> keeps the program on that block until something happens: first the ENTER button, then the touch sensor.</li><li><strong>tank 40 40</strong> has no <strong>how far</strong>, so the wheels start and the program moves straight on to the next block: the robot drives while it waits for the touch. After the bump, <strong>stop</strong> halts both wheels.</li><li>The port picture on the sensor block must match the cable: the touch sensor is on port 3.</li></ul></div>
+<div class="keep"><h2>Try it</h2>
+<ol class="steps"><li>Put the robot one metre from a wall and press ENTER.</li><li>Pressing the touch sensor by hand stops it too.</li></ol></div>
+<div class="challenge"><h3>Challenge</h3><p>After the bump, turn and drive on again, over and over. That is project 03, the bumper robot.</p></div>
+<h2>Projects that use this lesson</h2><p class="chip-links"><a class="lesson-chip" href="../projects/01-motor-check.html">01 Motor check</a><a class="lesson-chip" href="../projects/03-bumper.html">03 Bumper robot</a><a class="lesson-chip" href="../projects/04-obstacle-avoider.html">04 Obstacle avoider</a><a class="lesson-chip" href="../projects/09-reaction-game.html">09 Reaction game</a><a class="lesson-chip" href="../projects/17-sorting-machine.html">17 Sorting machine</a></p>
+<nav class="pager"><a href="06-buttons.html">← Lesson 6 · Buttons and events</a><a href="08-sensors.html">Lesson 8 · Read the sensors →</a></nav>
+</article>
+</main>
+<footer class="bottom">
+  <div class="wrap">
+    <p>LEGO® and MINDSTORMS® are trademarks of the LEGO Group, which is not associated with this project. Device images from the Pybricks documentation (MIT licence).</p>
+    <p><a href="https://github.com/faustinopalma/mindstorms-vicky">github.com/faustinopalma/mindstorms-vicky</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

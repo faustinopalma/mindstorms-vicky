@@ -13,6 +13,7 @@
     <a class="brand" href="index.html"><img src="assets/img/ev3-brick.png" alt=""><span>Vicky 的机器人套装</span></a>
     <nav class="menu">
       <a class="active" href="index.html">首页</a>
+      <a href="learn/index.html">学编程</a>
       <a href="guide.html">使用指南</a>
       <a href="index.html#projects">项目</a>
       <a href="index.html#print">打印版</a>
@@ -27,7 +28,7 @@
     <h1>Vicky 的机器人套装</h1>
     <p class="subtitle">LEGO® MINDSTORMS® EV3 程序块 · 4 个电机 · 4 个传感器</p>
     <p>用积木搭一个机器人，再在电脑上拼一段程序，机器人就能走路、听到拍手、感觉到触碰、测出前面的东西有多远。这里介绍每个部件怎么工作、怎么开始，还有十七个可以直接试的项目。</p>
-    <p class="hero-buttons"><a class="button primary" href="#start">第一个程序</a><a class="button" href="#projects">项目</a></p>
+    <p class="hero-buttons"><a class="button primary" href="#start">第一个程序</a><a class="button" href="#learn">学编程</a><a class="button" href="#projects">项目</a></p>
   </div>
   <img class="hero-img" src="assets/img/kit-overview.png" alt="">
 </div>
@@ -51,9 +52,15 @@
 <section id="try" class="wrap"><h2>先试一试，不用电脑</h2><p>程序块里已经装好了 <strong>explorer</strong>（探索器）程序。在第二个选项卡（File Navigation）里打开 <strong>BrkProg_SAVE</strong> 文件夹，选 <strong>explorer</strong>，按中间键。</p><p>屏幕用大字显示四个传感器的数值。按触碰传感器，把手放到超声波传感器前面再慢慢拿开，对着声音传感器拍手，把光线传感器放在白纸和黑纸上，看看数字怎么变化。</p><p>左右键选择电机，按住上键或下键电机就会转动，中间键把角度归零。按返回键退出。</p><p>程序块自带的 <strong>Port View</strong>（端口查看）也能看到所有数值，在第三个选项卡（Brick Apps）里。</p></section>
 <section id="start" class="wrap">
 <h2>第一个程序</h2>
-<ol class="steps"><li>用 Edge 或 Chrome 打开 <strong>brickcode.org</strong>，点 <strong>新建项目</strong>，起一个名字。</li><li>点右上角的齿轮图标 → <strong>扩展</strong>，粘贴 <code>https://github.com/faustinopalma/mindstorms-vicky</code>，按回车，点 <strong>nxt-ultrasonic</strong> 卡片。NXT 传感器的积木会出现在 <strong>传感器</strong> 里。</li><li>从左边的分类里把积木拖到工作区，拼成程序。左边的模拟器会马上显示效果。</li><li>用 USB 线连接程序块和电脑，点 <strong>下载</strong>。</li><li>把下载的 <code>.uf2</code> 文件复制到名为 <strong>EV3</strong> 的驱动器。复制完成后程序会自动运行，以后在 <strong>BrkProg_SAVE</strong> 文件夹里还能找到它。</li></ol>
+<ol class="steps"><li>用 Edge 或 Chrome 打开 <strong>brickcode.org</strong>，点 <strong>新建项目</strong>，起一个名字。</li><li>点右上角的齿轮图标 → <strong>扩展</strong>，粘贴 <code>https://github.com/faustinopalma/mindstorms-vicky</code>，按回车，点 <strong>nxt-ultrasonic</strong> 卡片。NXT 传感器的积木会出现在新的 <strong>NXT</strong> 类别里。</li><li>从左边的分类里把积木拖到工作区，拼成程序。左边的模拟器会马上显示效果。</li><li>用 USB 线连接程序块和电脑，点 <strong>下载</strong>。</li><li>把下载的 <code>.uf2</code> 文件复制到名为 <strong>EV3</strong> 的驱动器。复制完成后程序会自动运行，以后在 <strong>BrkProg_SAVE</strong> 文件夹里还能找到它。</li></ol>
 <p class="tip"><strong>屏幕上的大字：</strong> <strong>程序块 → 屏幕</strong> 里有 <code>显示大号字符串</code>、<code>显示大号数字</code> 和 <code>显示大号数值</code> 三块积木。字比普通的大一倍，每屏 6 行，离远一点也看得清。</p>
 <p class="tip"><strong>用现成的项目：</strong> 打开项目页面，点 <strong>复制代码</strong>。在 BrickCode 里新建项目并添加扩展，点上方的 <strong>JavaScript</strong>，删掉原来的代码，粘贴，再点回 <strong>方块</strong> 就能看到积木。</p>
+</section>
+<section id="learn" class="wrap">
+<h2>一步一步学编程</h2>
+<p>不会编程也没关系。第 0 课介绍积木，第 1 到第 11 课一步一步地教，每一课都有积木图和思路图。</p>
+<p class="chip-links"><a class="lesson-chip" href="learn/00-blocks.html">第 0 课 · 积木是怎么工作的</a><a class="lesson-chip" href="learn/01-hello.html">第 1 课 · 你好，Vicky！</a><a class="lesson-chip" href="learn/02-countdown.html">第 2 课 · 倒计时</a><a class="lesson-chip" href="learn/03-motor.html">第 3 课 · 让电机转起来</a><a class="lesson-chip" href="learn/04-drive.html">第 4 课 · 让机器人走起来</a><a class="lesson-chip" href="learn/05-repeat.html">第 5 课 · 重复和无限循环</a><a class="lesson-chip" href="learn/06-buttons.html">第 6 课 · 按钮和事件</a><a class="lesson-chip" href="learn/07-touch.html">第 7 课 · 等待触碰</a><a class="lesson-chip" href="learn/08-sensors.html">第 8 课 · 读传感器的数值</a><a class="lesson-chip" href="learn/09-if.html">第 9 课 · 如果……就……否则……</a><a class="lesson-chip" href="learn/10-variables.html">第 10 课 · 变量：会记数的程序</a><a class="lesson-chip" href="learn/11-design.html">第 11 课 · 设计你自己的机器人</a></p>
+<p><a class="button primary" href="learn/00-blocks.html">从第 0 课开始</a></p>
 </section>
 <section id="projects" class="wrap">
 <h2>项目</h2>

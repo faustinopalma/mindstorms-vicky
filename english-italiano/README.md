@@ -34,7 +34,7 @@ A LEGO MINDSTORMS robot kit for Vicky: one EV3 brick plus four motors and the to
    | D | Extra motor | 4 | Sound sensor |
 
 2. Open [brickcode.org](https://brickcode.org) in Edge or Chrome and click **New Project**.
-3. **Gear icon → Extensions**, paste `https://github.com/faustinopalma/mindstorms-vicky`, press Enter and click the **nxt-ultrasonic** card. The NXT ultrasonic, touch, light and sound blocks appear under **Sensors → NXT**.
+3. **Gear icon → Extensions**, paste `https://github.com/faustinopalma/mindstorms-vicky`, press Enter and click the **nxt-ultrasonic** card. The NXT ultrasonic, touch, light and sound blocks appear in a new **NXT** category.
 4. Build the program, click **Download**, connect the brick by USB and copy the `.uf2` file to the **EV3** drive. The program starts by itself when the copy is complete.
 
 ### Examples
@@ -134,7 +134,7 @@ Un set robotico LEGO MINDSTORMS per Vicky: un mattoncino EV3 con quattro motori 
    | D | Motore aggiuntivo | 4 | Sensore di suono |
 
 2. Apri [brickcode.org](https://brickcode.org) in Edge o Chrome e fai clic su **New Project**.
-3. **Icona a ingranaggio → Extensions**, incolla `https://github.com/faustinopalma/mindstorms-vicky`, premi Invio e fai clic sulla scheda **nxt-ultrasonic**. I blocchi NXT per ultrasuoni, contatto, luce e suono compaiono in **Sensori → NXT**.
+3. **Icona a ingranaggio → Extensions**, incolla `https://github.com/faustinopalma/mindstorms-vicky`, premi Invio e fai clic sulla scheda **nxt-ultrasonic**. I blocchi NXT per ultrasuoni, contatto, luce e suono compaiono nella nuova categoria **NXT**.
 4. Costruisci il programma, fai clic su **Download**, collega il mattoncino via USB e copia il file `.uf2` sull'unità **EV3**. Finita la copia, il programma parte da solo.
 
 ### Esempi

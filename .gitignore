@@ -8,3 +8,4 @@ pxt_modules/
 
 site/_print/
 site/__pycache__/
+site/_render/

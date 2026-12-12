@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lezione 8 · Leggi i sensori – Il kit robot di Vicky</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="../../assets/img/ev3-brick.png">
+</head>
+<body class="lang-it">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../index.html"><img src="../../assets/img/ev3-brick.png" alt=""><span>Il kit robot di Vicky</span></a>
+    <nav class="menu">
+      <a href="../index.html">Home</a>
+      <a class="active" href="index.html">Impara</a>
+      <a href="../guide.html">Guida</a>
+      <a href="../index.html#projects">Progetti</a>
+      <a href="../index.html#print">Da stampare</a>
+    </nav>
+    <nav class="langs"><a href="../../learn/08-sensors.html" lang="zh-CN">中文</a><a href="../../en/learn/08-sensors.html" lang="en">English</a><a class="current" href="08-sensors.html" lang="it">Italiano</a></nav>
+  </div>
+</header>
+<main>
+<article class="wrap lesson">
+<p class="crumbs"><a href="index.html">← Tutte le lezioni</a></p>
+<h1><span class="lesson-num">8</span> Leggi i sensori <span class="badge robot">Serve il robot vero (sensori)</span></h1>
+<p class="lead"><strong>Obiettivo:</strong> Vedere sullo schermo i numeri misurati dai sensori a ultrasuoni, di luce e di suono.</p>
+<div class="callout"><h3>Preparazione</h3><p>Sensore di luce sulla porta <strong>1</strong>, a ultrasuoni sulla <strong>2</strong>, di suono sulla <strong>4</strong>.</p></div>
+<div class="keep"><h2>Blocchi nuovi</h2><div class="newblocks"><div class="newblock"><div class="newblock-img"><img class="blk" src="../../assets/blocks/en/b-showLargeValue.png" width="405" height="58" alt="" loading="lazy"></div><div><p class="newblock-cat"><span class="cat" style="background:#68C3E2;color:#1d2733">Brick</span></p><p>Scrive un nome e un numero, per esempio "cm 23". Nel foro tondo ci va un blocco sensore.</p></div></div><div class="newblock"><div class="newblock-img"><img class="blk" src="../../assets/blocks/en/b-distance.png" width="308" height="56" alt="" loading="lazy"></div><div><p class="newblock-cat"><span class="cat" style="background:#C8509B;color:#fff">NXT</span></p><p>Distanza misurata dal sensore a ultrasuoni in cm (0–255; 255 vuol dire niente davanti).</p></div></div><div class="newblock"><div class="newblock-img"><img class="blk" src="../../assets/blocks/en/b-light.png" width="423" height="56" alt="" loading="lazy"></div><div><p class="newblock-cat"><span class="cat" style="background:#C8509B;color:#fff">NXT</span></p><p>Luminosità vista dal sensore di luce: 0 buio, 100 molto chiaro. La carta bianca dà un numero alto, quella nera basso.</p></div></div><div class="newblock"><div class="newblock-img"><img class="blk" src="../../assets/blocks/en/b-sound.png" width="422" height="56" alt="" loading="lazy"></div><div><p class="newblock-cat"><span class="cat" style="background:#C8509B;color:#fff">NXT</span></p><p>Volume sentito dal sensore di suono: 0 silenzio, 100 molto forte.</p></div></div></div></div>
+<div class="keep"><h2>Il programma a blocchi</h2><div class="program"><div class="program-flow"><h3>Come funziona il programma</h3><svg class="flow" viewBox="0 0 169 285" width="220" height="370" role="img" style="font-family:&quot;Segoe UI&quot;, &quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Noto Sans SC&quot;, sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah96" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a6573"/></marker></defs><rect x="50.7" y="12.0" width="90.0" height="33" rx="16.5" fill="#009FE3" stroke="#1d2733" stroke-opacity="0.25" stroke-width="2"/><text x="95.7" y="34.0" fill="#fff" font-size="14" font-weight="bold" text-anchor="middle">forever</text><polyline points="95.7,45.0 95.7,67.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah96)"/><rect x="34.0" y="67.0" width="123.4" height="31" rx="8" fill="#68C3E2"/><text x="95.7" y="87.0" fill="#1d2733" font-size="13" font-weight="normal" text-anchor="middle">Riga 1: distanza</text><polyline points="95.7,98.0 95.7,120.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah96)"/><rect x="48.0" y="120.0" width="95.4" height="31" rx="8" fill="#68C3E2"/><text x="95.7" y="140.0" fill="#1d2733" font-size="13" font-weight="normal" text-anchor="middle">Riga 2: luce</text><polyline points="95.7,151.0 95.7,173.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah96)"/><rect x="43.0" y="173.0" width="105.4" height="31" rx="8" fill="#68C3E2"/><text x="95.7" y="193.0" fill="#1d2733" font-size="13" font-weight="normal" text-anchor="middle">Riga 3: suono</text><polyline points="95.7,204.0 95.7,226.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah96)"/><rect x="40.9" y="226.0" width="109.6" height="31" rx="8" fill="#009FE3"/><text x="95.7" y="246.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">Aspetta 0,1 s</text><polyline points="95.7,257.0 95.7,273.0 16.0,273.0 16.0,56.0 92.7,56.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah96)"/></svg></div><div class="program-blocks"><h3>Il programma a blocchi</h3><a class="blk-link" href="../../assets/blocks/en/l08.png"><img class="blk" src="../../assets/blocks/en/l08.png" width="828" height="316" alt="" loading="lazy"></a></div></div></div><details class="code-block"><summary>Mostra il codice JavaScript (da copiare)</summary><div class="code-head"><button class="button copy" data-copied="Copiato">Copia codice</button></div><pre class="code"><code>forever(function () {
+    brick.showLargeValue(&quot;cm&quot;, sensors.nxtUltrasonic2.distance(), 1)
+    brick.showLargeValue(&quot;light&quot;, sensors.nxtLight1.light(NXTLightIntensityMode.Reflected), 2)
+    brick.showLargeValue(&quot;sound&quot;, sensors.nxtSound4.soundLevel(NXTSoundSensorMode.DbA), 3)
+    pause(100)
+})
+</code></pre></details>
+<div class="keep"><h2>Come funziona</h2>
+<ul class="plain explain"><li>Un blocco sensore tondo dà un numero. Mettilo nel foro tondo di <strong>show large value</strong> e lo schermo mostra quel numero.</li><li>Il programma è dentro <strong>forever</strong> e si aggiorna ogni 0,1 secondi, quindi i numeri seguono quello che sentono i sensori.</li><li>Annota qualche numero: il valore della luce su carta bianca e nera, la distanza della mano a 10 cm, il suono di un battito di mani. I programmi successivi usano numeri come questi per decidere.</li></ul></div>
+<div class="keep"><h2>Prova</h2>
+<ol class="steps"><li>Metti la mano davanti al sensore a ultrasuoni e allontanala piano.</li><li>Tieni il sensore di luce a circa 1 cm da un foglio bianco, poi da uno nero.</li><li>Batti le mani, parla, poi stai in silenzio e guarda il numero del suono.</li></ol></div>
+<div class="challenge"><h3>Sfida</h3><p>Trova il numero a metà tra bianco e nero: (bianco + nero) ÷ 2. L'inseguitore di linea (06) e la macchina smistatrice (17) usano questo numero.</p></div>
+<h2>Progetti che usano questa lezione</h2><p class="chip-links"><a class="lesson-chip" href="../projects/02-sensor-dashboard.html">02 Esploratore del mattoncino</a><a class="lesson-chip" href="../projects/06-line-follower.html">06 Segui-linea</a><a class="lesson-chip" href="../projects/07-distance-alarm.html">07 Allarme di distanza</a><a class="lesson-chip" href="../projects/08-theremin.html">08 Theremin</a><a class="lesson-chip" href="../projects/10-clap-o-meter.html">10 Applausometro</a><a class="lesson-chip" href="../projects/11-remote-control-car.html">11 Auto radiocomandata</a><a class="lesson-chip" href="../projects/12-secret-treasure-box.html">12 Scrigno segreto</a><a class="lesson-chip" href="../projects/13-robot-pet.html">13 Robot cucciolo</a><a class="lesson-chip" href="../projects/14-radar.html">14 Radar</a><a class="lesson-chip" href="../projects/15-sumo.html">15 Robot sumo</a><a class="lesson-chip" href="../projects/17-sorting-machine.html">17 Smistatore</a></p>
+<nav class="pager"><a href="07-touch.html">← Lezione 7 · Aspetta un tocco</a><a href="09-if.html">Lezione 9 · Se… allora… altrimenti →</a></nav>
+</article>
+</main>
+<footer class="bottom">
+  <div class="wrap">
+    <p>LEGO® e MINDSTORMS® sono marchi del Gruppo LEGO, che non è collegato a questo progetto. Immagini dei dispositivi dalla documentazione Pybricks (licenza MIT).</p>
+    <p><a href="https://github.com/faustinopalma/mindstorms-vicky">github.com/faustinopalma/mindstorms-vicky</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

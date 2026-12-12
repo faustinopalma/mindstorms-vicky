@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 11 · Design your own robot – Vicky&#x27;s robot kit</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="../../assets/img/ev3-brick.png">
+</head>
+<body class="lang-en">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../index.html"><img src="../../assets/img/ev3-brick.png" alt=""><span>Vicky's robot kit</span></a>
+    <nav class="menu">
+      <a href="../index.html">Home</a>
+      <a class="active" href="index.html">Learn</a>
+      <a href="../guide.html">Guide</a>
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#print">Print</a>
+    </nav>
+    <nav class="langs"><a href="../../learn/11-design.html" lang="zh-CN">中文</a><a class="current" href="11-design.html" lang="en">English</a><a href="../../it/learn/11-design.html" lang="it">Italiano</a></nav>
+  </div>
+</header>
+<main>
+<article class="wrap lesson">
+<p class="crumbs"><a href="index.html">← All lessons</a></p>
+<h1><span class="lesson-num">11</span> Design your own robot <span class="badge robot">Needs the real robot (sensors)</span></h1>
+<p class="lead"><strong>Goal:</strong> Put the blocks together: a robot that avoids obstacles by itself, and a method for designing new programs.</p>
+<div class="callout"><h3>Set-up</h3><p>Car: B left wheel, C right wheel, ultrasonic sensor on port <strong>2</strong> facing forward.</p></div>
+
+<div class="program wide"><div class="keep"><h2>The program in blocks</h2><div class="program-flow"><h3>How the program works</h3><svg class="flow" viewBox="0 0 531 354" width="690" height="460" role="img" style="font-family:&quot;Segoe UI&quot;, &quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Noto Sans SC&quot;, sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah56" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a6573"/></marker></defs><rect x="38.1" y="12.0" width="93.1" height="33" rx="16.5" fill="#009FE3" stroke="#1d2733" stroke-opacity="0.25" stroke-width="2"/><text x="84.6" y="34.0" fill="#fff" font-size="14" font-weight="bold" text-anchor="middle">on start</text><polyline points="84.6,45.0 84.6,67.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah56)"/><rect x="12.0" y="67.0" width="145.2" height="31" rx="8" fill="#68C3E2"/><text x="84.6" y="87.0" fill="#1d2733" font-size="13" font-weight="normal" text-anchor="middle">Screen: ENTER = go</text><polyline points="84.6,98.0 84.6,120.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah56)"/><rect x="23.4" y="120.0" width="122.5" height="31" rx="8" fill="#68C3E2"/><text x="84.6" y="140.0" fill="#1d2733" font-size="13" font-weight="normal" text-anchor="middle">Wait for ENTER</text><polyline points="84.6,151.0 84.6,173.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah56)"/><rect x="20.5" y="173.0" width="128.2" height="31" rx="8" fill="#68C3E2"/><text x="84.6" y="193.0" fill="#1d2733" font-size="13" font-weight="normal" text-anchor="middle">Clear the screen</text><polyline points="84.6,204.0 84.6,226.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah56)"/><rect x="60.9" y="226.0" width="47.4" height="24" rx="12" fill="#fff" stroke="#5a6573" stroke-width="2"/><text x="84.6" y="242.0" fill="#5a6573" font-size="12" font-weight="bold" text-anchor="middle">end</text><rect x="322.0" y="12.0" width="90.0" height="33" rx="16.5" fill="#009FE3" stroke="#1d2733" stroke-opacity="0.25" stroke-width="2"/><text x="367.0" y="34.0" fill="#fff" font-size="14" font-weight="bold" text-anchor="middle">forever</text><polyline points="367.0,45.0 367.0,67.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah56)"/><polyline points="287.9,83.5 271.9,83.5 271.9,122.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah56)"/><rect x="236.9" y="122.0" width="70.0" height="31" rx="8" fill="#00852B"/><text x="271.9" y="142.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">Stop</text><polyline points="271.9,153.0 271.9,175.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah56)"/><rect x="236.9" y="175.0" width="70.0" height="31" rx="8" fill="#D67923"/><text x="271.9" y="195.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">Beep</text><polyline points="271.9,206.0 271.9,228.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah56)"/><rect x="223.2" y="228.0" width="97.4" height="31" rx="8" fill="#00852B"/><text x="271.9" y="248.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">Back 1 turn</text><polyline points="271.9,259.0 271.9,281.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah56)"/><rect x="236.9" y="281.0" width="70.0" height="31" rx="8" fill="#00852B"/><text x="271.9" y="301.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">Turn</text><polyline points="271.9,312.0 271.9,326.0 367.0,326.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round"/><text x="283.9" y="78.5" fill="#00852b" font-size="11" font-weight="bold" text-anchor="end">yes</text><polyline points="446.0,83.5 462.0,83.5 462.0,122.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah56)"/><rect x="405.2" y="122.0" width="113.7" height="31" rx="8" fill="#00852B"/><text x="462.0" y="142.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">Drive forward</text><polyline points="462.0,153.0 462.0,326.0 367.0,326.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round"/><text x="450.0" y="78.5" fill="#d01012" font-size="11" font-weight="bold" text-anchor="start">no</text><polygon points="287.9,83.5 301.9,67.0 432.0,67.0 446.0,83.5 432.0,100.0 301.9,100.0" fill="#C8509B"/><text x="367.0" y="88.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">Distance &lt; 20 cm?</text><polyline points="367.0,326.0 367.0,342.0 205.2,342.0 205.2,56.0 364.0,56.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah56)"/></svg></div></div><div class="program-blocks"><h3>The program in blocks</h3><a class="blk-link" href="../../assets/blocks/en/l11.png"><img class="blk" src="../../assets/blocks/en/l11.png" width="727" height="784" alt="" loading="lazy"></a></div></div><details class="code-block"><summary>Show the JavaScript code (to copy)</summary><div class="code-head"><button class="button copy" data-copied="Copied">Copy code</button></div><pre class="code"><code>brick.showLargeString(&quot;ENTER = go&quot;, 1)
+brick.buttonEnter.pauseUntil(ButtonEvent.Pressed)
+brick.clearScreen()
+forever(function () {
+    if (sensors.nxtUltrasonic2.distance() &lt; 20) {
+        motors.largeBC.stop()
+        music.playTone(Note.C5, music.beat(BeatFraction.Quarter))
+        motors.largeBC.tank(-40, -40, 1, MoveUnit.Rotations)
+        motors.largeBC.tank(40, -40, 1, MoveUnit.Rotations)
+    } else {
+        motors.largeBC.tank(50, 50)
+    }
+    pause(20)
+})
+</code></pre></details>
+<div class="keep"><h2>How it works</h2>
+<ul class="plain explain"><li>This program uses only blocks you already know: wait for ENTER (lesson 7), forever (lesson 5), if… else (lesson 9), tank motors (lesson 4).</li><li>A method for new programs: ① Say in one sentence what the robot should do. ② Draw the flowchart: which steps, which questions, what happens on yes and on no. ③ Find a block for each box. ④ Test a small piece at a time. ⑤ Change one number at a time and watch what changes.</li></ul></div>
+<div class="keep"><h2>Try it</h2>
+<ol class="steps"><li>Build a small maze on the floor with books or boxes and let the robot drive through it.</li><li>Change 20 to 10 or 40 and see which works best.</li></ol></div>
+<div class="challenge"><h3>Challenge</h3><p>Add the touch sensor as a bumper: if the robot hits something the ultrasonic sensor missed, it backs up too.</p></div>
+<h2>Projects that use this lesson</h2><p class="chip-links"><a class="lesson-chip" href="../projects/04-obstacle-avoider.html">04 Obstacle avoider</a></p>
+<nav class="pager"><a href="10-variables.html">← Lesson 10 · Variables: a program that counts</a><span></span></nav>
+</article>
+</main>
+<footer class="bottom">
+  <div class="wrap">
+    <p>LEGO® and MINDSTORMS® are trademarks of the LEGO Group, which is not associated with this project. Device images from the Pybricks documentation (MIT licence).</p>
+    <p><a href="https://github.com/faustinopalma/mindstorms-vicky">github.com/faustinopalma/mindstorms-vicky</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

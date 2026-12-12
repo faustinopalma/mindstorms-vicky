@@ -141,8 +141,61 @@ pre.code code { background: none; padding: 0; color: inherit; font-family: Conso
 .bottom { margin-top: 40px; background: var(--ink); color: #cfd6df; padding: 20px 0; font-size: 0.9rem; }
 .bottom a { color: #fff; }
 
+/* learning path */
+.learn, .lesson { padding-top: 24px; padding-bottom: 30px; }
+.lesson h1 { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 2rem; margin: 0 0 10px; }
+.lesson h2 { margin-top: 34px; }
+.lesson-num { display: inline-flex; align-items: center; justify-content: center; min-width: 1.7em; height: 1.7em; border-radius: 50%; background: var(--red); color: #fff; font-weight: 800; flex: none; }
+.lesson-list { display: grid; gap: 12px; margin-top: 18px; }
+.lesson-card { display: flex; gap: 16px; align-items: flex-start; padding: 14px 18px; border: 1px solid var(--line); border-radius: var(--radius); color: var(--ink); text-decoration: none; transition: transform 0.15s, box-shadow 0.15s; }
+.lesson-card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.08); }
+.lesson-card .lesson-num { font-size: 1.3rem; }
+.lesson-card h3 { font-size: 1.15rem; }
+.lesson-card p { margin: 2px 0; }
+.lesson-meta { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-top: 6px !important; }
+.cat { display: inline-block; border-radius: 6px; padding: 1px 9px; font-weight: 700; font-size: 0.85rem; }
+.badge { display: inline-block; border-radius: 20px; padding: 1px 10px; font-size: 0.8rem; font-weight: 600; border: 1px solid var(--line); }
+.badge.sim { background: #e7f6ec; color: var(--green); border-color: #b9e2c6; }
+.badge.robot { background: #fff6cc; color: #7a5b00; border-color: #e8c400; }
+.lesson h1 .badge { font-size: 0.85rem; }
+.chip-links { display: flex; gap: 8px; flex-wrap: wrap; }
+.lesson-chip { display: inline-block; padding: 4px 12px; border-radius: 20px; background: var(--soft); border: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: 0.92rem; }
+.lesson-chip:hover { border-color: var(--blue); color: var(--blue); }
+
+.newblocks { display: grid; gap: 12px; }
+.newblock { display: grid; grid-template-columns: minmax(160px, auto) 1fr; gap: 18px; align-items: center; padding: 12px 16px; border: 1px solid var(--line); border-radius: var(--radius); }
+.newblock p { margin: 2px 0; }
+.newblock-img { min-width: 160px; }
+img.blk { height: auto; max-width: 100%; display: block; }
+.blk-link { display: inline-block; }
+.program { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; margin-bottom: 14px; }
+.program.wide { grid-template-columns: 1fr; }
+.program > .keep { min-width: 0; }
+.program h3 { color: var(--muted); font-size: 1rem; margin-bottom: 8px; }
+.program-blocks, .program-flow { background: var(--soft); border-radius: var(--radius); padding: 14px; overflow-x: auto; }
+svg.flow { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+.flow-wrap, .blocks-wrap { background: var(--soft); border-radius: var(--radius); padding: 14px; overflow-x: auto; }
+img.blk-big { margin: 0 auto; }
+.explain li { margin-bottom: 10px; }
+.challenge { background: #fff6cc; border-left: 6px solid var(--yellow); border-radius: 8px; padding: 10px 18px; margin-top: 18px; }
+.challenge p { margin: 4px 0; }
+details.code-block { margin-top: 18px; }
+details.code-block summary { cursor: pointer; font-weight: 600; color: var(--blue); padding: 6px 0; }
+
+.editor-shot { border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+.shapes { display: grid; gap: 12px; }
+.shape { display: grid; grid-template-columns: 260px 1fr; gap: 18px; align-items: center; padding: 12px 16px; border: 1px solid var(--line); border-radius: var(--radius); }
+.shape-imgs { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.shape p { margin: 4px 0 0; }
+.field-imgs { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; }
+ul.cats { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 8px; }
+ul.cats .cat { min-width: 90px; text-align: center; margin-right: 8px; }
+.flow-legend { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: center; }
+.flow-legend > div { background: var(--soft); border-radius: var(--radius); padding: 14px; }
+
 @media (max-width: 800px) {
   .hero-inner, .two, .project-head { grid-template-columns: 1fr; }
+  .program, .flow-legend, .shape, .newblock { grid-template-columns: 1fr; }
   .how { flex-direction: column; }
   .how-arrow { transform: rotate(90deg); }
   .hero h1 { font-size: 2rem; }

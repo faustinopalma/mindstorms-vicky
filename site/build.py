@@ -10,6 +10,7 @@ import os
 import posixpath
 import re
 import shutil
+import struct
 import subprocess
 import sys
 from pathlib import Path
@@ -20,6 +21,8 @@ import segno
 sys.path.insert(0, str(Path(__file__).parent))
 from content import (EXT_URL, GUIDE_MD, HTML_LANG, LANG_NAMES, LANGS, PORT_NAMES, PREFIX,  # noqa: E402
                      PROJECT_IMAGE, PROJECT_TITLES, REPO_URL, SITE_URL, T)
+from lessons import (BLOCKS, CAT_ORDER, CATS, LESSON0, LESSONS, LT, PROJECT_FLOWS,  # noqa: E402
+                     PROJECT_LESSONS, lesson_projects)
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
@@ -160,7 +163,8 @@ def page(lang, path, title, body, active=""):
 
     def nav(key, href, name):
         cls = ' class="active"' if active == name else ""
-        return f'<a{cls} href="{href}">{t[key]}</a>'
+        label = LT[lang][key] if key in LT[lang] else t[key]
+        return f'<a{cls} href="{href}">{label}</a>'
 
     return f"""<!DOCTYPE html>
 <html lang="{HTML_LANG[lang]}">
@@ -177,6 +181,7 @@ def page(lang, path, title, body, active=""):
     <a class="brand" href="{home}"><img src="{rel(path, 'assets/img/ev3-brick.png')}" alt=""><span>{t['site_title']}</span></a>
     <nav class="menu">
       {nav('nav_home', home, 'home')}
+      {nav('nav_learn', rel(path, PREFIX[lang] + 'learn/index.html'), 'learn')}
       {nav('nav_guide', guide, 'guide')}
       {nav('nav_projects', projects, 'projects')}
       {nav('nav_print', printable, 'print')}
@@ -307,7 +312,7 @@ def build_home(lang, projects):
     <h1>{t['site_title']}</h1>
     <p class="subtitle">{t['subtitle']}</p>
     <p>{inline(t['intro'])}</p>
-    <p class="hero-buttons"><a class="button primary" href="#start">{t['start_h']}</a><a class="button" href="#projects">{t['projects_h']}</a></p>
+    <p class="hero-buttons"><a class="button primary" href="#start">{t['start_h']}</a><a class="button" href="#learn">{LT[lang]['nav_learn']}</a><a class="button" href="#projects">{t['projects_h']}</a></p>
   </div>
   <img class="hero-img" src="{rel(path, 'assets/img/kit-overview.png')}" alt="">
 </div>
@@ -317,6 +322,7 @@ def build_home(lang, projects):
 {section_ports(lang)}
 {section_try(lang)}
 {section_start(lang)}
+{section_learn(lang, path)}
 {section_projects(lang, path, projects)}
 <section id="more" class="wrap two">
 <div class="panel"><h2>{t['guide_h']}</h2><p>{inline(t['guide_text'])}</p><p><a class="button primary" href="{rel(path, PREFIX[lang] + 'guide.html')}">{t['guide_btn']}</a></p></div>
@@ -353,10 +359,18 @@ def build_project(lang, projects, i):
 </div>
 <h2>{t['howto_h']}</h2>
 <ol class="steps">{howto}</ol>
+<h2>{LT[lang]['proj_lessons_h']}</h2>
+<p class="chip-links">{lesson_links(lang, path, PROJECT_LESSONS[p['num']])}</p>
+<h2>{LT[lang]['proj_flow_h']}</h2>
+<div class="flow-wrap">{flow_svg(PROJECT_FLOWS[p['num']], lang)}</div>
+<h2>{LT[lang]['proj_blocks_h']}</h2>
+<div class="blocks-wrap">{block_img(lang, 'p' + p['num'], lambda u: rel(path, u), density=1.5, cls='blk blk-big', link=True)}</div>
+<details class="code-block"><summary>{LT[lang]['show_js']}</summary>
 <div class="code-head"><h2>{t['code_h']} · {p['file']}</h2>
 <button class="button copy" data-copied="{t['copied']}">{t['copy']}</button>
 <a class="button" href="{BLOB}examples/{p['file']}">{t['github']}</a></div>
 <pre class="code"><code>{html.escape(p['code'])}</code></pre>
+</details>
 <nav class="pager">{prev_link}{next_link}</nav>
 </article>"""
     write(path, page(lang, path, f"{p['num']} {title} – {t['site_title']}", body, "projects"))
@@ -416,6 +430,427 @@ def build_guide(lang, projects):
     write(path, page(lang, path, f"{t['guide_page_title']} – {t['site_title']}", body, "guide"))
 
 
+# ---------------------------------------------------------------- flowcharts
+
+CJK = "\u2e80-\u9fff\u3000-\u303f\uff00-\uffef"
+NO_LINE_START = "，。、？！：；）》"
+FLOW_FONT = '"Segoe UI", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif'
+LINE_H = 17
+GAP = 22
+STROKE = "#5a6573"
+YES_COL, NO_COL = "#00852b", "#d01012"
+_flow_ids = [0]
+# display sizes: the web pages use the defaults, the booklet shrinks flowcharts and block pictures
+VIEW = {"flow_scale": 1.3, "density": 1.0}
+
+
+def text_w(s, size=13):
+    w = 0.0
+    for ch in s:
+        if re.match(f"[{CJK}]", ch):
+            w += 13.5
+        elif ch in "mwMW":
+            w += 10.5
+        elif ch.isupper() or ch.isdigit():
+            w += 8.2
+        elif ch in "il.,:;!|' ()":
+            w += 4.0
+        else:
+            w += 7.0
+    return w * size / 13
+
+
+def wrap(s, maxw):
+    tokens = re.findall(f"[{CJK}]|[^\\s{CJK}]+\\s*|\\s+", s)
+    lines, cur = [], ""
+    for tok in tokens:
+        if cur.strip() and tok not in NO_LINE_START and text_w((cur + tok).rstrip()) > maxw:
+            lines.append(cur.rstrip())
+            cur = tok.lstrip()
+        else:
+            cur += tok
+    if cur.strip():
+        lines.append(cur.rstrip())
+    return lines or [""]
+
+
+def ink_on(col):
+    r, g, b = (int(col[i:i + 2], 16) / 255 for i in (1, 3, 5))
+    return "#1d2733" if 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.55 else "#fff"
+
+
+class Box:
+    """Laid-out flowchart element: extent left/right of its centre line, height, and a draw function."""
+
+    def __init__(self, lw, rw, h, draw):
+        self.lw, self.rw, self.h, self.draw = lw, rw, h, draw
+
+
+def _text(out, cx, top, lines, color, size=13, weight="normal", anchor="middle"):
+    for i, line in enumerate(lines):
+        out.append(f'<text x="{cx:.1f}" y="{top + size + i * LINE_H:.1f}" fill="{color}" font-size="{size}" '
+                   f'font-weight="{weight}" text-anchor="{anchor}">{html.escape(line)}</text>')
+
+
+def _line(out, pts, ctx, arrow=True):
+    d = " ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
+    marker = f' marker-end="url(#{ctx["marker"]})"' if arrow else ""
+    out.append(f'<polyline points="{d}" fill="none" stroke="{STROKE}" stroke-width="2" stroke-linejoin="round"{marker}/>')
+
+
+def _lay(node, lang, ctx):
+    kind = node[0]
+    if kind == "do":
+        _, cat, label = node
+        lines = wrap(label[lang], 170)
+        w = max(70, max(text_w(x) for x in lines) + 24)
+        h = len(lines) * LINE_H + 14
+        col = CATS[cat][0]
+
+        def draw(out, cx, y):
+            out.append(f'<rect x="{cx - w / 2:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h}" rx="8" fill="{col}"/>')
+            _text(out, cx, y + 7, lines, ink_on(col))
+        return Box(w / 2, w / 2, h, draw)
+
+    if kind == "if":
+        _, cat, label, yes, no = node
+        lines = wrap(label[lang], 150)
+        slant = 14
+        hw = max(80, max(text_w(x) for x in lines) + 2 * slant + 16)
+        hh = len(lines) * LINE_H + 16
+        col = CATS[cat][0]
+        Y, N = _seq(yes, lang, ctx), _seq(no, lang, ctx)
+        yes_t, no_t = LT[lang]["yes"], LT[lang]["no"]
+        g = 30
+        yx = -max(g / 2 + Y.rw, hw / 2 + 16)
+        nx = max(g / 2 + N.lw, hw / 2 + 16)
+        top = hh + 22
+        bottom = top + max(Y.h, N.h)
+        merge = bottom + 14
+        lw = max(-yx + Y.lw, -yx + 4, hw / 2 + text_w(yes_t, 11) + 8)
+        rw = max(nx + N.rw, nx + 4, hw / 2 + text_w(no_t, 11) + 8)
+
+        def draw(out, cx, y):
+            mid = y + hh / 2
+            pts = [(cx - hw / 2, mid), (cx - hw / 2 + slant, y), (cx + hw / 2 - slant, y),
+                   (cx + hw / 2, mid), (cx + hw / 2 - slant, y + hh), (cx - hw / 2 + slant, y + hh)]
+            for bx, B, txt, tcol, anchor, side in ((cx + yx, Y, yes_t, YES_COL, "end", -1), (cx + nx, N, no_t, NO_COL, "start", 1)):
+                vertex = cx + side * hw / 2
+                if B.h:
+                    _line(out, [(vertex, mid), (bx, mid), (bx, y + top)], ctx)
+                    B.draw(out, bx, y + top)
+                    _line(out, [(bx, y + top + B.h), (bx, y + merge), (cx, y + merge)], ctx, arrow=False)
+                else:
+                    _line(out, [(vertex, mid), (bx, mid), (bx, y + merge), (cx, y + merge)], ctx, arrow=False)
+                _text(out, vertex + side * 4, mid - 16, [txt], tcol, 11, "bold", anchor)
+            out.append(f'<polygon points="{" ".join(f"{a:.1f},{b:.1f}" for a, b in pts)}" fill="{col}"/>')
+            _text(out, cx, y + 8, lines, ink_on(col))
+        return Box(lw, rw, merge, draw)
+
+    if kind == "loop":
+        _, cat, label, body = node
+        lines = wrap(label[lang], 170)
+        w = max(70, max(text_w(x) for x in lines) + 24)
+        h0 = len(lines) * LINE_H + 14
+        col = CATS[cat][0]
+        B = _seq(body, lang, ctx)
+        again, done = LT[lang]["again"], LT[lang]["done"]
+        L_ = max(w / 2, B.lw) + 16
+        R_ = max(w / 2, B.rw) + 16
+        yb = h0 + GAP + B.h
+        total = yb + 34
+
+        def draw(out, cx, y):
+            mid = y + h0 / 2
+            out.append(f'<rect x="{cx - w / 2:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h0}" rx="8" fill="{col}"/>')
+            _text(out, cx, y + 7, lines, ink_on(col))
+            _line(out, [(cx, y + h0), (cx, y + h0 + GAP)], ctx)
+            B.draw(out, cx, y + h0 + GAP)
+            _line(out, [(cx, y + yb), (cx, y + yb + 14), (cx - L_, y + yb + 14), (cx - L_, mid), (cx - w / 2, mid)], ctx)
+            _text(out, cx - L_ - 5, (mid + y + yb + 14) / 2 - 8, [again], YES_COL, 11, "bold", "end")
+            _line(out, [(cx + w / 2, mid), (cx + R_, mid), (cx + R_, y + total), (cx, y + total)], ctx, arrow=False)
+            _text(out, cx + R_ + 5, (mid + y + total) / 2 - 8, [done], STROKE, 11, "bold", "start")
+        return Box(L_ + text_w(again, 11) + 8, R_ + text_w(done, 11) + 8, total, draw)
+    raise ValueError(kind)
+
+
+def _seq(nodes, lang, ctx):
+    items = [_lay(n, lang, ctx) for n in nodes]
+    if not items:
+        return Box(0, 0, 0, lambda out, cx, y: None)
+    h = sum(i.h for i in items) + GAP * (len(items) - 1)
+
+    def draw(out, cx, y):
+        for k, it in enumerate(items):
+            if k:
+                _line(out, [(cx, y - GAP), (cx, y)], ctx)
+            it.draw(out, cx, y)
+            y += it.h + GAP
+    return Box(max(i.lw for i in items), max(i.rw for i in items), h, draw)
+
+
+def _script(script, lang, ctx):
+    kind, cat, label, nodes = script
+    lines = wrap(label[lang], 180)
+    w = max(90, max(text_w(x, 14) for x in lines) + 36)
+    ph = len(lines) * LINE_H + 16
+    col = CATS[cat][0]
+    B = _seq(nodes, lang, ctx)
+    yb = ph + (GAP + B.h if B.h else 0)
+    end = LT[lang]["end"]
+    ew = text_w(end, 12) + 28
+    lw, rw = max(w / 2, B.lw), max(w / 2, B.rw)
+    if kind == "forever":
+        back = max(w / 2, B.lw) + 18
+        lw = back + 4
+        total = yb + 16
+    else:
+        total = yb + GAP + 24
+
+    def draw(out, cx, y):
+        out.append(f'<rect x="{cx - w / 2:.1f}" y="{y:.1f}" width="{w:.1f}" height="{ph}" rx="{min(ph / 2, 18):.1f}" '
+                   f'fill="{col}" stroke="#1d2733" stroke-opacity="0.25" stroke-width="2"/>')
+        _text(out, cx, y + 8, lines, ink_on(col), 14, "bold")
+        if B.h:
+            _line(out, [(cx, y + ph), (cx, y + ph + GAP)], ctx)
+            B.draw(out, cx, y + ph + GAP)
+        if kind == "forever":
+            _line(out, [(cx, y + yb), (cx, y + yb + 16), (cx - back, y + yb + 16), (cx - back, y + ph + GAP / 2),
+                        (cx - 3, y + ph + GAP / 2)], ctx)
+        else:
+            _line(out, [(cx, y + yb), (cx, y + yb + GAP)], ctx)
+            out.append(f'<rect x="{cx - ew / 2:.1f}" y="{y + yb + GAP:.1f}" width="{ew:.1f}" height="24" rx="12" '
+                       f'fill="#fff" stroke="{STROKE}" stroke-width="2"/>')
+            _text(out, cx, y + yb + GAP + 4, [end], STROKE, 12, "bold")
+    return Box(lw, rw, total, draw)
+
+
+def flow_svg(scripts, lang):
+    """Flowchart of a program (lessons.py flow language) as inline SVG."""
+    _flow_ids[0] += 1
+    ctx = {"marker": f"ah{_flow_ids[0]}"}
+    boxes = [_script(s, lang, ctx) for s in scripts]
+    pad, sgap = 12, 44
+    out, x = [], pad
+    for b in boxes:
+        cx = x + b.lw
+        b.draw(out, cx, pad)
+        x = cx + b.rw + sgap
+    W = x - sgap + pad
+    H = max(b.h for b in boxes) + 2 * pad
+    return (f'<svg class="flow" viewBox="0 0 {W:.0f} {H:.0f}" width="{W * VIEW["flow_scale"]:.0f}" height="{H * VIEW["flow_scale"]:.0f}" role="img" '
+            f'style="font-family:{html.escape(FLOW_FONT)}" xmlns="http://www.w3.org/2000/svg">'
+            f'<defs><marker id="{ctx["marker"]}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" '
+            f'orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="{STROKE}"/></marker></defs>'
+            + "".join(out) + "</svg>")
+
+
+# ---------------------------------------------------------------- learning path
+
+BLOCK_IMAGES = SITE / "blocks"
+# BrickCode has no Italian locale, so the Italian pages show the English blocks.
+BLOCK_LANG = {"zh": "zh", "en": "en", "it": "en"}
+
+
+def png_size(f):
+    with open(f, "rb") as fh:
+        head = fh.read(24)
+    return struct.unpack(">II", head[16:24])
+
+
+def block_img(lang, bid, src, density=2, cls="blk", link=False):
+    """<img> of a rendered block picture; src(relative_path) gives the URL to use."""
+    lang = BLOCK_LANG[lang]
+    f = BLOCK_IMAGES / lang / f"{bid}.png"
+    if not f.exists():
+        print("missing block picture", lang, bid)
+        return ""
+    w, h = png_size(f)
+    density *= VIEW["density"]
+    url = src(f"assets/blocks/{lang}/{bid}.png")
+    tag = f'<img class="{cls}" src="{url}" width="{w / density:.0f}" height="{h / density:.0f}" alt="" loading="lazy">'
+    return f'<a class="blk-link" href="{url}">{tag}</a>' if link else tag
+
+
+def cat_chip(lang, cat):
+    col = CATS[cat][0]
+    return f'<span class="cat" style="background:{col};color:{ink_on(col)}">{html.escape(CATS[cat][1][lang])}</span>'
+
+
+def lesson_path(lang, lesson):
+    return f"{PREFIX[lang]}learn/{lesson['slug']}.html"
+
+
+def all_lessons():
+    return [dict(LESSON0, num=0)] + LESSONS
+
+
+def lesson_name(lang, lesson):
+    return f"{LT[lang]['lesson'].format(n=lesson['num'])} · {lesson['title'][lang]}"
+
+
+def badge(lang, lesson):
+    if lesson["num"] == 0:
+        return ""
+    if lesson["sim"]:
+        return f'<span class="badge sim">{LT[lang]["sim_ok"]}</span>'
+    return f'<span class="badge robot">{LT[lang]["robot_needed"]}</span>'
+
+
+def new_blocks_html(lang, lesson, src):
+    lt = LT[lang]
+    cards = []
+    for key in lesson["new"]:
+        b = BLOCKS[key]
+        cards.append(f'<div class="newblock"><div class="newblock-img">{block_img(lang, "b-" + key, src)}</div>'
+                     f'<div><p class="newblock-cat">{cat_chip(lang, b["cat"])}</p><p>{inline(b["desc"][lang])}</p></div></div>')
+    return f'<div class="keep"><h2>{lt["new_h"]}</h2><div class="newblocks">{"".join(cards)}</div></div>' if cards else ""
+
+
+def program_html(lang, prog, src, with_code=True, head=""):
+    """Flowchart next to the block picture; `head` is kept on the same page as the flowchart."""
+    lt = LT[lang]
+    code = ""
+    if with_code:
+        code = (f'<details class="code-block"><summary>{lt["show_js"]}</summary>'
+                f'<div class="code-head"><button class="button copy" data-copied="{T[lang]["copied"]}">{T[lang]["copy"]}</button></div>'
+                f'<pre class="code"><code>{html.escape(prog["code"])}</code></pre></details>')
+    flow = flow_svg(prog['flow'], lang)
+    flow = f"<div class=\"program-flow\"><h3>{lt['flow_h']}</h3>{flow}</div>"
+    blocks = f"<div class=\"program-blocks\"><h3>{lt['program_h']}</h3>{block_img(lang, prog['id'], src, link=with_code)}</div>"
+    if float(re.search(r'viewBox="0 0 ([\d.]+)', flow).group(1)) > 380:
+        # stacked: in print the blocks may move to the next page, the heading stays with the flowchart
+        return f'<div class="program wide"><div class="keep">{head}{flow}</div>{blocks}</div>{code}'
+    return f'<div class="keep">{head}<div class="program">{flow}{blocks}</div></div>{code}'
+
+
+def lesson_body(lang, lesson, src, with_code=True):
+    """Main content of lessons 1–11 (shared by the web page and the booklet)."""
+    lt = LT[lang]
+    setup = ""
+    if lesson.get("setup"):
+        setup = f'<div class="callout"><h3>{lt["setup_h"]}</h3><p>{inline(lesson["setup"][lang])}</p></div>'
+    progs = [program_html(lang, p, src, with_code, head=f"<h2>{lt['program_h']}</h2>" if i == 0 else "")
+             for i, p in enumerate(lesson["programs"])]
+    explain = "".join(f"<li>{inline(x[lang])}</li>" for x in lesson["explain"])
+    tries = "".join(f"<li>{inline(x[lang])}</li>" for x in lesson["try"])
+    return f"""<p class="lead"><strong>{lt['goal_h']}:</strong> {inline(lesson['goal'][lang])}</p>
+{setup}
+{new_blocks_html(lang, lesson, src)}
+{''.join(progs)}
+<div class="keep"><h2>{lt['explain_h']}</h2>
+<ul class="plain explain">{explain}</ul></div>
+<div class="keep"><h2>{lt['try_h']}</h2>
+<ol class="steps">{tries}</ol></div>
+<div class="challenge"><h3>{lt['challenge_h']}</h3><p>{inline(lesson['challenge'][lang])}</p></div>"""
+
+
+def lesson0_body(lang, src, editor_src):
+    lt = LT[lang]
+    z = LESSON0
+    editor = "".join(f"<li>{inline(x[lang])}</li>" for x in z["editor"])
+    shapes = []
+    for keys, name, text in z["shapes"]:
+        imgs = "".join(block_img(lang, "b-" + k, src) for k in keys)
+        shapes.append(f'<div class="shape"><div class="shape-imgs">{imgs}</div><div><h3>{name[lang]}</h3><p>{inline(text[lang])}</p></div></div>')
+    rules = "".join(f"<li>{inline(x[lang])}</li>" for x in z["rules"])
+    field_imgs = "".join(block_img(lang, "b-" + k, src) for k in z["fields_blocks"])
+    fields = "".join(f"<li>{inline(x[lang])}</li>" for x in z["fields"])
+    cats = "".join(f'<li>{cat_chip(lang, c)} {html.escape(CATS[c][2][lang])}</li>' for c in CAT_ORDER)
+    flow_items = "".join(f"<li>{inline(x[lang])}</li>" for x in z["flow_items"])
+    editor_img = ""
+    f = BLOCK_IMAGES / BLOCK_LANG[lang] / "editor.png"
+    if f.exists():
+        editor_img = f'<img class="editor-shot" src="{editor_src}" alt="">'
+    return f"""<p class="lead"><strong>{lt['goal_h']}:</strong> {inline(z['goal'][lang])}</p>
+<p>{inline(z['intro'][lang])}</p>
+<h2>{z['editor_h'][lang]}</h2>
+{editor_img}
+<ol class="steps">{editor}</ol>
+<h2>{z['shapes_h'][lang]}</h2>
+<p>{inline(z['shapes_intro'][lang])}</p>
+<div class="shapes">{''.join(shapes)}</div>
+<h2>{z['rules_h'][lang]}</h2>
+<ul class="plain">{rules}</ul>
+<h2>{z['fields_h'][lang]}</h2>
+<div class="field-imgs">{field_imgs}</div>
+<ul class="plain">{fields}</ul>
+<h2>{z['colours_h'][lang]}</h2>
+<p>{inline(z['colours_intro'][lang])}</p>
+<ul class="cats">{cats}</ul>
+<h2>{z['flow_h'][lang]}</h2>
+<p>{inline(z['flow_intro'][lang])}</p>
+<div class="flow-legend"><div>{flow_svg(z['flow_example'], lang)}</div><ul class="plain">{flow_items}</ul></div>
+<h2>{z['test_h'][lang]}</h2>
+<p class="tip">{inline(z['test'][lang])}</p>"""
+
+
+def lesson_links(lang, path, nums):
+    by_num = {x["num"]: x for x in all_lessons()}
+    return "".join(f'<a class="lesson-chip" href="{rel(path, lesson_path(lang, by_num[n]))}">{html.escape(lesson_name(lang, by_num[n]))}</a>'
+                   for n in nums)
+
+
+def build_learn_index(lang):
+    lt = LT[lang]
+    path = PREFIX[lang] + "learn/index.html"
+    cards = []
+    for x in all_lessons():
+        chips = "".join(cat_chip(lang, c) for c in dict.fromkeys(BLOCKS[k]["cat"] for k in x.get("new", [])))
+        cards.append(f"""<a class="lesson-card" href="{rel(path, lesson_path(lang, x))}">
+<span class="lesson-num">{x['num']}</span>
+<div><h3>{html.escape(x['title'][lang])}</h3><p>{inline(x['goal'][lang])}</p><p class="lesson-meta">{chips}{badge(lang, x)}</p></div></a>""")
+    body = f"""<article class="wrap learn">
+<h1>{lt['learn_h']}</h1>
+<p class="lead">{inline(lt['learn_intro'])}</p>
+<div class="lesson-list">{''.join(cards)}</div>
+</article>"""
+    write(path, page(lang, path, f"{lt['learn_h']} – {T[lang]['site_title']}", body, "learn"))
+
+
+def build_lesson(lang, index, projects):
+    lt = LT[lang]
+    lessons = all_lessons()
+    lesson = lessons[index]
+    path = lesson_path(lang, lesson)
+    src = lambda p: rel(path, p)  # noqa: E731
+    if lesson["num"] == 0:
+        content = lesson0_body(lang, src, src(f"assets/blocks/{BLOCK_LANG[lang]}/editor.png"))
+        used = ""
+    else:
+        content = lesson_body(lang, lesson, src)
+        by_num = {p["num"]: p for p in projects}
+        links = "".join(f'<a class="lesson-chip" href="{rel(path, project_path(lang, by_num[n]))}">{n} {html.escape(PROJECT_TITLES[lang][n])}</a>'
+                        for n in lesson_projects(lesson["num"]))
+        used = f'<h2>{lt["used_in_h"]}</h2><p class="chip-links">{links}</p>' if links else ""
+    prev_link = next_link = "<span></span>"
+    if index > 0:
+        q = lessons[index - 1]
+        prev_link = f'<a href="{rel(path, lesson_path(lang, q))}">← {html.escape(lesson_name(lang, q))}</a>'
+    if index < len(lessons) - 1:
+        q = lessons[index + 1]
+        next_link = f'<a href="{rel(path, lesson_path(lang, q))}">{html.escape(lesson_name(lang, q))} →</a>'
+    body = f"""<article class="wrap lesson">
+<p class="crumbs"><a href="{rel(path, PREFIX[lang] + 'learn/index.html')}">← {lt['all_lessons']}</a></p>
+<h1><span class="lesson-num">{lesson['num']}</span> {html.escape(lesson['title'][lang])} {badge(lang, lesson)}</h1>
+{content}
+{used}
+<nav class="pager">{prev_link}{next_link}</nav>
+</article>"""
+    write(path, page(lang, path, f"{lesson_name(lang, lesson)} – {T[lang]['site_title']}", body, "learn"))
+
+
+def section_learn(lang, path):
+    lt = LT[lang]
+    links = lesson_links(lang, path, [x["num"] for x in all_lessons()])
+    return f"""<section id="learn" class="wrap">
+<h2>{lt['learn_h']}</h2>
+<p>{inline(lt['home_learn_text'])}</p>
+<p class="chip-links">{links}</p>
+<p><a class="button primary" href="{rel(path, PREFIX[lang] + 'learn/00-blocks.html')}">{lt['learn_btn']}</a></p>
+</section>"""
+
+
 # ---------------------------------------------------------------- printable booklet
 
 def build_print(lang, projects):
@@ -442,6 +877,23 @@ def build_print(lang, projects):
 
     first = "".join(card(p) for p in projects if p["num"] <= "07")
     more = "".join(card(p) for p in projects if p["num"] > "07")
+    lt = LT[lang]
+    src = lambda u: (SITE / "blocks" / u.split("assets/blocks/", 1)[1]).resolve().as_uri()  # noqa: E731
+    VIEW.update(flow_scale=0.85, density=1.3)
+    learn = [f"""<section class="sheet lesson lesson0">
+  <h2>{lt['learn_h']}</h2>
+  <p class="lead">{inline(lt['learn_intro'])}</p>
+  <p class="note">{inline(lt['print_learn_intro'])}</p>
+  <div class="lesson-title"><h2><span class="lesson-num">0</span> {html.escape(LESSON0['title'][lang])}</h2>{qr_svg(SITE_URL + lesson_path(lang, all_lessons()[0]), 'qr qr-small')}</div>
+  {lesson0_body(lang, src, src(f'assets/blocks/{BLOCK_LANG[lang]}/editor.png'))}
+</section>"""]
+    for x in LESSONS:
+        learn.append(f"""<section class="sheet lesson">
+  <div class="lesson-title"><h2><span class="lesson-num">{x['num']}</span> {html.escape(x['title'][lang])} {badge(lang, x)}</h2>{qr_svg(SITE_URL + lesson_path(lang, x), 'qr qr-small')}</div>
+  {lesson_body(lang, x, src, with_code=False)}
+</section>""")
+    VIEW.update(flow_scale=1.3, density=1.0)
+    learn = "\n".join(learn)
     css = (SITE / "print.css").resolve().as_uri()
     doc = f"""<!DOCTYPE html>
 <html lang="{HTML_LANG[lang]}"><head><meta charset="utf-8"><title>{t['site_title']}</title>
@@ -481,6 +933,7 @@ def build_print(lang, projects):
   <h2>{t['tips_h']}</h2>
   <ul class="plain">{tips}</ul>
 </section>
+{learn}
 <section class="sheet">
   <h2>{t['projects_h']}</h2>
   <p>{inline(t['print_projects_note'])}</p>
@@ -532,7 +985,7 @@ def print_pdf(html_file, lang):
 
 def main():
     projects = load_projects()
-    for sub in ["assets", "projects", "en", "it", "guide.html", "index.html"]:
+    for sub in ["assets", "projects", "learn", "en", "it", "guide.html", "index.html"]:
         target = OUT / sub
         if target.is_dir():
             shutil.rmtree(target)
@@ -541,6 +994,8 @@ def main():
     (OUT / "assets/img").mkdir(parents=True, exist_ok=True)
     for f in (ROOT / "guide/images").glob("*.png"):
         shutil.copy2(f, OUT / "assets/img" / f.name)
+    if BLOCK_IMAGES.exists():
+        shutil.copytree(BLOCK_IMAGES, OUT / "assets/blocks")
     shutil.copy2(SITE / "style.css", OUT / "assets/style.css")
     shutil.copy2(SITE / "site.js", OUT / "assets/site.js")
     write(".nojekyll", "")
@@ -548,6 +1003,9 @@ def main():
     for lang in LANGS:
         build_home(lang, projects)
         build_guide(lang, projects)
+        build_learn_index(lang)
+        for i in range(len(all_lessons())):
+            build_lesson(lang, i, projects)
         for i in range(len(projects)):
             build_project(lang, projects, i)
         booklet = build_print(lang, projects)

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 3 课 · 让电机转起来 – Vicky 的机器人套装</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/img/ev3-brick.png">
+</head>
+<body class="lang-zh">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../index.html"><img src="../assets/img/ev3-brick.png" alt=""><span>Vicky 的机器人套装</span></a>
+    <nav class="menu">
+      <a href="../index.html">首页</a>
+      <a class="active" href="index.html">学编程</a>
+      <a href="../guide.html">使用指南</a>
+      <a href="../index.html#projects">项目</a>
+      <a href="../index.html#print">打印版</a>
+    </nav>
+    <nav class="langs"><a class="current" href="03-motor.html" lang="zh-CN">中文</a><a href="../en/learn/03-motor.html" lang="en">English</a><a href="../it/learn/03-motor.html" lang="it">Italiano</a></nav>
+  </div>
+</header>
+<main>
+<article class="wrap lesson">
+<p class="crumbs"><a href="index.html">← 所有课程</a></p>
+<h1><span class="lesson-num">3</span> 让电机转起来 <span class="badge sim">可以在模拟器里试</span></h1>
+<p class="lead"><strong>这一课的目标:</strong> 控制一个电机：方向、速度、转多远，以及什么时候停。</p>
+<div class="callout"><h3>准备</h3><p>把一个电机接到 <strong>A</strong> 口，在它的转轴上装一根长梁，这样容易看清它转了多少。</p></div>
+<div class="keep"><h2>新积木</h2><div class="newblocks"><div class="newblock"><div class="newblock-img"><img class="blk" src="../assets/blocks/zh/b-motorBrake.png" width="339" height="58" alt="" loading="lazy"></div><div><p class="newblock-cat"><span class="cat" style="background:#00852B;color:#fff">Motors</span></p><p>刹车开：电机停下时马上停住，不会继续滑行。</p></div></div><div class="newblock"><div class="newblock-img"><img class="blk" src="../assets/blocks/zh/b-motorRun.png" width="546" height="58" alt="" loading="lazy"></div><div><p class="newblock-cat"><span class="cat" style="background:#00852B;color:#fff">Motors</span></p><p>电机以某个速度转一段距离：几圈、几度或几秒。转完才继续下一块。</p></div></div><div class="newblock"><div class="newblock-img"><img class="blk" src="../assets/blocks/zh/b-motorRunForever.png" width="340" height="58" alt="" loading="lazy"></div><div><p class="newblock-cat"><span class="cat" style="background:#00852B;color:#fff">Motors</span></p><p>电机开始转动，程序马上继续。电机一直转，直到 <strong>停止</strong>。</p></div></div><div class="newblock"><div class="newblock-img"><img class="blk" src="../assets/blocks/zh/b-motorStop.png" width="220" height="58" alt="" loading="lazy"></div><div><p class="newblock-cat"><span class="cat" style="background:#00852B;color:#fff">Motors</span></p><p>让电机停下。</p></div></div></div></div>
+<div class="keep"><h2>积木程序</h2><div class="program"><div class="program-flow"><h3>程序的思路</h3><svg class="flow" viewBox="0 0 130 527" width="170" height="685" role="img" style="font-family:&quot;Segoe UI&quot;, &quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Noto Sans SC&quot;, sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a6573"/></marker></defs><rect x="18.1" y="12.0" width="94.2" height="33" rx="16.5" fill="#009FE3" stroke="#1d2733" stroke-opacity="0.25" stroke-width="2"/><text x="65.2" y="34.0" fill="#fff" font-size="14" font-weight="bold" text-anchor="middle">当开机时</text><polyline points="65.2,45.0 65.2,67.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah4)"/><rect x="26.9" y="67.0" width="76.7" height="31" rx="8" fill="#00852B"/><text x="65.2" y="87.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">A 刹车开</text><polyline points="65.2,98.0 65.2,120.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah4)"/><rect x="12.0" y="120.0" width="106.4" height="31" rx="8" fill="#00852B"/><text x="65.2" y="140.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">A 向前转 1 圈</text><polyline points="65.2,151.0 65.2,173.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah4)"/><rect x="25.5" y="173.0" width="79.4" height="31" rx="8" fill="#009FE3"/><text x="65.2" y="193.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">等 0.5 秒</text><polyline points="65.2,204.0 65.2,226.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah4)"/><rect x="12.0" y="226.0" width="106.4" height="31" rx="8" fill="#00852B"/><text x="65.2" y="246.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">A 向后转 1 圈</text><polyline points="65.2,257.0 65.2,279.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah4)"/><rect x="25.5" y="279.0" width="79.4" height="31" rx="8" fill="#009FE3"/><text x="65.2" y="299.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">等 0.5 秒</text><polyline points="65.2,310.0 65.2,332.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah4)"/><rect x="13.3" y="332.0" width="103.7" height="31" rx="8" fill="#00852B"/><text x="65.2" y="352.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">A 开始慢慢转</text><polyline points="65.2,363.0 65.2,385.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah4)"/><rect x="30.2" y="385.0" width="70.0" height="31" rx="8" fill="#009FE3"/><text x="65.2" y="405.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">等 2 秒</text><polyline points="65.2,416.0 65.2,438.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah4)"/><rect x="30.2" y="438.0" width="70.0" height="31" rx="8" fill="#00852B"/><text x="65.2" y="458.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">A 停</text><polyline points="65.2,469.0 65.2,491.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah4)"/><rect x="38.7" y="491.0" width="52.9" height="24" rx="12" fill="#fff" stroke="#5a6573" stroke-width="2"/><text x="65.2" y="507.0" fill="#5a6573" font-size="12" font-weight="bold" text-anchor="middle">结束</text></svg></div><div class="program-blocks"><h3>积木程序</h3><a class="blk-link" href="../assets/blocks/zh/l03.png"><img class="blk" src="../assets/blocks/zh/l03.png" width="571" height="466" alt="" loading="lazy"></a></div></div></div><details class="code-block"><summary>显示 JavaScript 代码（可以复制）</summary><div class="code-head"><button class="button copy" data-copied="已复制">复制代码</button></div><pre class="code"><code>motors.largeA.setBrake(true)
+motors.largeA.run(50, 1, MoveUnit.Rotations)
+pause(500)
+motors.largeA.run(-50, 1, MoveUnit.Rotations)
+pause(500)
+motors.largeA.run(30)
+pause(2000)
+motors.largeA.stop()
+</code></pre></details>
+<div class="keep"><h2>它是怎么工作的</h2>
+<ul class="plain explain"><li><strong>速度</strong> 从 -100 到 100。正数向一个方向转，负数向反方向转，数字越大转得越快。</li><li>积木末尾的 ⊕ 可以加上 <strong>转多远</strong>：圈数、度数（360 度 = 1 圈）或秒数。这样电机转够了，程序才继续下一块。</li><li>没有 <strong>转多远</strong> 的时候，电机开始转动，程序马上继续：电机会一直转，直到遇到 <strong>停止</strong>。这就是为什么程序里先 <strong>暂停</strong> 2 秒再停。</li><li><strong>刹车开</strong> 让电机停得干脆。刹车关的时候，电机停下后还会滑一点。</li></ul></div>
+<div class="keep"><h2>动手试试</h2>
+<ol class="steps"><li>按图拼出程序，先在模拟器里看电机 A 转动。</li><li>下载到程序块上，看真的电机。把 50 改成 100，再改成 10。</li><li>把 <strong>圈</strong> 改成 <strong>度</strong>，数字改成 90：电机转四分之一圈。</li></ol></div>
+<div class="challenge"><h3>挑战</h3><p>让长梁像手臂一样挥手三次：向前 90 度，再向后 90 度。（第 5 课会教你更短的写法。）</p></div>
+<h2>用到这一课的项目</h2><p class="chip-links"><a class="lesson-chip" href="../projects/01-motor-check.html">01 电机检查</a><a class="lesson-chip" href="../projects/10-clap-o-meter.html">10 拍手计</a><a class="lesson-chip" href="../projects/11-remote-control-car.html">11 遥控车</a><a class="lesson-chip" href="../projects/12-secret-treasure-box.html">12 秘密宝箱</a><a class="lesson-chip" href="../projects/14-radar.html">14 雷达</a><a class="lesson-chip" href="../projects/17-sorting-machine.html">17 分拣机</a></p>
+<nav class="pager"><a href="02-countdown.html">← 第 2 课 · 倒计时</a><a href="04-drive.html">第 4 课 · 让机器人走起来 →</a></nav>
+</article>
+</main>
+<footer class="bottom">
+  <div class="wrap">
+    <p>LEGO® 和 MINDSTORMS® 是乐高集团的商标，乐高集团与本项目无关。设备图片来自 Pybricks 文档（MIT 许可）。</p>
+    <p><a href="https://github.com/faustinopalma/mindstorms-vicky">github.com/faustinopalma/mindstorms-vicky</a></p>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

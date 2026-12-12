@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 6 课 · 按钮和事件 – Vicky 的机器人套装</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/img/ev3-brick.png">
+</head>
+<body class="lang-zh">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../index.html"><img src="../assets/img/ev3-brick.png" alt=""><span>Vicky 的机器人套装</span></a>
+    <nav class="menu">
+      <a href="../index.html">首页</a>
+      <a class="active" href="index.html">学编程</a>
+      <a href="../guide.html">使用指南</a>
+      <a href="../index.html#projects">项目</a>
+      <a href="../index.html#print">打印版</a>
+    </nav>
+    <nav class="langs"><a class="current" href="06-buttons.html" lang="zh-CN">中文</a><a href="../en/learn/06-buttons.html" lang="en">English</a><a href="../it/learn/06-buttons.html" lang="it">Italiano</a></nav>
+  </div>
+</header>
+<main>
+<article class="wrap lesson">
+<p class="crumbs"><a href="index.html">← 所有课程</a></p>
+<h1><span class="lesson-num">6</span> 按钮和事件 <span class="badge sim">可以在模拟器里试</span></h1>
+<p class="lead"><strong>这一课的目标:</strong> 用程序块上的按钮控制机器人：按一下，做一件事。</p>
+<div class="callout"><h3>准备</h3><p>电机接 <strong>A</strong> 口，转轴上装一根长梁。</p></div>
+<div class="keep"><h2>新积木</h2><div class="newblocks"><div class="newblock"><div class="newblock-img"><img class="blk" src="../assets/blocks/zh/b-buttonEvent.png" width="233" height="106" alt="" loading="lazy"></div><div><p class="newblock-cat"><span class="cat" style="background:#68C3E2;color:#1d2733">程序块</span></p><p>按下程序块上的某个按钮时，运行里面的积木。</p></div></div></div></div>
+<div class="program wide"><div class="keep"><h2>积木程序</h2><div class="program-flow"><h3>程序的思路</h3><svg class="flow" viewBox="0 0 561 209" width="729" height="272" role="img" style="font-family:&quot;Segoe UI&quot;, &quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Noto Sans SC&quot;, sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a6573"/></marker></defs><rect x="12.0" y="12.0" width="94.2" height="33" rx="16.5" fill="#009FE3" stroke="#1d2733" stroke-opacity="0.25" stroke-width="2"/><text x="59.1" y="34.0" fill="#fff" font-size="14" font-weight="bold" text-anchor="middle">当开机时</text><polyline points="59.1,45.0 59.1,67.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah8)"/><rect x="20.7" y="67.0" width="76.7" height="31" rx="8" fill="#00852B"/><text x="59.1" y="87.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">A 刹车开</text><polyline points="59.1,98.0 59.1,120.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah8)"/><rect x="13.3" y="120.0" width="91.5" height="31" rx="8" fill="#68C3E2"/><text x="59.1" y="140.0" fill="#1d2733" font-size="13" font-weight="normal" text-anchor="middle">屏幕：说明</text><polyline points="59.1,151.0 59.1,173.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah8)"/><rect x="32.6" y="173.0" width="52.9" height="24" rx="12" fill="#fff" stroke="#5a6573" stroke-width="2"/><text x="59.1" y="189.0" fill="#5a6573" font-size="12" font-weight="bold" text-anchor="middle">结束</text><rect x="155.7" y="12.0" width="90.0" height="33" rx="16.5" fill="#68C3E2" stroke="#1d2733" stroke-opacity="0.25" stroke-width="2"/><text x="200.7" y="34.0" fill="#1d2733" font-size="14" font-weight="bold" text-anchor="middle">按 ▲ 时</text><polyline points="200.7,45.0 200.7,67.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah8)"/><rect x="150.2" y="67.0" width="101.1" height="31" rx="8" fill="#00852B"/><text x="200.7" y="87.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">A 向前 90 度</text><polyline points="200.7,98.0 200.7,120.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah8)"/><rect x="174.2" y="120.0" width="52.9" height="24" rx="12" fill="#fff" stroke="#5a6573" stroke-width="2"/><text x="200.7" y="136.0" fill="#5a6573" font-size="12" font-weight="bold" text-anchor="middle">结束</text><rect x="300.8" y="12.0" width="90.0" height="33" rx="16.5" fill="#68C3E2" stroke="#1d2733" stroke-opacity="0.25" stroke-width="2"/><text x="345.8" y="34.0" fill="#1d2733" font-size="14" font-weight="bold" text-anchor="middle">按 ▼ 时</text><polyline points="345.8,45.0 345.8,67.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah8)"/><rect x="295.3" y="67.0" width="101.1" height="31" rx="8" fill="#00852B"/><text x="345.8" y="87.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">A 向后 90 度</text><polyline points="345.8,98.0 345.8,120.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah8)"/><rect x="319.3" y="120.0" width="52.9" height="24" rx="12" fill="#fff" stroke="#5a6573" stroke-width="2"/><text x="345.8" y="136.0" fill="#5a6573" font-size="12" font-weight="bold" text-anchor="middle">结束</text><rect x="440.4" y="12.0" width="108.7" height="33" rx="16.5" fill="#68C3E2" stroke="#1d2733" stroke-opacity="0.25" stroke-width="2"/><text x="494.7" y="34.0" fill="#1d2733" font-size="14" font-weight="bold" text-anchor="middle">按中间键时</text><polyline points="494.7,45.0 494.7,67.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah8)"/><rect x="459.7" y="67.0" width="70.0" height="31" rx="8" fill="#D67923"/><text x="494.7" y="87.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">嘀</text><polyline points="494.7,98.0 494.7,120.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah8)"/><rect x="468.2" y="120.0" width="52.9" height="24" rx="12" fill="#fff" stroke="#5a6573" stroke-width="2"/><text x="494.7" y="136.0" fill="#5a6573" font-size="12" font-weight="bold" text-anchor="middle">结束</text></svg></div></div><div class="program-blocks"><h3>积木程序</h3><a class="blk-link" href="../assets/blocks/zh/l06.png"><img class="blk" src="../assets/blocks/zh/l06.png" width="555" height="730" alt="" loading="lazy"></a></div></div><details class="code-block"><summary>显示 JavaScript 代码（可以复制）</summary><div class="code-head"><button class="button copy" data-copied="已复制">复制代码</button></div><pre class="code"><code>motors.largeA.setBrake(true)
+brick.showLargeString(&quot;UP / DOWN&quot;, 1)
+brick.showLargeString(&quot;moves arm A&quot;, 2)
+brick.buttonUp.onEvent(ButtonEvent.Pressed, function () {
+    motors.largeA.run(30, 90, MoveUnit.Degrees)
+})
+brick.buttonDown.onEvent(ButtonEvent.Pressed, function () {
+    motors.largeA.run(-30, 90, MoveUnit.Degrees)
+})
+brick.buttonEnter.onEvent(ButtonEvent.Pressed, function () {
+    music.playTone(Note.C5, music.beat(BeatFraction.Quarter))
+})
+</code></pre></details>
+<div class="keep"><h2>它是怎么工作的</h2>
+<ul class="plain explain"><li><strong>当按钮……按下时</strong> 是一种事件积木。它平时什么也不做，一直在等；按钮一被按下，就运行里面的积木。按几次，就运行几次。</li><li>用小三角选择按钮（上、下、左、右、中间）和动作：按下（pressed）、松开（released）或按一下再松开（bumped）。</li><li>一个程序可以有很多事件积木，每个按钮一个。它们随时都能响应，<strong>当开机时</strong> 和 <strong>无限循环</strong> 照常运行。</li></ul></div>
+<div class="keep"><h2>动手试试</h2>
+<ol class="steps"><li>拼出程序，在模拟器里点 ▲ 和 ▼ 按钮。</li><li>下载到程序块上，用真的按钮控制手臂。</li></ol></div>
+<div class="challenge"><h3>挑战</h3><p>加上左键和右键：各演奏一个不同的音。中间键在屏幕上写你的名字。</p></div>
+<h2>用到这一课的项目</h2><p class="chip-links"><a class="lesson-chip" href="../projects/02-sensor-dashboard.html">02 程序块探索器</a><a class="lesson-chip" href="../projects/11-remote-control-car.html">11 遥控车</a><a class="lesson-chip" href="../projects/16-drawing-robot.html">16 画画机器人</a></p>
+<nav class="pager"><a href="05-repeat.html">← 第 5 课 · 重复和无限循环</a><a href="07-touch.html">第 7 课 · 等待触碰 →</a></nav>
+</article>
+</main>
+<footer class="bottom">
+  <div class="wrap">
+    <p>LEGO® 和 MINDSTORMS® 是乐高集团的商标，乐高集团与本项目无关。设备图片来自 Pybricks 文档（MIT 许可）。</p>
+    <p><a href="https://github.com/faustinopalma/mindstorms-vicky">github.com/faustinopalma/mindstorms-vicky</a></p>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

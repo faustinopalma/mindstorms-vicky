@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lezione 4 · Fai muovere il robot – Il kit robot di Vicky</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="../../assets/img/ev3-brick.png">
+</head>
+<body class="lang-it">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../index.html"><img src="../../assets/img/ev3-brick.png" alt=""><span>Il kit robot di Vicky</span></a>
+    <nav class="menu">
+      <a href="../index.html">Home</a>
+      <a class="active" href="index.html">Impara</a>
+      <a href="../guide.html">Guida</a>
+      <a href="../index.html#projects">Progetti</a>
+      <a href="../index.html#print">Da stampare</a>
+    </nav>
+    <nav class="langs"><a href="../../learn/04-drive.html" lang="zh-CN">中文</a><a href="../../en/learn/04-drive.html" lang="en">English</a><a class="current" href="04-drive.html" lang="it">Italiano</a></nav>
+  </div>
+</header>
+<main>
+<article class="wrap lesson">
+<p class="crumbs"><a href="index.html">← Tutte le lezioni</a></p>
+<h1><span class="lesson-num">4</span> Fai muovere il robot <span class="badge sim">Funziona nel simulatore</span></h1>
+<p class="lead"><strong>Obiettivo:</strong> Usare due ruote per andare avanti, indietro e girare.</p>
+<div class="callout"><h3>Preparazione</h3><p>Costruisci una macchinina: motore della ruota sinistra su <strong>B</strong>, della ruota destra su <strong>C</strong>.</p></div>
+<div class="keep"><h2>Blocchi nuovi</h2><div class="newblocks"><div class="newblock"><div class="newblock-img"><img class="blk" src="../../assets/blocks/en/b-tank.png" width="677" height="58" alt="" loading="lazy"></div><div><p class="newblock-cat"><span class="cat" style="background:#00852B;color:#fff">Motors</span></p><p>Comanda due ruote insieme: il primo numero è la ruota sinistra (B), il secondo la destra (C).</p></div></div></div></div>
+<div class="keep"><h2>Il programma a blocchi</h2><div class="program"><div class="program-flow"><h3>Come funziona il programma</h3><svg class="flow" viewBox="0 0 176 315" width="229" height="410" role="img" style="font-family:&quot;Segoe UI&quot;, &quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Noto Sans SC&quot;, sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah91" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a6573"/></marker></defs><rect x="41.7" y="12.0" width="93.1" height="33" rx="16.5" fill="#009FE3" stroke="#1d2733" stroke-opacity="0.25" stroke-width="2"/><text x="88.2" y="34.0" fill="#fff" font-size="14" font-weight="bold" text-anchor="middle">on start</text><polyline points="88.2,45.0 88.2,67.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah91)"/><rect x="13.9" y="67.0" width="148.6" height="31" rx="8" fill="#00852B"/><text x="88.2" y="87.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">Freno attivo su B+C</text><polyline points="88.2,98.0 88.2,120.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah91)"/><rect x="37.0" y="120.0" width="102.4" height="31" rx="8" fill="#00852B"/><text x="88.2" y="140.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">Avanti 2 giri</text><polyline points="88.2,151.0 88.2,173.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah91)"/><rect x="12.0" y="173.0" width="152.4" height="31" rx="8" fill="#00852B"/><text x="88.2" y="193.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">Gira sul posto 1 giro</text><polyline points="88.2,204.0 88.2,226.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah91)"/><rect x="30.0" y="226.0" width="116.4" height="31" rx="8" fill="#00852B"/><text x="88.2" y="246.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">Indietro 2 giri</text><polyline points="88.2,257.0 88.2,279.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah91)"/><rect x="62.7" y="279.0" width="51.1" height="24" rx="12" fill="#fff" stroke="#5a6573" stroke-width="2"/><text x="88.2" y="295.0" fill="#5a6573" font-size="12" font-weight="bold" text-anchor="middle">fine</text></svg></div><div class="program-blocks"><h3>Il programma a blocchi</h3><a class="blk-link" href="../../assets/blocks/en/l04.png"><img class="blk" src="../../assets/blocks/en/l04.png" width="711" height="274" alt="" loading="lazy"></a></div></div></div><details class="code-block"><summary>Mostra il codice JavaScript (da copiare)</summary><div class="code-head"><button class="button copy" data-copied="Copiato">Copia codice</button></div><pre class="code"><code>motors.largeBC.setBrake(true)
+motors.largeBC.tank(50, 50, 2, MoveUnit.Rotations)
+motors.largeBC.tank(50, -50, 1, MoveUnit.Rotations)
+motors.largeBC.tank(-50, -50, 2, MoveUnit.Rotations)
+</code></pre></details>
+<div class="keep"><h2>Come funziona</h2>
+<ul class="plain explain"><li><strong>tank motors</strong> comanda due ruote insieme, come i due cingoli di un carro armato: il primo numero è la velocità della ruota sinistra (B), il secondo della destra (C).</li><li>Numeri uguali → linea dritta. Uno positivo e uno negativo → giro sul posto. Uno più veloce dell'altro → curva. Tutti e due negativi → indietro.</li><li>Quanto gira il robot dipende dalla misura delle ruote e dalla distanza tra loro: lo scopri provando.</li></ul></div>
+<div class="keep"><h2>Prova</h2>
+<ol class="steps"><li>Metti un foglio per terra come partenza, esegui il programma e guarda dove arriva il robot.</li><li>Cambia il giro sul posto da 1 a 0,5 e riprova.</li><li>Prova tank 50 20: il robot fa una curva.</li></ol></div>
+<div class="challenge"><h3>Sfida</h3><p>Allontanati, fai inversione e torna al punto di partenza.</p></div>
+<h2>Progetti che usano questa lezione</h2><p class="chip-links"><a class="lesson-chip" href="../projects/03-bumper.html">03 Robot paraurti</a><a class="lesson-chip" href="../projects/04-obstacle-avoider.html">04 Robot evita-ostacoli</a><a class="lesson-chip" href="../projects/05-clap-start.html">05 Via con un applauso</a><a class="lesson-chip" href="../projects/06-line-follower.html">06 Segui-linea</a><a class="lesson-chip" href="../projects/11-remote-control-car.html">11 Auto radiocomandata</a><a class="lesson-chip" href="../projects/13-robot-pet.html">13 Robot cucciolo</a><a class="lesson-chip" href="../projects/15-sumo.html">15 Robot sumo</a><a class="lesson-chip" href="../projects/16-drawing-robot.html">16 Robot disegnatore</a></p>
+<nav class="pager"><a href="03-motor.html">← Lezione 3 · Fai girare un motore</a><a href="05-repeat.html">Lezione 5 · Ripeti e forever →</a></nav>
+</article>
+</main>
+<footer class="bottom">
+  <div class="wrap">
+    <p>LEGO® e MINDSTORMS® sono marchi del Gruppo LEGO, che non è collegato a questo progetto. Immagini dei dispositivi dalla documentazione Pybricks (licenza MIT).</p>
+    <p><a href="https://github.com/faustinopalma/mindstorms-vicky">github.com/faustinopalma/mindstorms-vicky</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

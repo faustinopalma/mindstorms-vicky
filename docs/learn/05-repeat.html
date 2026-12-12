@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 5 课 · 重复和无限循环 – Vicky 的机器人套装</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/img/ev3-brick.png">
+</head>
+<body class="lang-zh">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../index.html"><img src="../assets/img/ev3-brick.png" alt=""><span>Vicky 的机器人套装</span></a>
+    <nav class="menu">
+      <a href="../index.html">首页</a>
+      <a class="active" href="index.html">学编程</a>
+      <a href="../guide.html">使用指南</a>
+      <a href="../index.html#projects">项目</a>
+      <a href="../index.html#print">打印版</a>
+    </nav>
+    <nav class="langs"><a class="current" href="05-repeat.html" lang="zh-CN">中文</a><a href="../en/learn/05-repeat.html" lang="en">English</a><a href="../it/learn/05-repeat.html" lang="it">Italiano</a></nav>
+  </div>
+</header>
+<main>
+<article class="wrap lesson">
+<p class="crumbs"><a href="index.html">← 所有课程</a></p>
+<h1><span class="lesson-num">5</span> 重复和无限循环 <span class="badge sim">可以在模拟器里试</span></h1>
+<p class="lead"><strong>这一课的目标:</strong> 用 <strong>重复</strong> 少写积木，用 <strong>无限循环</strong> 让程序一直运行。</p>
+
+<div class="keep"><h2>新积木</h2><div class="newblocks"><div class="newblock"><div class="newblock-img"><img class="blk" src="../assets/blocks/zh/b-repeat.png" width="162" height="114" alt="" loading="lazy"></div><div><p class="newblock-cat"><span class="cat" style="background:#58AB41;color:#1d2733">循环</span></p><p>把里面的积木执行好几次，然后继续下面的积木。</p></div></div><div class="newblock"><div class="newblock-img"><img class="blk" src="../assets/blocks/zh/b-forever.png" width="162" height="106" alt="" loading="lazy"></div><div><p class="newblock-cat"><span class="cat" style="background:#009FE3;color:#fff">基本</span></p><p>一遍又一遍地运行里面的积木，直到程序结束。</p></div></div></div></div>
+<div class="keep"><h2>积木程序</h2><div class="program"><div class="program-flow"><h3>程序的思路</h3><svg class="flow" viewBox="0 0 211 349" width="274" height="454" role="img" style="font-family:&quot;Segoe UI&quot;, &quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Noto Sans SC&quot;, sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah6" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a6573"/></marker></defs><rect x="58.2" y="12.0" width="94.2" height="33" rx="16.5" fill="#009FE3" stroke="#1d2733" stroke-opacity="0.25" stroke-width="2"/><text x="105.3" y="34.0" fill="#fff" font-size="14" font-weight="bold" text-anchor="middle">当开机时</text><polyline points="105.3,45.0 105.3,67.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah6)"/><rect x="64.9" y="67.0" width="80.7" height="31" rx="8" fill="#58AB41"/><text x="105.3" y="87.0" fill="#1d2733" font-size="13" font-weight="normal" text-anchor="middle">重复 4 次</text><polyline points="105.3,98.0 105.3,120.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah6)"/><rect x="64.9" y="120.0" width="80.7" height="31" rx="8" fill="#00852B"/><text x="105.3" y="140.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">前进 2 圈</text><polyline points="105.3,151.0 105.3,173.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah6)"/><rect x="58.8" y="173.0" width="92.9" height="31" rx="8" fill="#00852B"/><text x="105.3" y="193.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">转弯 0.6 圈</text><polyline points="105.3,204.0 105.3,218.0 42.8,218.0 42.8,82.5 64.9,82.5" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah6)"/><text x="37.8" y="153.2" fill="#00852b" font-size="11" font-weight="bold" text-anchor="end">再来</text><polyline points="145.6,82.5 167.7,82.5 167.7,238.0 105.3,238.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round"/><text x="172.7" y="163.2" fill="#5a6573" font-size="11" font-weight="bold" text-anchor="start">做完</text><polyline points="105.3,238.0 105.3,260.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah6)"/><rect x="49.4" y="260.0" width="111.7" height="31" rx="8" fill="#68C3E2"/><text x="105.3" y="280.0" fill="#1d2733" font-size="13" font-weight="normal" text-anchor="middle">屏幕：Square!</text><polyline points="105.3,291.0 105.3,313.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah6)"/><rect x="78.8" y="313.0" width="52.9" height="24" rx="12" fill="#fff" stroke="#5a6573" stroke-width="2"/><text x="105.3" y="329.0" fill="#5a6573" font-size="12" font-weight="bold" text-anchor="middle">结束</text></svg></div><div class="program-blocks"><h3>积木程序</h3><a class="blk-link" href="../assets/blocks/zh/l05a.png"><img class="blk" src="../assets/blocks/zh/l05a.png" width="760" height="306" alt="" loading="lazy"></a></div></div></div><details class="code-block"><summary>显示 JavaScript 代码（可以复制）</summary><div class="code-head"><button class="button copy" data-copied="已复制">复制代码</button></div><pre class="code"><code>for (let index = 0; index &lt; 4; index++) {
+    motors.largeBC.tank(50, 50, 2, MoveUnit.Rotations)
+    motors.largeBC.tank(50, -50, 0.6, MoveUnit.Rotations)
+}
+brick.showLargeString(&quot;Square!&quot;, 3)
+</code></pre></details><div class="keep"><div class="program"><div class="program-flow"><h3>程序的思路</h3><svg class="flow" viewBox="0 0 140 285" width="182" height="370" role="img" style="font-family:&quot;Segoe UI&quot;, &quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Noto Sans SC&quot;, sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah7" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a6573"/></marker></defs><rect x="34.0" y="12.0" width="94.2" height="33" rx="16.5" fill="#009FE3" stroke="#1d2733" stroke-opacity="0.25" stroke-width="2"/><text x="81.1" y="34.0" fill="#fff" font-size="14" font-weight="bold" text-anchor="middle">无限循环</text><polyline points="81.1,45.0 81.1,67.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah7)"/><rect x="46.1" y="67.0" width="70.0" height="31" rx="8" fill="#68C3E2"/><text x="81.1" y="87.0" fill="#1d2733" font-size="13" font-weight="normal" text-anchor="middle">绿灯</text><polyline points="81.1,98.0 81.1,120.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah7)"/><rect x="41.4" y="120.0" width="79.4" height="31" rx="8" fill="#009FE3"/><text x="81.1" y="140.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">等 0.5 秒</text><polyline points="81.1,151.0 81.1,173.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah7)"/><rect x="46.1" y="173.0" width="70.0" height="31" rx="8" fill="#68C3E2"/><text x="81.1" y="193.0" fill="#1d2733" font-size="13" font-weight="normal" text-anchor="middle">关灯</text><polyline points="81.1,204.0 81.1,226.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah7)"/><rect x="41.4" y="226.0" width="79.4" height="31" rx="8" fill="#009FE3"/><text x="81.1" y="246.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">等 0.5 秒</text><polyline points="81.1,257.0 81.1,273.0 16.0,273.0 16.0,56.0 78.1,56.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah7)"/></svg></div><div class="program-blocks"><h3>积木程序</h3><a class="blk-link" href="../assets/blocks/zh/l05b.png"><img class="blk" src="../assets/blocks/zh/l05b.png" width="272" height="274" alt="" loading="lazy"></a></div></div></div><details class="code-block"><summary>显示 JavaScript 代码（可以复制）</summary><div class="code-head"><button class="button copy" data-copied="已复制">复制代码</button></div><pre class="code"><code>forever(function () {
+    brick.setStatusLight(StatusLight.Green)
+    pause(500)
+    brick.setStatusLight(StatusLight.Off)
+    pause(500)
+})
+</code></pre></details>
+<div class="keep"><h2>它是怎么工作的</h2>
+<ul class="plain explain"><li>正方形有四条边，每条边都是“前进，转弯”。与其把这两块积木拼四次，不如把它们放进 <strong>重复 4 次</strong>。做完四次，程序继续下面的积木。</li><li><strong>无限循环</strong> 是一个独立的开始积木。里面的积木执行完，又从头开始，一直到你停止程序。第二个程序让灯一闪一闪：亮、等、灭、等，然后再来。</li><li>一个程序里可以同时有 <strong>当开机时</strong> 和 <strong>无限循环</strong>：它们同时运行。</li></ul></div>
+<div class="keep"><h2>动手试试</h2>
+<ol class="steps"><li>拼出正方形程序。如果机器人转得太多或太少，就改 0.6 这个数，直到正好转 90 度。</li><li>新建一个项目，拼出闪灯程序。把 500 改成 100，看看会怎样。</li></ol></div>
+<div class="challenge"><h3>挑战</h3><p>画一个三角形：重复 3 次，每次转得更多一些。再做一个“彩灯”：在无限循环里让灯轮流变成绿、橙、红。</p></div>
+<h2>用到这一课的项目</h2><p class="chip-links"><a class="lesson-chip" href="../projects/14-radar.html">14 雷达</a><a class="lesson-chip" href="../projects/15-sumo.html">15 相扑机器人</a><a class="lesson-chip" href="../projects/16-drawing-robot.html">16 画画机器人</a></p>
+<nav class="pager"><a href="04-drive.html">← 第 4 课 · 让机器人走起来</a><a href="06-buttons.html">第 6 课 · 按钮和事件 →</a></nav>
+</article>
+</main>
+<footer class="bottom">
+  <div class="wrap">
+    <p>LEGO® 和 MINDSTORMS® 是乐高集团的商标，乐高集团与本项目无关。设备图片来自 Pybricks 文档（MIT 许可）。</p>
+    <p><a href="https://github.com/faustinopalma/mindstorms-vicky">github.com/faustinopalma/mindstorms-vicky</a></p>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

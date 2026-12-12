@@ -300,7 +300,7 @@ BrickCode is the community-maintained version of Microsoft MakeCode for EV3.
    - paste `https://github.com/faustinopalma/mindstorms-vicky` in the search box and press Enter;
    - click the **nxt-ultrasonic** card.
 
-   The extension adds the NXT ultrasonic sensor blocks and also loads the NXT touch, light and sound sensor blocks. They all appear under **Sensors**, in the **NXT** group.
+   The extension adds the NXT ultrasonic sensor blocks and also loads the NXT touch, light and sound sensor blocks. They all appear in a new **NXT** category.
 3. Build the program by dragging blocks. The simulator on the left shows what will happen; drag the slider under a sensor to change its value.
 4. Click **Download** and save the `.uf2` file.
 5. Connect the brick with the mini-USB cable. It appears on the computer as a drive called **EV3**. Copy the `.uf2` file onto it. The drive disappears for a moment and **the program starts by itself** when the copy is complete.

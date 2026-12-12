@@ -13,6 +13,7 @@
     <a class="brand" href="../index.html"><img src="../assets/img/ev3-brick.png" alt=""><span>Vicky 的机器人套装</span></a>
     <nav class="menu">
       <a href="../index.html">首页</a>
+      <a href="../learn/index.html">学编程</a>
       <a href="../guide.html">使用指南</a>
       <a class="active" href="../index.html#projects">项目</a>
       <a href="../index.html#print">打印版</a>
@@ -33,6 +34,13 @@
 </div>
 <h2>怎么使用</h2>
 <ol class="steps"><li>在 BrickCode 里新建项目，添加扩展 <code>https://github.com/faustinopalma/mindstorms-vicky</code>。</li><li>点上方的 <strong>JavaScript</strong>，删掉原来的代码。</li><li>点 <strong>复制代码</strong>，粘贴到 BrickCode 里。</li><li>点回 <strong>方块</strong>，先在模拟器里试一试，再 <strong>下载</strong> 到程序块。</li></ol>
+<h2>先学这些课</h2>
+<p class="chip-links"><a class="lesson-chip" href="../learn/08-sensors.html">第 8 课 · 读传感器的数值</a><a class="lesson-chip" href="../learn/09-if.html">第 9 课 · 如果……就……否则……</a><a class="lesson-chip" href="../learn/10-variables.html">第 10 课 · 变量：会记数的程序</a></p>
+<h2>程序的思路</h2>
+<div class="flow-wrap"><svg class="flow" viewBox="0 0 580 301" width="754" height="391" role="img" style="font-family:&quot;Segoe UI&quot;, &quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Noto Sans SC&quot;, sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah21" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a6573"/></marker></defs><rect x="12.0" y="12.0" width="152.3" height="33" rx="16.5" fill="#C8509B" stroke="#1d2733" stroke-opacity="0.25" stroke-width="2"/><text x="88.2" y="34.0" fill="#fff" font-size="14" font-weight="bold" text-anchor="middle">触碰传感器按下时</text><polyline points="88.2,45.0 88.2,67.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah21)"/><rect x="35.7" y="67.0" width="105.0" height="31" rx="8" fill="#B40000"/><text x="88.2" y="87.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">playing 开↔关</text><polyline points="88.2,98.0 88.2,120.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah21)"/><rect x="61.7" y="120.0" width="52.9" height="24" rx="12" fill="#fff" stroke="#5a6573" stroke-width="2"/><text x="88.2" y="136.0" fill="#5a6573" font-size="12" font-weight="bold" text-anchor="middle">结束</text><rect x="355.8" y="12.0" width="94.2" height="33" rx="16.5" fill="#009FE3" stroke="#1d2733" stroke-opacity="0.25" stroke-width="2"/><text x="402.9" y="34.0" fill="#fff" font-size="14" font-weight="bold" text-anchor="middle">无限循环</text><polyline points="402.9,45.0 402.9,67.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah21)"/><rect x="366.4" y="67.0" width="73.0" height="31" rx="8" fill="#C8509B"/><text x="402.9" y="87.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">d = 距离</text><polyline points="402.9,98.0 402.9,120.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah21)"/><polyline points="299.6,136.5 283.6,136.5 283.6,175.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah21)"/><rect x="230.3" y="175.0" width="106.5" height="31" rx="8" fill="#7396C8"/><text x="283.6" y="195.0" fill="#1d2733" font-size="13" font-weight="normal" text-anchor="middle">用 d 选一个音</text><polyline points="283.6,206.0 283.6,228.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah21)"/><rect x="237.8" y="228.0" width="91.5" height="31" rx="8" fill="#D67923"/><text x="283.6" y="248.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">演奏这个音</text><polyline points="283.6,259.0 283.6,273.0 402.9,273.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round"/><text x="295.6" y="131.5" fill="#00852b" font-size="11" font-weight="bold" text-anchor="end">是</text><polyline points="506.2,136.5 522.2,136.5 522.2,175.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah21)"/><rect x="476.4" y="175.0" width="91.5" height="31" rx="8" fill="#68C3E2"/><text x="522.2" y="195.0" fill="#1d2733" font-size="13" font-weight="normal" text-anchor="middle">提示，橙灯</text><polyline points="522.2,206.0 522.2,273.0 402.9,273.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round"/><text x="510.2" y="131.5" fill="#d01012" font-size="11" font-weight="bold" text-anchor="start">否</text><polygon points="299.6,136.5 313.6,120.0 492.2,120.0 506.2,136.5 492.2,153.0 313.6,153.0" fill="#1E5AA8"/><text x="402.9" y="141.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">playing，并且 5 ≤ d &lt; 65？</text><polyline points="402.9,273.0 402.9,289.0 212.3,289.0 212.3,56.0 399.9,56.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah21)"/></svg></div>
+<h2>积木程序</h2>
+<div class="blocks-wrap"><a class="blk-link" href="../assets/blocks/zh/p08.png"><img class="blk blk-big" src="../assets/blocks/zh/p08.png" width="603" height="1796" alt="" loading="lazy"></a></div>
+<details class="code-block"><summary>显示 JavaScript 代码（可以复制）</summary>
 <div class="code-head"><h2>程序 · 08-theremin.ts</h2>
 <button class="button copy" data-copied="已复制">复制代码</button>
 <a class="button" href="https://github.com/faustinopalma/mindstorms-vicky/blob/main/examples/08-theremin.ts">在 GitHub 上查看</a></div>
@@ -75,6 +83,7 @@ forever(function () {
     }
 })
 </code></pre>
+</details>
 <nav class="pager"><a href="07-distance-alarm.html">← 07 距离警报</a><a href="09-reaction-game.html">09 反应速度游戏 →</a></nav>
 </article>
 </main>

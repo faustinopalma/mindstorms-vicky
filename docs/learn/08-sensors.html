@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 8 课 · 读传感器的数值 – Vicky 的机器人套装</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/img/ev3-brick.png">
+</head>
+<body class="lang-zh">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../index.html"><img src="../assets/img/ev3-brick.png" alt=""><span>Vicky 的机器人套装</span></a>
+    <nav class="menu">
+      <a href="../index.html">首页</a>
+      <a class="active" href="index.html">学编程</a>
+      <a href="../guide.html">使用指南</a>
+      <a href="../index.html#projects">项目</a>
+      <a href="../index.html#print">打印版</a>
+    </nav>
+    <nav class="langs"><a class="current" href="08-sensors.html" lang="zh-CN">中文</a><a href="../en/learn/08-sensors.html" lang="en">English</a><a href="../it/learn/08-sensors.html" lang="it">Italiano</a></nav>
+  </div>
+</header>
+<main>
+<article class="wrap lesson">
+<p class="crumbs"><a href="index.html">← 所有课程</a></p>
+<h1><span class="lesson-num">8</span> 读传感器的数值 <span class="badge robot">需要真机器人（传感器）</span></h1>
+<p class="lead"><strong>这一课的目标:</strong> 在屏幕上看到超声波、光线和声音传感器测到的数字。</p>
+<div class="callout"><h3>准备</h3><p>光线传感器接 <strong>1</strong> 口，超声波传感器接 <strong>2</strong> 口，声音传感器接 <strong>4</strong> 口。</p></div>
+<div class="keep"><h2>新积木</h2><div class="newblocks"><div class="newblock"><div class="newblock-img"><img class="blk" src="../assets/blocks/zh/b-showLargeValue.png" width="354" height="58" alt="" loading="lazy"></div><div><p class="newblock-cat"><span class="cat" style="background:#68C3E2;color:#1d2733">程序块</span></p><p>写一个名字和一个数值，比如“cm 23”。圆形空位里可以放传感器积木。</p></div></div><div class="newblock"><div class="newblock-img"><img class="blk" src="../assets/blocks/zh/b-distance.png" width="229" height="56" alt="" loading="lazy"></div><div><p class="newblock-cat"><span class="cat" style="background:#C8509B;color:#fff">NXT</span></p><p>超声波传感器测到的距离，单位是厘米（0–255，255 表示前面什么也没有）。</p></div></div><div class="newblock"><div class="newblock-img"><img class="blk" src="../assets/blocks/zh/b-light.png" width="339" height="56" alt="" loading="lazy"></div><div><p class="newblock-cat"><span class="cat" style="background:#C8509B;color:#fff">NXT</span></p><p>光线传感器看到的亮度：0 很暗，100 很亮。白纸数值高，黑纸数值低。</p></div></div><div class="newblock"><div class="newblock-img"><img class="blk" src="../assets/blocks/zh/b-sound.png" width="422" height="56" alt="" loading="lazy"></div><div><p class="newblock-cat"><span class="cat" style="background:#C8509B;color:#fff">NXT</span></p><p>声音传感器听到的音量：0 很安静，100 很响。</p></div></div></div></div>
+<div class="keep"><h2>积木程序</h2><div class="program"><div class="program-flow"><h3>程序的思路</h3><svg class="flow" viewBox="0 0 154 285" width="200" height="370" role="img" style="font-family:&quot;Segoe UI&quot;, &quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Noto Sans SC&quot;, sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah10" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a6573"/></marker></defs><rect x="40.8" y="12.0" width="94.2" height="33" rx="16.5" fill="#009FE3" stroke="#1d2733" stroke-opacity="0.25" stroke-width="2"/><text x="87.9" y="34.0" fill="#fff" font-size="14" font-weight="bold" text-anchor="middle">无限循环</text><polyline points="87.9,45.0 87.9,67.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah10)"/><rect x="34.0" y="67.0" width="107.7" height="31" rx="8" fill="#68C3E2"/><text x="87.9" y="87.0" fill="#1d2733" font-size="13" font-weight="normal" text-anchor="middle">第 1 行：距离</text><polyline points="87.9,98.0 87.9,120.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah10)"/><rect x="34.0" y="120.0" width="107.7" height="31" rx="8" fill="#68C3E2"/><text x="87.9" y="140.0" fill="#1d2733" font-size="13" font-weight="normal" text-anchor="middle">第 2 行：光线</text><polyline points="87.9,151.0 87.9,173.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah10)"/><rect x="34.0" y="173.0" width="107.7" height="31" rx="8" fill="#68C3E2"/><text x="87.9" y="193.0" fill="#1d2733" font-size="13" font-weight="normal" text-anchor="middle">第 3 行：声音</text><polyline points="87.9,204.0 87.9,226.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah10)"/><rect x="48.2" y="226.0" width="79.4" height="31" rx="8" fill="#009FE3"/><text x="87.9" y="246.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">等 0.1 秒</text><polyline points="87.9,257.0 87.9,273.0 16.0,273.0 16.0,56.0 84.9,56.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah10)"/></svg></div><div class="program-blocks"><h3>积木程序</h3><a class="blk-link" href="../assets/blocks/zh/l08.png"><img class="blk" src="../assets/blocks/zh/l08.png" width="777" height="316" alt="" loading="lazy"></a></div></div></div><details class="code-block"><summary>显示 JavaScript 代码（可以复制）</summary><div class="code-head"><button class="button copy" data-copied="已复制">复制代码</button></div><pre class="code"><code>forever(function () {
+    brick.showLargeValue(&quot;cm&quot;, sensors.nxtUltrasonic2.distance(), 1)
+    brick.showLargeValue(&quot;light&quot;, sensors.nxtLight1.light(NXTLightIntensityMode.Reflected), 2)
+    brick.showLargeValue(&quot;sound&quot;, sensors.nxtSound4.soundLevel(NXTSoundSensorMode.DbA), 3)
+    pause(100)
+})
+</code></pre></details>
+<div class="keep"><h2>它是怎么工作的</h2>
+<ul class="plain explain"><li>圆形的传感器积木会给出一个数字。把它放进 <strong>显示大号数值</strong> 的圆形空位里，屏幕就会显示这个数字。</li><li>程序放在 <strong>无限循环</strong> 里，每 0.1 秒更新一次，所以数字会跟着变化。</li><li>记下几个数字：白纸和黑纸的光线值、手在 10 厘米处的距离、拍手时的声音。以后的程序要用这些数字来做决定。</li></ul></div>
+<div class="keep"><h2>动手试试</h2>
+<ol class="steps"><li>把手放在超声波传感器前面，慢慢拿远。</li><li>把光线传感器对着白纸，再对着黑纸，离纸大约 1 厘米。</li><li>拍手、说话、安静下来，看声音的数字。</li></ol></div>
+<div class="challenge"><h3>挑战</h3><p>找出白纸和黑纸中间的数字：(白 + 黑) ÷ 2。巡线机器人（06）和分拣机（17）就用这个数字。</p></div>
+<h2>用到这一课的项目</h2><p class="chip-links"><a class="lesson-chip" href="../projects/02-sensor-dashboard.html">02 程序块探索器</a><a class="lesson-chip" href="../projects/06-line-follower.html">06 巡线机器人</a><a class="lesson-chip" href="../projects/07-distance-alarm.html">07 距离警报</a><a class="lesson-chip" href="../projects/08-theremin.html">08 特雷门琴</a><a class="lesson-chip" href="../projects/10-clap-o-meter.html">10 拍手计</a><a class="lesson-chip" href="../projects/11-remote-control-car.html">11 遥控车</a><a class="lesson-chip" href="../projects/12-secret-treasure-box.html">12 秘密宝箱</a><a class="lesson-chip" href="../projects/13-robot-pet.html">13 机器宠物</a><a class="lesson-chip" href="../projects/14-radar.html">14 雷达</a><a class="lesson-chip" href="../projects/15-sumo.html">15 相扑机器人</a><a class="lesson-chip" href="../projects/17-sorting-machine.html">17 分拣机</a></p>
+<nav class="pager"><a href="07-touch.html">← 第 7 课 · 等待触碰</a><a href="09-if.html">第 9 课 · 如果……就……否则…… →</a></nav>
+</article>
+</main>
+<footer class="bottom">
+  <div class="wrap">
+    <p>LEGO® 和 MINDSTORMS® 是乐高集团的商标，乐高集团与本项目无关。设备图片来自 Pybricks 文档（MIT 许可）。</p>
+    <p><a href="https://github.com/faustinopalma/mindstorms-vicky">github.com/faustinopalma/mindstorms-vicky</a></p>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

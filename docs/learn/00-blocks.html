@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 0 课 · 积木是怎么工作的 – Vicky 的机器人套装</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/img/ev3-brick.png">
+</head>
+<body class="lang-zh">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../index.html"><img src="../assets/img/ev3-brick.png" alt=""><span>Vicky 的机器人套装</span></a>
+    <nav class="menu">
+      <a href="../index.html">首页</a>
+      <a class="active" href="index.html">学编程</a>
+      <a href="../guide.html">使用指南</a>
+      <a href="../index.html#projects">项目</a>
+      <a href="../index.html#print">打印版</a>
+    </nav>
+    <nav class="langs"><a class="current" href="00-blocks.html" lang="zh-CN">中文</a><a href="../en/learn/00-blocks.html" lang="en">English</a><a href="../it/learn/00-blocks.html" lang="it">Italiano</a></nav>
+  </div>
+</header>
+<main>
+<article class="wrap lesson">
+<p class="crumbs"><a href="index.html">← 所有课程</a></p>
+<h1><span class="lesson-num">0</span> 积木是怎么工作的 </h1>
+<p class="lead"><strong>这一课的目标:</strong> 认识编辑器、积木的形状和颜色，以及怎样读思路图。</p>
+<p>BrickCode 里的程序是用积木拼出来的。每块积木是一条命令，拼在一起，就说明了机器人要做什么。这一课先认识编辑器和积木，从第 1 课开始编程。</p>
+<h2>编辑器</h2>
+<img class="editor-shot" src="../assets/blocks/zh/editor.png" alt="">
+<ol class="steps"><li><strong>模拟器：</strong> 一个虚拟的程序块。不用机器人，也能看到屏幕、听到声音、看到电机转动。</li><li><strong>积木类别：</strong> 每种颜色是一类积木。点一下类别，就能看到里面的积木。</li><li><strong>编程区：</strong> 把积木拖到这里拼起来。不要的积木拖回类别区就删掉了。</li><li><strong>下载：</strong> 把程序存成一个文件，再拷贝到程序块上（见首页“开始编程”）。</li><li><strong>积木 / JavaScript：</strong> 在积木和文字代码之间切换。网站上每个程序都可以复制代码，粘贴到 JavaScript 里，再切回积木。</li></ol>
+<h2>积木的形状</h2>
+<p>积木的形状说明它能拼在哪里，就像拼图一样。</p>
+<div class="shapes"><div class="shape"><div class="shape-imgs"><img class="blk" src="../assets/blocks/zh/b-onstart.png" width="348" height="178" alt="" loading="lazy"><img class="blk" src="../assets/blocks/zh/b-forever.png" width="162" height="106" alt="" loading="lazy"><img class="blk" src="../assets/blocks/zh/b-buttonEvent.png" width="233" height="106" alt="" loading="lazy"></div><div><h3>开始积木</h3><p>上面是圆的，下面有缺口。程序从它们开始。<strong>当开机时</strong> 运行一次；<strong>无限循环</strong> 一遍又一遍地运行；<strong>当按钮……按下时</strong> 这样的事件积木在某件事发生时运行。</p></div></div><div class="shape"><div class="shape-imgs"><img class="blk" src="../assets/blocks/zh/b-showLargeString.png" width="332" height="58" alt="" loading="lazy"><img class="blk" src="../assets/blocks/zh/b-motorRun.png" width="546" height="58" alt="" loading="lazy"></div><div><h3>命令积木</h3><p>上面有缺口，下面有凸起，可以一块接一块地拼起来。每块做一件事：写字、演奏一个音、让电机转动。</p></div></div><div class="shape"><div class="shape-imgs"><img class="blk" src="../assets/blocks/zh/b-distance.png" width="229" height="56" alt="" loading="lazy"><img class="blk" src="../assets/blocks/zh/b-getVar.png" width="90" height="42" alt="" loading="lazy"></div><div><h3>数值积木</h3><p>圆形的积木给出一个数字，比如超声波传感器测到的距离。它们放进别的积木的圆形空位里。</p></div></div><div class="shape"><div class="shape-imgs"><img class="blk" src="../assets/blocks/zh/b-touchPressed.png" width="359" height="56" alt="" loading="lazy"><img class="blk" src="../assets/blocks/zh/b-compare.png" width="184" height="42" alt="" loading="lazy"></div><div><h3>判断积木</h3><p>六边形的积木回答一个问题，答案只有“是”（true）或“否”（false），比如“触碰传感器被按下了吗？”。它们放进 <strong>如果</strong> 积木的六边形空位里。</p></div></div><div class="shape"><div class="shape-imgs"><img class="blk" src="../assets/blocks/zh/b-repeat.png" width="162" height="114" alt="" loading="lazy"><img class="blk" src="../assets/blocks/zh/b-ifelse.png" width="193" height="186" alt="" loading="lazy"></div><div><h3>包裹积木</h3><p>形状像字母 C，可以把别的积木包在里面。<strong>重复</strong> 把里面的积木执行好几次；<strong>如果</strong> 只在回答是“是”的时候执行里面的积木。</p></div></div></div>
+<h2>程序怎样运行</h2>
+<ul class="plain"><li><strong>从上到下：</strong> 积木按顺序一块一块地执行，一块执行完才轮到下一块。</li><li><strong>要拼上：</strong> 只有接在开始积木下面的积木才会运行。没接上的积木会变成灰色，程序不理它们。把积木拖到另一块旁边，看到连接的提示再松手。</li><li><strong>同时运行：</strong> 一个程序可以有好几个开始积木。<strong>当开机时</strong>、<strong>无限循环</strong> 和事件积木各自运行，互相不等待。</li></ul>
+<h2>积木上可以改的地方</h2>
+<div class="field-imgs"><img class="blk" src="../assets/blocks/zh/b-showLargeString.png" width="332" height="58" alt="" loading="lazy"><img class="blk" src="../assets/blocks/zh/b-pauseUntilButton.png" width="370" height="58" alt="" loading="lazy"><img class="blk" src="../assets/blocks/zh/b-touchPauseUntil.png" width="449" height="72" alt="" loading="lazy"></div>
+<ul class="plain"><li><strong>白色椭圆：</strong> 点一下，输入文字或数字。</li><li><strong>小三角：</strong> 打开一个列表来选择，比如哪个按钮，按下还是松开。</li><li><strong>端口图片：</strong> 选择传感器接在哪个端口，必须和连接线一致：光线 1、超声波 2、触碰 3、声音 4。电机积木用 A、B、C、D 选端口。</li><li><strong>⊕ 和 ⊖：</strong> 显示或隐藏积木的附加部分，比如电机转多远，或者 <strong>如果</strong> 积木的 <strong>否则</strong>。</li></ul>
+<h2>颜色和类别</h2>
+<p>积木的颜色和它所在类别的颜色一样，看颜色就知道去哪里找。这套机器人的传感器积木在 <strong>NXT</strong> 类别里；<strong>传感器</strong> 类别是给 EV3 传感器用的。</p>
+<ul class="cats"><li><span class="cat" style="background:#009FE3;color:#fff">基本</span> 开始、无限循环、暂停</li><li><span class="cat" style="background:#68C3E2;color:#1d2733">程序块</span> 屏幕、按钮、状态灯</li><li><span class="cat" style="background:#C8509B;color:#fff">NXT</span> 这套机器人的四个 NXT 传感器</li><li><span class="cat" style="background:#00852B;color:#fff">Motors</span> 电机</li><li><span class="cat" style="background:#D67923;color:#fff">音乐</span> 音调和声音效果</li><li><span class="cat" style="background:#58AB41;color:#1d2733">循环</span> 重复</li><li><span class="cat" style="background:#1E5AA8;color:#fff">逻辑</span> 如果、比较、和、或</li><li><span class="cat" style="background:#B40000;color:#fff">变量</span> 记住数字的变量</li><li><span class="cat" style="background:#7396C8;color:#1d2733">数学</span> 计算、随机数</li></ul>
+<h2>怎样读思路图</h2>
+<p>每一课和每个项目都有一张思路图，用简单的形状画出程序在做什么。先看思路图，再看积木。</p>
+<div class="flow-legend"><div><svg class="flow" viewBox="0 0 282 388" width="366" height="504" role="img" style="font-family:&quot;Segoe UI&quot;, &quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Noto Sans SC&quot;, sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a6573"/></marker></defs><rect x="104.7" y="12.0" width="94.2" height="33" rx="16.5" fill="#009FE3" stroke="#1d2733" stroke-opacity="0.25" stroke-width="2"/><text x="151.8" y="34.0" fill="#fff" font-size="14" font-weight="bold" text-anchor="middle">无限循环</text><polyline points="151.8,45.0 151.8,67.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah1)"/><rect x="112.8" y="67.0" width="78.0" height="31" rx="8" fill="#68C3E2"/><text x="151.8" y="87.0" fill="#1d2733" font-size="13" font-weight="normal" text-anchor="middle">一个动作</text><polyline points="151.8,98.0 151.8,120.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah1)"/><polyline points="96.0,136.5 80.0,136.5 80.0,175.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah1)"/><rect x="34.0" y="175.0" width="92.0" height="31" rx="8" fill="#D67923"/><text x="80.0" y="195.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">回答是“是”</text><polyline points="80.0,206.0 80.0,220.0 151.8,220.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round"/><text x="92.0" y="131.5" fill="#00852b" font-size="11" font-weight="bold" text-anchor="end">是</text><polyline points="207.5,136.5 223.5,136.5 223.5,175.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah1)"/><rect x="177.5" y="175.0" width="92.0" height="31" rx="8" fill="#00852B"/><text x="223.5" y="195.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">回答是“否”</text><polyline points="223.5,206.0 223.5,220.0 151.8,220.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round"/><text x="211.5" y="131.5" fill="#d01012" font-size="11" font-weight="bold" text-anchor="start">否</text><polygon points="96.0,136.5 110.0,120.0 193.5,120.0 207.5,136.5 193.5,153.0 110.0,153.0" fill="#C8509B"/><text x="151.8" y="141.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">一个问题？</text><polyline points="151.8,220.0 151.8,242.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah1)"/><rect x="111.4" y="242.0" width="80.7" height="31" rx="8" fill="#58AB41"/><text x="151.8" y="262.0" fill="#1d2733" font-size="13" font-weight="normal" text-anchor="middle">重复 2 次</text><polyline points="151.8,273.0 151.8,295.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah1)"/><rect x="106.0" y="295.0" width="91.5" height="31" rx="8" fill="#00852B"/><text x="151.8" y="315.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">重复的动作</text><polyline points="151.8,326.0 151.8,340.0 90.0,340.0 90.0,257.5 111.4,257.5" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah1)"/><text x="85.0" y="301.8" fill="#00852b" font-size="11" font-weight="bold" text-anchor="end">再来</text><polyline points="192.1,257.5 213.5,257.5 213.5,360.0 151.8,360.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round"/><text x="218.5" y="311.8" fill="#5a6573" font-size="11" font-weight="bold" text-anchor="start">做完</text><polyline points="151.8,360.0 151.8,376.0 16.0,376.0 16.0,56.0 148.8,56.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah1)"/></svg></div><ul class="plain"><li><strong>圆角标签：</strong> 程序从这里开始（当开机时、无限循环或事件）。</li><li><strong>彩色方框：</strong> 一个动作。颜色和积木的类别一样。</li><li><strong>六边形：</strong> 一个问题。回答“是”走左边，回答“否”走右边。</li><li><strong>绿色方框和回头的箭头：</strong> 重复里面的步骤。</li><li><strong>回到顶部的箭头：</strong> 无限循环，做完又从头开始。</li></ul></div>
+<h2>在哪里测试</h2>
+<p class="tip"><strong>模拟器</strong> 可以测试屏幕、声音、按钮和电机。传感器要在真机器人上测试：把程序下载到程序块上，方法见首页的“开始编程”。</p>
+
+<nav class="pager"><span></span><a href="01-hello.html">第 1 课 · 你好，Vicky！ →</a></nav>
+</article>
+</main>
+<footer class="bottom">
+  <div class="wrap">
+    <p>LEGO® 和 MINDSTORMS® 是乐高集团的商标，乐高集团与本项目无关。设备图片来自 Pybricks 文档（MIT 许可）。</p>
+    <p><a href="https://github.com/faustinopalma/mindstorms-vicky">github.com/faustinopalma/mindstorms-vicky</a></p>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

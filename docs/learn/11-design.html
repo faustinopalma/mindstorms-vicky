@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 11 课 · 设计你自己的机器人 – Vicky 的机器人套装</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/img/ev3-brick.png">
+</head>
+<body class="lang-zh">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../index.html"><img src="../assets/img/ev3-brick.png" alt=""><span>Vicky 的机器人套装</span></a>
+    <nav class="menu">
+      <a href="../index.html">首页</a>
+      <a class="active" href="index.html">学编程</a>
+      <a href="../guide.html">使用指南</a>
+      <a href="../index.html#projects">项目</a>
+      <a href="../index.html#print">打印版</a>
+    </nav>
+    <nav class="langs"><a class="current" href="11-design.html" lang="zh-CN">中文</a><a href="../en/learn/11-design.html" lang="en">English</a><a href="../it/learn/11-design.html" lang="it">Italiano</a></nav>
+  </div>
+</header>
+<main>
+<article class="wrap lesson">
+<p class="crumbs"><a href="index.html">← 所有课程</a></p>
+<h1><span class="lesson-num">11</span> 设计你自己的机器人 <span class="badge robot">需要真机器人（传感器）</span></h1>
+<p class="lead"><strong>这一课的目标:</strong> 把学过的积木组合起来：一个会自己躲开障碍物的机器人，以及设计新程序的方法。</p>
+<div class="callout"><h3>准备</h3><p>小车：B 左轮，C 右轮，超声波传感器接 <strong>2</strong> 口，朝前装。</p></div>
+
+<div class="program wide"><div class="keep"><h2>积木程序</h2><div class="program-flow"><h3>程序的思路</h3><svg class="flow" viewBox="0 0 479 354" width="622" height="460" role="img" style="font-family:&quot;Segoe UI&quot;, &quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Noto Sans SC&quot;, sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah13" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a6573"/></marker></defs><rect x="32.2" y="12.0" width="94.2" height="33" rx="16.5" fill="#009FE3" stroke="#1d2733" stroke-opacity="0.25" stroke-width="2"/><text x="79.2" y="34.0" fill="#fff" font-size="14" font-weight="bold" text-anchor="middle">当开机时</text><polyline points="79.2,45.0 79.2,67.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah13)"/><rect x="12.0" y="67.0" width="134.5" height="31" rx="8" fill="#68C3E2"/><text x="79.2" y="87.0" fill="#1d2733" font-size="13" font-weight="normal" text-anchor="middle">屏幕：ENTER = go</text><polyline points="79.2,98.0 79.2,120.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah13)"/><rect x="40.2" y="120.0" width="78.0" height="31" rx="8" fill="#68C3E2"/><text x="79.2" y="140.0" fill="#1d2733" font-size="13" font-weight="normal" text-anchor="middle">等中间键</text><polyline points="79.2,151.0 79.2,173.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah13)"/><rect x="44.2" y="173.0" width="70.0" height="31" rx="8" fill="#68C3E2"/><text x="79.2" y="193.0" fill="#1d2733" font-size="13" font-weight="normal" text-anchor="middle">清屏</text><polyline points="79.2,204.0 79.2,226.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah13)"/><rect x="52.8" y="226.0" width="52.9" height="24" rx="12" fill="#fff" stroke="#5a6573" stroke-width="2"/><text x="79.2" y="242.0" fill="#5a6573" font-size="12" font-weight="bold" text-anchor="middle">结束</text><rect x="295.2" y="12.0" width="94.2" height="33" rx="16.5" fill="#009FE3" stroke="#1d2733" stroke-opacity="0.25" stroke-width="2"/><text x="342.3" y="34.0" fill="#fff" font-size="14" font-weight="bold" text-anchor="middle">无限循环</text><polyline points="342.3,45.0 342.3,67.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah13)"/><polyline points="268.9,83.5 252.9,83.5 252.9,122.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah13)"/><rect x="217.9" y="122.0" width="70.0" height="31" rx="8" fill="#00852B"/><text x="252.9" y="142.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">停</text><polyline points="252.9,153.0 252.9,175.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah13)"/><rect x="217.9" y="175.0" width="70.0" height="31" rx="8" fill="#D67923"/><text x="252.9" y="195.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">嘀</text><polyline points="252.9,206.0 252.9,228.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah13)"/><rect x="212.5" y="228.0" width="80.7" height="31" rx="8" fill="#00852B"/><text x="252.9" y="248.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">后退 1 圈</text><polyline points="252.9,259.0 252.9,281.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah13)"/><rect x="217.9" y="281.0" width="70.0" height="31" rx="8" fill="#00852B"/><text x="252.9" y="301.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">转弯</text><polyline points="252.9,312.0 252.9,326.0 342.3,326.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round"/><text x="264.9" y="78.5" fill="#00852b" font-size="11" font-weight="bold" text-anchor="end">是</text><polyline points="415.8,83.5 431.8,83.5 431.8,122.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah13)"/><rect x="396.8" y="122.0" width="70.0" height="31" rx="8" fill="#00852B"/><text x="431.8" y="142.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">向前走</text><polyline points="431.8,153.0 431.8,326.0 342.3,326.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round"/><text x="419.8" y="78.5" fill="#d01012" font-size="11" font-weight="bold" text-anchor="start">否</text><polygon points="268.9,83.5 282.9,67.0 401.8,67.0 415.8,83.5 401.8,100.0 282.9,100.0" fill="#C8509B"/><text x="342.3" y="88.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">距离 &lt; 20 厘米？</text><polyline points="342.3,326.0 342.3,342.0 194.5,342.0 194.5,56.0 339.3,56.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah13)"/></svg></div></div><div class="program-blocks"><h3>积木程序</h3><a class="blk-link" href="../assets/blocks/zh/l11.png"><img class="blk" src="../assets/blocks/zh/l11.png" width="727" height="784" alt="" loading="lazy"></a></div></div><details class="code-block"><summary>显示 JavaScript 代码（可以复制）</summary><div class="code-head"><button class="button copy" data-copied="已复制">复制代码</button></div><pre class="code"><code>brick.showLargeString(&quot;ENTER = go&quot;, 1)
+brick.buttonEnter.pauseUntil(ButtonEvent.Pressed)
+brick.clearScreen()
+forever(function () {
+    if (sensors.nxtUltrasonic2.distance() &lt; 20) {
+        motors.largeBC.stop()
+        music.playTone(Note.C5, music.beat(BeatFraction.Quarter))
+        motors.largeBC.tank(-40, -40, 1, MoveUnit.Rotations)
+        motors.largeBC.tank(40, -40, 1, MoveUnit.Rotations)
+    } else {
+        motors.largeBC.tank(50, 50)
+    }
+    pause(20)
+})
+</code></pre></details>
+<div class="keep"><h2>它是怎么工作的</h2>
+<ul class="plain explain"><li>这个程序只用了学过的积木：等中间键（第 7 课）、无限循环（第 5 课）、如果……否则（第 9 课）、坦克电机（第 4 课）。</li><li>设计新程序的方法：① 用一句话说出机器人要做什么。② 画出思路图：哪些步骤，问什么问题，“是”和“否”各做什么。③ 为每个方框找到积木。④ 一小块一小块地测试。⑤ 每次只改一个数字，看看有什么变化。</li></ul></div>
+<div class="keep"><h2>动手试试</h2>
+<ol class="steps"><li>在地上用书或盒子搭一个小迷宫，让机器人在里面走。</li><li>把 20 改成 10 或 40，看哪个效果最好。</li></ol></div>
+<div class="challenge"><h3>挑战</h3><p>再加一个触碰传感器当保险杠：超声波没看到的东西，撞到了也要后退。</p></div>
+<h2>用到这一课的项目</h2><p class="chip-links"><a class="lesson-chip" href="../projects/04-obstacle-avoider.html">04 避障机器人</a></p>
+<nav class="pager"><a href="10-variables.html">← 第 10 课 · 变量：会记数的程序</a><span></span></nav>
+</article>
+</main>
+<footer class="bottom">
+  <div class="wrap">
+    <p>LEGO® 和 MINDSTORMS® 是乐高集团的商标，乐高集团与本项目无关。设备图片来自 Pybricks 文档（MIT 许可）。</p>
+    <p><a href="https://github.com/faustinopalma/mindstorms-vicky">github.com/faustinopalma/mindstorms-vicky</a></p>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

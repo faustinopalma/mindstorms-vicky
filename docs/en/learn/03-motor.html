@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 3 · Make a motor turn – Vicky&#x27;s robot kit</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="../../assets/img/ev3-brick.png">
+</head>
+<body class="lang-en">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../index.html"><img src="../../assets/img/ev3-brick.png" alt=""><span>Vicky's robot kit</span></a>
+    <nav class="menu">
+      <a href="../index.html">Home</a>
+      <a class="active" href="index.html">Learn</a>
+      <a href="../guide.html">Guide</a>
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#print">Print</a>
+    </nav>
+    <nav class="langs"><a href="../../learn/03-motor.html" lang="zh-CN">中文</a><a class="current" href="03-motor.html" lang="en">English</a><a href="../../it/learn/03-motor.html" lang="it">Italiano</a></nav>
+  </div>
+</header>
+<main>
+<article class="wrap lesson">
+<p class="crumbs"><a href="index.html">← All lessons</a></p>
+<h1><span class="lesson-num">3</span> Make a motor turn <span class="badge sim">Works in the simulator</span></h1>
+<p class="lead"><strong>Goal:</strong> Control one motor: direction, speed, how far it turns and when it stops.</p>
+<div class="callout"><h3>Set-up</h3><p>Connect a motor to port <strong>A</strong> and fit a long beam on its hub, so you can see how far it turns.</p></div>
+<div class="keep"><h2>New blocks</h2><div class="newblocks"><div class="newblock"><div class="newblock-img"><img class="blk" src="../../assets/blocks/en/b-motorBrake.png" width="369" height="58" alt="" loading="lazy"></div><div><p class="newblock-cat"><span class="cat" style="background:#00852B;color:#fff">Motors</span></p><p>Brake on: the motor stops sharply instead of rolling on.</p></div></div><div class="newblock"><div class="newblock-img"><img class="blk" src="../../assets/blocks/en/b-motorRun.png" width="546" height="58" alt="" loading="lazy"></div><div><p class="newblock-cat"><span class="cat" style="background:#00852B;color:#fff">Motors</span></p><p>Turns the motor at a speed for an amount: rotations, degrees or seconds. The next block waits until it finishes.</p></div></div><div class="newblock"><div class="newblock-img"><img class="blk" src="../../assets/blocks/en/b-motorRunForever.png" width="340" height="58" alt="" loading="lazy"></div><div><p class="newblock-cat"><span class="cat" style="background:#00852B;color:#fff">Motors</span></p><p>Starts the motor and the program goes straight on. The motor keeps turning until <strong>stop</strong>.</p></div></div><div class="newblock"><div class="newblock-img"><img class="blk" src="../../assets/blocks/en/b-motorStop.png" width="220" height="58" alt="" loading="lazy"></div><div><p class="newblock-cat"><span class="cat" style="background:#00852B;color:#fff">Motors</span></p><p>Stops the motor.</p></div></div></div></div>
+<div class="keep"><h2>The program in blocks</h2><div class="program"><div class="program-flow"><h3>How the program works</h3><svg class="flow" viewBox="0 0 196 527" width="254" height="685" role="img" style="font-family:&quot;Segoe UI&quot;, &quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Noto Sans SC&quot;, sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah47" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a6573"/></marker></defs><rect x="51.3" y="12.0" width="93.1" height="33" rx="16.5" fill="#009FE3" stroke="#1d2733" stroke-opacity="0.25" stroke-width="2"/><text x="97.8" y="34.0" fill="#fff" font-size="14" font-weight="bold" text-anchor="middle">on start</text><polyline points="97.8,45.0 97.8,67.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah47)"/><rect x="40.1" y="67.0" width="115.4" height="31" rx="8" fill="#00852B"/><text x="97.8" y="87.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">Brake on for A</text><polyline points="97.8,98.0 97.8,120.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah47)"/><rect x="31.4" y="120.0" width="132.9" height="31" rx="8" fill="#00852B"/><text x="97.8" y="140.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">A forward 1 turn</text><polyline points="97.8,151.0 97.8,173.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah47)"/><rect x="53.9" y="173.0" width="87.9" height="31" rx="8" fill="#009FE3"/><text x="97.8" y="193.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">Wait 0.5 s</text><polyline points="97.8,204.0 97.8,226.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah47)"/><rect x="27.9" y="226.0" width="139.9" height="31" rx="8" fill="#00852B"/><text x="97.8" y="246.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">A backward 1 turn</text><polyline points="97.8,257.0 97.8,279.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah47)"/><rect x="53.9" y="279.0" width="87.9" height="31" rx="8" fill="#009FE3"/><text x="97.8" y="299.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">Wait 0.5 s</text><polyline points="97.8,310.0 97.8,332.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah47)"/><rect x="12.0" y="332.0" width="171.7" height="31" rx="8" fill="#00852B"/><text x="97.8" y="352.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">A starts turning slowly</text><polyline points="97.8,363.0 97.8,385.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah47)"/><rect x="60.0" y="385.0" width="75.7" height="31" rx="8" fill="#009FE3"/><text x="97.8" y="405.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">Wait 2 s</text><polyline points="97.8,416.0 97.8,438.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah47)"/><rect x="62.2" y="438.0" width="71.2" height="31" rx="8" fill="#00852B"/><text x="97.8" y="458.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">A stops</text><polyline points="97.8,469.0 97.8,491.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah47)"/><rect x="74.2" y="491.0" width="47.4" height="24" rx="12" fill="#fff" stroke="#5a6573" stroke-width="2"/><text x="97.8" y="507.0" fill="#5a6573" font-size="12" font-weight="bold" text-anchor="middle">end</text></svg></div><div class="program-blocks"><h3>The program in blocks</h3><a class="blk-link" href="../../assets/blocks/en/l03.png"><img class="blk" src="../../assets/blocks/en/l03.png" width="571" height="466" alt="" loading="lazy"></a></div></div></div><details class="code-block"><summary>Show the JavaScript code (to copy)</summary><div class="code-head"><button class="button copy" data-copied="Copied">Copy code</button></div><pre class="code"><code>motors.largeA.setBrake(true)
+motors.largeA.run(50, 1, MoveUnit.Rotations)
+pause(500)
+motors.largeA.run(-50, 1, MoveUnit.Rotations)
+pause(500)
+motors.largeA.run(30)
+pause(2000)
+motors.largeA.stop()
+</code></pre></details>
+<div class="keep"><h2>How it works</h2>
+<ul class="plain explain"><li><strong>Speed</strong> goes from -100 to 100. Positive numbers turn one way, negative numbers the other way; bigger numbers are faster.</li><li>The ⊕ at the end of the block adds <strong>how far</strong>: rotations, degrees (360 degrees = 1 rotation) or seconds. The program then waits until the motor has turned that far.</li><li>Without <strong>how far</strong>, the motor starts and the program carries straight on: the motor keeps turning until a <strong>stop</strong> block. That is why the program waits 2 seconds before stopping it.</li><li><strong>Brake on</strong> makes the motor stop sharply. With the brake off, it rolls on a little after stopping.</li></ul></div>
+<div class="keep"><h2>Try it</h2>
+<ol class="steps"><li>Build the program and watch motor A turn in the simulator.</li><li>Download it to the brick and watch the real motor. Change 50 to 100, then to 10.</li><li>Change <strong>rotations</strong> to <strong>degrees</strong> and the number to 90: the motor turns a quarter of a turn.</li></ol></div>
+<div class="challenge"><h3>Challenge</h3><p>Make the beam wave like an arm three times: 90 degrees forward, 90 degrees back. (Lesson 5 shows a shorter way.)</p></div>
+<h2>Projects that use this lesson</h2><p class="chip-links"><a class="lesson-chip" href="../projects/01-motor-check.html">01 Motor check</a><a class="lesson-chip" href="../projects/10-clap-o-meter.html">10 Clap-o-meter</a><a class="lesson-chip" href="../projects/11-remote-control-car.html">11 Remote control car</a><a class="lesson-chip" href="../projects/12-secret-treasure-box.html">12 Secret treasure box</a><a class="lesson-chip" href="../projects/14-radar.html">14 Radar</a><a class="lesson-chip" href="../projects/17-sorting-machine.html">17 Sorting machine</a></p>
+<nav class="pager"><a href="02-countdown.html">← Lesson 2 · Countdown</a><a href="04-drive.html">Lesson 4 · Make the robot drive →</a></nav>
+</article>
+</main>
+<footer class="bottom">
+  <div class="wrap">
+    <p>LEGO® and MINDSTORMS® are trademarks of the LEGO Group, which is not associated with this project. Device images from the Pybricks documentation (MIT licence).</p>
+    <p><a href="https://github.com/faustinopalma/mindstorms-vicky">github.com/faustinopalma/mindstorms-vicky</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

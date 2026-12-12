@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lezione 5 · Ripeti e forever – Il kit robot di Vicky</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="../../assets/img/ev3-brick.png">
+</head>
+<body class="lang-it">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../index.html"><img src="../../assets/img/ev3-brick.png" alt=""><span>Il kit robot di Vicky</span></a>
+    <nav class="menu">
+      <a href="../index.html">Home</a>
+      <a class="active" href="index.html">Impara</a>
+      <a href="../guide.html">Guida</a>
+      <a href="../index.html#projects">Progetti</a>
+      <a href="../index.html#print">Da stampare</a>
+    </nav>
+    <nav class="langs"><a href="../../learn/05-repeat.html" lang="zh-CN">中文</a><a href="../../en/learn/05-repeat.html" lang="en">English</a><a class="current" href="05-repeat.html" lang="it">Italiano</a></nav>
+  </div>
+</header>
+<main>
+<article class="wrap lesson">
+<p class="crumbs"><a href="index.html">← Tutte le lezioni</a></p>
+<h1><span class="lesson-num">5</span> Ripeti e forever <span class="badge sim">Funziona nel simulatore</span></h1>
+<p class="lead"><strong>Obiettivo:</strong> Usare <strong>repeat</strong> per scrivere meno blocchi e <strong>forever</strong> per far girare un programma senza fine.</p>
+
+<div class="keep"><h2>Blocchi nuovi</h2><div class="newblocks"><div class="newblock"><div class="newblock-img"><img class="blk" src="../../assets/blocks/en/b-repeat.png" width="171" height="114" alt="" loading="lazy"></div><div><p class="newblock-cat"><span class="cat" style="background:#58AB41;color:#1d2733">Loops</span></p><p>Esegue i blocchi che contiene per un certo numero di volte, poi prosegue sotto.</p></div></div><div class="newblock"><div class="newblock-img"><img class="blk" src="../../assets/blocks/en/b-forever.png" width="162" height="106" alt="" loading="lazy"></div><div><p class="newblock-cat"><span class="cat" style="background:#009FE3;color:#fff">Basic</span></p><p>Esegue i blocchi che contiene ancora e ancora, finché il programma termina.</p></div></div></div></div>
+<div class="keep"><h2>Il programma a blocchi</h2><div class="program"><div class="program-flow"><h3>Come funziona il programma</h3><svg class="flow" viewBox="0 0 247 349" width="322" height="454" role="img" style="font-family:&quot;Segoe UI&quot;, &quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Noto Sans SC&quot;, sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah92" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a6573"/></marker></defs><rect x="79.7" y="12.0" width="93.1" height="33" rx="16.5" fill="#009FE3" stroke="#1d2733" stroke-opacity="0.25" stroke-width="2"/><text x="126.2" y="34.0" fill="#fff" font-size="14" font-weight="bold" text-anchor="middle">on start</text><polyline points="126.2,45.0 126.2,67.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah92)"/><rect x="71.5" y="67.0" width="109.4" height="31" rx="8" fill="#58AB41"/><text x="126.2" y="87.0" fill="#1d2733" font-size="13" font-weight="normal" text-anchor="middle">Ripeti 4 volte</text><polyline points="126.2,98.0 126.2,120.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah92)"/><rect x="75.0" y="120.0" width="102.4" height="31" rx="8" fill="#00852B"/><text x="126.2" y="140.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">Avanti 2 giri</text><polyline points="126.2,151.0 126.2,173.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah92)"/><rect x="75.9" y="173.0" width="100.6" height="31" rx="8" fill="#00852B"/><text x="126.2" y="193.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">Gira 0,6 giri</text><polyline points="126.2,204.0 126.2,218.0 55.5,218.0 55.5,82.5 71.5,82.5" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah92)"/><text x="50.5" y="153.2" fill="#00852b" font-size="11" font-weight="bold" text-anchor="end">ancora</text><polyline points="180.9,82.5 196.9,82.5 196.9,238.0 126.2,238.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round"/><text x="201.9" y="163.2" fill="#5a6573" font-size="11" font-weight="bold" text-anchor="start">finito</text><polyline points="126.2,238.0 126.2,260.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah92)"/><rect x="59.8" y="260.0" width="132.9" height="31" rx="8" fill="#68C3E2"/><text x="126.2" y="280.0" fill="#1d2733" font-size="13" font-weight="normal" text-anchor="middle">Schermo: Square!</text><polyline points="126.2,291.0 126.2,313.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah92)"/><rect x="100.7" y="313.0" width="51.1" height="24" rx="12" fill="#fff" stroke="#5a6573" stroke-width="2"/><text x="126.2" y="329.0" fill="#5a6573" font-size="12" font-weight="bold" text-anchor="middle">fine</text></svg></div><div class="program-blocks"><h3>Il programma a blocchi</h3><a class="blk-link" href="../../assets/blocks/en/l05a.png"><img class="blk" src="../../assets/blocks/en/l05a.png" width="746" height="306" alt="" loading="lazy"></a></div></div></div><details class="code-block"><summary>Mostra il codice JavaScript (da copiare)</summary><div class="code-head"><button class="button copy" data-copied="Copiato">Copia codice</button></div><pre class="code"><code>for (let index = 0; index &lt; 4; index++) {
+    motors.largeBC.tank(50, 50, 2, MoveUnit.Rotations)
+    motors.largeBC.tank(50, -50, 0.6, MoveUnit.Rotations)
+}
+brick.showLargeString(&quot;Square!&quot;, 3)
+</code></pre></details><div class="keep"><div class="program"><div class="program-flow"><h3>Come funziona il programma</h3><svg class="flow" viewBox="0 0 156 285" width="202" height="370" role="img" style="font-family:&quot;Segoe UI&quot;, &quot;Microsoft YaHei&quot;, &quot;PingFang SC&quot;, &quot;Noto Sans SC&quot;, sans-serif" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ah93" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5a6573"/></marker></defs><rect x="43.8" y="12.0" width="90.0" height="33" rx="16.5" fill="#009FE3" stroke="#1d2733" stroke-opacity="0.25" stroke-width="2"/><text x="88.8" y="34.0" fill="#fff" font-size="14" font-weight="bold" text-anchor="middle">forever</text><polyline points="88.8,45.0 88.8,67.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah93)"/><rect x="42.7" y="67.0" width="92.2" height="31" rx="8" fill="#68C3E2"/><text x="88.8" y="87.0" fill="#1d2733" font-size="13" font-weight="normal" text-anchor="middle">Luce verde</text><polyline points="88.8,98.0 88.8,120.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah93)"/><rect x="34.0" y="120.0" width="109.6" height="31" rx="8" fill="#009FE3"/><text x="88.8" y="140.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">Aspetta 0,5 s</text><polyline points="88.8,151.0 88.8,173.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah93)"/><rect x="39.2" y="173.0" width="99.2" height="31" rx="8" fill="#68C3E2"/><text x="88.8" y="193.0" fill="#1d2733" font-size="13" font-weight="normal" text-anchor="middle">Luce spenta</text><polyline points="88.8,204.0 88.8,226.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah93)"/><rect x="34.0" y="226.0" width="109.6" height="31" rx="8" fill="#009FE3"/><text x="88.8" y="246.0" fill="#fff" font-size="13" font-weight="normal" text-anchor="middle">Aspetta 0,5 s</text><polyline points="88.8,257.0 88.8,273.0 16.0,273.0 16.0,56.0 85.8,56.0" fill="none" stroke="#5a6573" stroke-width="2" stroke-linejoin="round" marker-end="url(#ah93)"/></svg></div><div class="program-blocks"><h3>Il programma a blocchi</h3><a class="blk-link" href="../../assets/blocks/en/l05b.png"><img class="blk" src="../../assets/blocks/en/l05b.png" width="289" height="274" alt="" loading="lazy"></a></div></div></div><details class="code-block"><summary>Mostra il codice JavaScript (da copiare)</summary><div class="code-head"><button class="button copy" data-copied="Copiato">Copia codice</button></div><pre class="code"><code>forever(function () {
+    brick.setStatusLight(StatusLight.Green)
+    pause(500)
+    brick.setStatusLight(StatusLight.Off)
+    pause(500)
+})
+</code></pre></details>
+<div class="keep"><h2>Come funziona</h2>
+<ul class="plain explain"><li>Un quadrato ha quattro lati e ogni lato è "avanti, gira". Invece di mettere quei due blocchi quattro volte, mettili dentro <strong>repeat 4 times</strong>. Dopo la quarta volta il programma prosegue con i blocchi sotto.</li><li><strong>forever</strong> è un blocco di partenza a sé. Quando i blocchi che contiene finiscono, ricominciano da capo, finché fermi il programma. Il secondo programma fa lampeggiare la luce: accesa, aspetta, spenta, aspetta, e da capo.</li><li>Un programma può avere sia <strong>on start</strong> sia <strong>forever</strong>: funzionano contemporaneamente.</li></ul></div>
+<div class="keep"><h2>Prova</h2>
+<ol class="steps"><li>Costruisci il programma del quadrato. Se il robot gira troppo o troppo poco, cambia 0,6 finché gira esattamente di 90 gradi.</li><li>In un nuovo progetto costruisci il programma della luce. Cambia 500 in 100 e guarda cosa succede.</li></ol></div>
+<div class="challenge"><h3>Sfida</h3><p>Disegna un triangolo: ripeti 3 volte, con una svolta più ampia. Poi fai uno spettacolo di luci: in forever passa dal verde all'arancione al rosso.</p></div>
+<h2>Progetti che usano questa lezione</h2><p class="chip-links"><a class="lesson-chip" href="../projects/14-radar.html">14 Radar</a><a class="lesson-chip" href="../projects/15-sumo.html">15 Robot sumo</a><a class="lesson-chip" href="../projects/16-drawing-robot.html">16 Robot disegnatore</a></p>
+<nav class="pager"><a href="04-drive.html">← Lezione 4 · Fai muovere il robot</a><a href="06-buttons.html">Lezione 6 · Pulsanti ed eventi →</a></nav>
+</article>
+</main>
+<footer class="bottom">
+  <div class="wrap">
+    <p>LEGO® e MINDSTORMS® sono marchi del Gruppo LEGO, che non è collegato a questo progetto. Immagini dei dispositivi dalla documentazione Pybricks (licenza MIT).</p>
+    <p><a href="https://github.com/faustinopalma/mindstorms-vicky">github.com/faustinopalma/mindstorms-vicky</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
