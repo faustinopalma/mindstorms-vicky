@@ -1,11 +1,14 @@
 {
     "name": "nxt-ultrasonic",
     "version": "1.0.0",
-    "description": "LEGO MINDSTORMS NXT Ultrasonic Sensor (9846) blocks for BrickCode / MakeCode EV3",
+    "description": "NXT Ultrasonic Sensor blocks for BrickCode / MakeCode EV3; also loads the NXT touch, light and sound sensor extensions",
     "license": "MIT",
     "dependencies": {
         "core": "*",
-        "ultrasonic-sensor": "*"
+        "ultrasonic-sensor": "*",
+        "nxt-touch-sensor": "*",
+        "nxt-light-sensor": "*",
+        "nxt-sound-sensor": "*"
     },
     "files": [
         "README.md",

@@ -290,7 +290,7 @@ namespace sensors {
         //% this.fieldEditor="images"
         //% this.fieldOptions.columns="4"
         //% this.fieldOptions.width="300"
-        //% value.min=0 value.max=255
+        //% value.min=0 value.max=255 value.defl=20
         //% weight=89 blockGap=8
         //% subcategory="NXT"
         //% group="Ultrasonic Sensor"
