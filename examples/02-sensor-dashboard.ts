@@ -8,13 +8,13 @@
 // Ports / 端口 / Porte: 1 = light 光线 luce, 2 = ultrasonic 超声波 ultrasuoni, 3 = touch 触碰 contatto, 4 = sound 声音 suono
 
 forever(function () {
-    brick.showValue("light", sensors.nxtLight1.light(NXTLightIntensityMode.Reflected), 1)
-    brick.showValue("distance cm", sensors.nxtUltrasonic2.distance(), 3)
+    brick.showLargeValue("light", sensors.nxtLight1.light(NXTLightIntensityMode.Reflected), 1)
+    brick.showLargeValue("cm", sensors.nxtUltrasonic2.distance(), 2)
     if (sensors.nxtTouch3.isPressed()) {
-        brick.showString("touch: pressed ", 5)
+        brick.showLargeString("touch YES", 3)
     } else {
-        brick.showString("touch: released", 5)
+        brick.showLargeString("touch no", 3)
     }
-    brick.showValue("sound", sensors.nxtSound4.soundLevel(NXTSoundSensorMode.Db), 7)
+    brick.showLargeValue("sound", sensors.nxtSound4.soundLevel(NXTSoundSensorMode.Db), 4)
     pause(100)
 })

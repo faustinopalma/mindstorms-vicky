@@ -5,6 +5,6 @@ sensors.nxtUltrasonic2.onEvent(NXTUltrasonicSensorEvent.ObjectNear, function () 
     music.playTone(880, 200)
 })
 forever(function () {
-    brick.showValue("cm", sensors.nxtUltrasonic2.distance(), 1)
+    brick.showLargeValue("cm", sensors.nxtUltrasonic2.distance(), 1)
     pause(100)
 })

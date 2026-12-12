@@ -8,7 +8,7 @@
 // Ports / 端口 / Porte: B = left motor 左电机 motore sinistro, C = right motor 右电机 motore destro, 4 = sound 声音 suono
 
 let running = false
-brick.showString("Clap!", 1)
+brick.showLargeString("Clap!", 1)
 forever(function () {
     if (sensors.nxtSound4.soundLevel(NXTSoundSensorMode.Db) > 60) {
         running = !(running)

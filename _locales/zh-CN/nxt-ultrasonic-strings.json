@@ -1,6 +1,9 @@
 {
   "NXTUltrasonicSensorEvent.ObjectDetected|block": "检测到物体",
   "NXTUltrasonicSensorEvent.ObjectNear|block": "物体靠近",
+  "brick.showLargeNumber|block": "显示大号数字 %value|在第 %line 行",
+  "brick.showLargeString|block": "显示大号字符串 %text|在第 %line 行",
+  "brick.showLargeValue|block": "显示大号数值 %name|= %value|在第 %line 行",
   "sensors.NXTUltrasonicSensor.distance|block": "**NXT 超声波** %this|距离",
   "sensors.NXTUltrasonicSensor.onEvent|block": "当 **NXT 超声波** %this|%event 时",
   "sensors.NXTUltrasonicSensor.pauseUntil|block": "暂停直到 **NXT 超声波** %this| %event",

@@ -16,7 +16,7 @@ A LEGO MINDSTORMS robot kit for Vicky: one EV3 brick plus four motors and the to
 | Item | Location |
 |---|---|
 | User guide: how each device works, testing, programming, projects | [EV3-NXT-Guide.md](EV3-NXT-Guide.md) |
-| Seven BrickCode example programs (comments in Chinese, English and Italian) | [../examples/](../examples/) |
+| Seventeen BrickCode example programs (comments in Chinese, English and Italian) | [../examples/](../examples/) |
 | BrickCode extension *nxt-ultrasonic* | repository root ([nxt-ultrasonic.ts](../nxt-ultrasonic.ts)) |
 | Brick firmware updater (Windows) | [../tools/Update-EV3-Firmware.ps1](../tools/Update-EV3-Firmware.ps1) |
 
@@ -49,6 +49,27 @@ To use an example: create a project, add the extension, switch to **JavaScript**
 | [06-line-follower.ts](../examples/06-line-follower.ts) | Follows the edge of a black line | B C 1 |
 | [07-distance-alarm.ts](../examples/07-distance-alarm.ts) | Red light and beep when a hand comes closer than 15 cm, green when it moves away | 2 |
 
+Run 01 and 02 first to check every motor and sensor.
+
+#### More projects
+
+★ = no building, ★★ = small build, ★★★ = build a robot. The comments at the top of each file explain how to build and play.
+
+| File | Project | Level | Ports |
+|---|---|---|---|
+| [08-theremin.ts](../examples/08-theremin.ts) | Theremin: move a hand above the ultrasonic sensor to play notes, higher when further away; touch switches the sound on and off | ★ | 2 3 |
+| [09-reaction-game.ts](../examples/09-reaction-game.ts) | Reaction game: press the touch sensor when the light turns green; shows your time and the best time | ★ | 3 |
+| [10-clap-o-meter.ts](../examples/10-clap-o-meter.ts) | Clap-o-meter: a needle on motor A shows how loud the sound is, with a bar and a record on the screen | ★★ | A 4 |
+| [11-remote-control-car.ts](../examples/11-remote-control-car.ts) | Remote control car: turn motor D (speed) and motor A (steering) by hand to drive; stops by itself in front of an obstacle | ★★★ | A B C D 2 3 |
+| [12-secret-treasure-box.ts](../examples/12-secret-treasure-box.ts) | Secret treasure box: three claps within 3 seconds open the lid with motor A; touch closes it | ★★ | A 3 4 |
+| [13-robot-pet.ts](../examples/13-robot-pet.ts) | Robot pet: follows your hand, shows its mood with eyes on the screen, purrs when touched, spins when you clap | ★★★ | B C 2 3 4 |
+| [14-radar.ts](../examples/14-radar.ts) | Radar: motor A sweeps the ultrasonic sensor, draws a map of the room on the screen and points at the closest object | ★★ | A 2 |
+| [15-sumo.ts](../examples/15-sumo.ts) | Sumo robot: finds the opponent in a ring and pushes it out, backs off at the black edge | ★★★ | B C 1 2 3 |
+| [16-drawing-robot.ts](../examples/16-drawing-robot.ts) | Drawing robot: a pen on the back of the car; choose flower, spiral, waves or surprise with the arrow buttons | ★★★ | B C (A optional) |
+| [17-sorting-machine.ts](../examples/17-sorting-machine.ts) | Sorting machine: the light sensor tells white bricks from black ones, motor A pushes them to two sides and counts them | ★★ | A 1 3 |
+
+**Large text on the screen.** The extension adds three blocks under **Brick → Screen**: `show large string`, `show large number` and `show large value`. They write in letters twice as big: 6 lines of 14 characters, readable from a distance. The examples use them. The normal `show string` block has 12 lines of 29 characters, for when more text is needed.
+
 ### NXT ultrasonic extension
 
 BrickCode includes blocks for the NXT touch, light and sound sensors, but not for the NXT ultrasonic sensor. This extension adds them and loads the other three NXT sensor extensions, so one extension covers the whole kit.
@@ -65,6 +86,14 @@ BrickCode includes blocks for the NXT touch, light and sound sensors, but not fo
 - Blocks are available in English, Simplified Chinese and Italian.
 - Tested on a real EV3 brick (firmware V1.10E): readings match the EV3 built-in software and update about every 100 ms.
 - In the simulator, the slider under the sensor changes the distance.
+
+**Large text.** The extension also adds three blocks under **Brick → Screen** that write in letters twice as big (6 lines of 14 characters):
+
+| Block | JavaScript |
+|---|---|
+| `show large string "Hello" at line 1` | `brick.showLargeString("Hello", 1)` |
+| `show large number 0 at line 1` | `brick.showLargeNumber(0, 1)` |
+| `show large value "light" = 0 at line 1` | `brick.showLargeValue("light", 0, 1)` |
 
 **Releasing a new version.** BrickCode loads the latest Git tag of the extension. After a change, increase `version` in [pxt.json](../pxt.json) and push a matching tag (for example `v1.0.2`).
 
@@ -83,7 +112,7 @@ Un set robotico LEGO MINDSTORMS per Vicky: un mattoncino EV3 con quattro motori 
 | Cosa | Dove |
 |---|---|
 | Guida: come funziona ogni dispositivo, prove, programmazione, progetti | [Guida-EV3-NXT.md](Guida-EV3-NXT.md) |
-| Sette programmi di esempio per BrickCode (commenti in cinese, inglese e italiano) | [../examples/](../examples/) |
+| Diciassette programmi di esempio per BrickCode (commenti in cinese, inglese e italiano) | [../examples/](../examples/) |
 | Estensione BrickCode *nxt-ultrasonic* | radice del repository ([nxt-ultrasonic.ts](../nxt-ultrasonic.ts)) |
 | Aggiornamento firmware del mattoncino (Windows) | [../tools/Update-EV3-Firmware.ps1](../tools/Update-EV3-Firmware.ps1) |
 
@@ -116,6 +145,27 @@ Per usare un esempio: crea un progetto, aggiungi l'estensione, passa a **JavaScr
 | [06-line-follower.ts](../examples/06-line-follower.ts) | Segue il bordo di una linea nera | B C 1 |
 | [07-distance-alarm.ts](../examples/07-distance-alarm.ts) | Luce rossa e suono quando una mano si avvicina a meno di 15 cm, verde quando si allontana | 2 |
 
+Conviene partire da 01 e 02 per controllare tutti i motori e i sensori.
+
+#### Altri progetti
+
+★ = senza costruzioni, ★★ = piccola costruzione, ★★★ = costruire un robot. I commenti all'inizio di ogni file spiegano come costruire e come giocare.
+
+| File | Progetto | Livello | Porte |
+|---|---|---|---|
+| [08-theremin.ts](../examples/08-theremin.ts) | Theremin: muovendo la mano sopra il sensore a ultrasuoni si suonano note, più acute allontanandosi; il contatto accende e spegne il suono | ★ | 2 3 |
+| [09-reaction-game.ts](../examples/09-reaction-game.ts) | Gioco dei riflessi: premi il sensore di contatto quando la luce diventa verde; mostra il tuo tempo e il record | ★ | 3 |
+| [10-clap-o-meter.ts](../examples/10-clap-o-meter.ts) | Applausometro: una lancetta sul motore A indica quanto è forte il suono, con barra e record sullo schermo | ★★ | A 4 |
+| [11-remote-control-car.ts](../examples/11-remote-control-car.ts) | Auto radiocomandata: si guida girando a mano il motore D (velocità) e il motore A (sterzo); davanti a un ostacolo si ferma da sola | ★★★ | A B C D 2 3 |
+| [12-secret-treasure-box.ts](../examples/12-secret-treasure-box.ts) | Scrigno segreto: tre battiti di mani entro 3 secondi aprono il coperchio con il motore A; il contatto lo richiude | ★★ | A 3 4 |
+| [13-robot-pet.ts](../examples/13-robot-pet.ts) | Robot cucciolo: segue la mano, mostra l'umore con gli occhi sullo schermo, fa le fusa se lo tocchi, gira su se stesso quando batti le mani | ★★★ | B C 2 3 4 |
+| [14-radar.ts](../examples/14-radar.ts) | Radar: il motore A fa ruotare il sensore a ultrasuoni, disegna la mappa della stanza sullo schermo e punta l'oggetto più vicino | ★★ | A 2 |
+| [15-sumo.ts](../examples/15-sumo.ts) | Robot sumo: cerca l'avversario nel ring e lo spinge fuori, arretra quando vede il bordo nero | ★★★ | B C 1 2 3 |
+| [16-drawing-robot.ts](../examples/16-drawing-robot.ts) | Robot disegnatore: un pennarello sul retro dell'auto; con le frecce si sceglie fiore, spirale, onde o sorpresa | ★★★ | B C (A facoltativo) |
+| [17-sorting-machine.ts](../examples/17-sorting-machine.ts) | Smistatore: il sensore di luce distingue i mattoncini bianchi dai neri, il motore A li spinge da due lati diversi e li conta | ★★ | A 1 3 |
+
+**Testo grande sullo schermo.** L'estensione aggiunge tre blocchi in **Brick → Screen**: `show large string`, `show large number` e `show large value` (in italiano: *mostra testo grande*, *mostra numero grande*, *mostra valore grande*). Scrivono con lettere grandi il doppio: 6 righe da 14 caratteri, leggibili anche da lontano. Gli esempi li usano. Il blocco normale `show string` ha 12 righe da 29 caratteri, utile quando serve più testo.
+
 ### Estensione per gli ultrasuoni NXT
 
 BrickCode ha i blocchi per i sensori NXT di contatto, luce e suono, ma non per quello a ultrasuoni. Questa estensione li aggiunge e carica anche le estensioni degli altri tre sensori NXT, così una sola estensione copre tutto il set.
@@ -132,6 +182,14 @@ BrickCode ha i blocchi per i sensori NXT di contatto, luce e suono, ma non per q
 - I blocchi sono disponibili in inglese, cinese semplificato e italiano.
 - Provato su un mattoncino EV3 reale (firmware V1.10E): le letture coincidono con quelle del software EV3 integrato e si aggiornano circa ogni 100 ms.
 - Nel simulatore il cursore sotto il sensore cambia la distanza.
+
+**Testo grande.** L'estensione aggiunge anche tre blocchi in **Brick → Screen** che scrivono con lettere grandi il doppio (6 righe da 14 caratteri):
+
+| Blocco | JavaScript |
+|---|---|
+| `mostra testo grande "Hello" alla riga 1` | `brick.showLargeString("Hello", 1)` |
+| `mostra numero grande 0 alla riga 1` | `brick.showLargeNumber(0, 1)` |
+| `mostra valore grande "light" = 0 alla riga 1` | `brick.showLargeValue("light", 0, 1)` |
 
 **Pubblicare una nuova versione.** BrickCode carica l'ultimo tag Git dell'estensione. Dopo una modifica, aumenta `version` in [pxt.json](../pxt.json) e pubblica un tag corrispondente (per esempio `v1.0.2`).
 

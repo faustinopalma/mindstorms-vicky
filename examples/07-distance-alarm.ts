@@ -18,6 +18,6 @@ sensors.nxtUltrasonic2.onEvent(NXTUltrasonicSensorEvent.ObjectDetected, function
     }
 })
 forever(function () {
-    brick.showValue("distance cm", sensors.nxtUltrasonic2.distance(), 1)
+    brick.showLargeValue("cm", sensors.nxtUltrasonic2.distance(), 1)
     pause(100)
 })

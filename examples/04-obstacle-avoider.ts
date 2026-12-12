@@ -8,7 +8,8 @@
 // Ports / 端口 / Porte: B = left motor 左电机 motore sinistro, C = right motor 右电机 motore destro,
 //                       2 = ultrasonic 超声波 ultrasuoni
 
-brick.showString("Press centre button", 1)
+brick.showLargeString("Press the", 1)
+brick.showLargeString("centre button", 2)
 brick.buttonEnter.pauseUntil(ButtonEvent.Pressed)
 forever(function () {
     if (sensors.nxtUltrasonic2.distance() < 20) {

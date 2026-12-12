@@ -11,7 +11,8 @@
 
 let target = 45
 let error = 0
-brick.showString("Press centre button", 1)
+brick.showLargeString("Press the", 1)
+brick.showLargeString("centre button", 2)
 brick.buttonEnter.pauseUntil(ButtonEvent.Pressed)
 forever(function () {
     error = sensors.nxtLight1.light(NXTLightIntensityMode.Reflected) - target

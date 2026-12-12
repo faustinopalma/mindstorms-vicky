@@ -11,7 +11,7 @@
 | 内容 | 位置 |
 |---|---|
 | 使用指南：每个设备的原理和用法、测试、编程、项目 | [guide/EV3-NXT-指南.md](guide/EV3-NXT-指南.md) |
-| 七个 BrickCode 示例程序 | [examples/](examples/) |
+| 十七个 BrickCode 示例程序和项目 | [examples/](examples/) |
 | BrickCode 扩展 *nxt-ultrasonic* | 本仓库根目录（[nxt-ultrasonic.ts](nxt-ultrasonic.ts)） |
 | 程序块固件更新工具（Windows） | [tools/Update-EV3-Firmware.ps1](tools/Update-EV3-Firmware.ps1) |
 
@@ -54,6 +54,14 @@ BrickCode 自带 NXT 触碰、光线和声音传感器的积木，但没有 NXT 
 - 积木有英文、简体中文和意大利文。
 - 已在真实的 EV3 程序块（固件 V1.10E）上测试，读数与 EV3 自带软件一致。数值大约每 100 毫秒更新一次。
 - 模拟器里可以用传感器下面的滑块改变距离。
+
+**屏幕大字。** 扩展还在 **程序块 → 屏幕** 里加了三块积木，用两倍大的字显示（6 行，每行 14 个字符）：
+
+| 积木 | JavaScript |
+|---|---|
+| `显示大号字符串 "Hello" 在第 1 行` | `brick.showLargeString("Hello", 1)` |
+| `显示大号数字 0 在第 1 行` | `brick.showLargeNumber(0, 1)` |
+| `显示大号数值 "light" = 0 在第 1 行` | `brick.showLargeValue("light", 0, 1)` |
 
 ## 发布新版本
 

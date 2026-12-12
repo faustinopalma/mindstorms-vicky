@@ -1,7 +1,7 @@
 {
     "name": "nxt-ultrasonic",
-    "version": "1.0.2",
-    "description": "NXT 超声波传感器积木 / NXT Ultrasonic Sensor blocks for BrickCode (EV3); also loads the NXT touch, light and sound sensor extensions",
+    "version": "1.0.3",
+    "description": "NXT 超声波传感器积木和大号文字 / NXT Ultrasonic Sensor and large screen text blocks for BrickCode (EV3); also loads the NXT touch, light and sound sensor extensions",
     "license": "MIT",
     "dependencies": {
         "core": "*",
@@ -13,6 +13,7 @@
     "files": [
         "README.md",
         "nxt-ultrasonic.ts",
+        "large-text.ts",
         "_locales/zh-CN/nxt-ultrasonic-strings.json",
         "_locales/zh-CN/nxt-ultrasonic-jsdoc-strings.json",
         "_locales/it/nxt-ultrasonic-strings.json",

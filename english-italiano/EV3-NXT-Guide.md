@@ -312,6 +312,7 @@ Useful blocks:
 |---|---|---|
 | Brick | `pause until button enter pressed` | Wait for the centre button |
 | Brick | `show string` / `show value` | Write on the screen (use English text: the brick screen shows Latin letters only) |
+| Brick | `show large string` / `show large value` | Write in large letters: 6 lines of 14 characters, readable from a distance (from this kit's extension) |
 | Motors | `run large motor A at 50 %` | Start a motor |
 | Motors | `tank motors large motors B+C 50 % 50 %` | Drive with two motors |
 | Motors | `stop all motors` | Stop everything |
@@ -323,7 +324,7 @@ Useful blocks:
 | Sensors | `set nxt ultrasonic 2 object near to 20` | Change the threshold (cm) |
 | Music | `play tone` / `play sound effect` | Make sounds |
 
-**Ready-made examples.** The [examples](../examples/) folder has seven complete programs, from a motor check to a line follower, with comments in English, Chinese and Italian. To use one: create a project, add the extension (step 2), switch to **JavaScript** at the top, replace the code with the example's code, then switch back to **Blocks**.
+**Ready-made examples.** The [examples](../examples/) folder has seventeen complete programs, from a motor check and a line follower to a sumo robot and a radar, with comments in English, Chinese and Italian. To use one: create a project, add the extension (step 2), switch to **JavaScript** at the top, replace the code with the example's code, then switch back to **Blocks**.
 
 ### 10.2 Pybricks EV3 MicroPython (Python)
 
@@ -401,7 +402,7 @@ Main commands:
 
 All projects assume the port layout in [section 3](#3-connecting-motors-and-sensors) and a simple two-wheeled vehicle (motors on B and C). The LEGO building instructions for the "Robot Educator" base, or any vehicle with two driven wheels and a caster or skid at the back, are suitable.
 
-The [examples](../examples/) folder contains BrickCode programs for the same ideas (clap start, line follower, obstacle avoider, bumper), ready to paste.
+The [examples](../examples/) folder contains BrickCode programs for the same ideas (clap start, line follower, obstacle avoider, bumper), ready to paste. Examples 08–17 are further projects: theremin, reaction game, clap-o-meter, remote control car, secret treasure box, robot pet, radar, sumo, drawing robot and sorting machine; see the [list of examples](README.md#examples).
 
 ### Project 1 – Start with a button (touch, BrickCode)
 

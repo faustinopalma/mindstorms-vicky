@@ -314,6 +314,7 @@ Blocchi utili (i nomi sono quelli dell'editor in inglese):
 |---|---|---|
 | Brick | `pause until button enter pressed` | Aspettare il pulsante centrale |
 | Brick | `show string` / `show value` | Scrivere sullo schermo (in inglese: lo schermo del mattoncino mostra solo lettere latine) |
+| Brick | `show large string` / `show large value` | Scrivere a caratteri grandi: 6 righe da 14 caratteri, leggibili anche da lontano (dall'estensione di questo set) |
 | Motors | `run large motor A at 50 %` | Avviare un motore |
 | Motors | `tank motors large motors B+C 50 % 50 %` | Guidare con due motori |
 | Motors | `stop all motors` | Fermare tutto |
@@ -325,7 +326,7 @@ Blocchi utili (i nomi sono quelli dell'editor in inglese):
 | Sensors | `set nxt ultrasonic 2 object near to 20` | Cambiare la soglia (cm) |
 | Music | `play tone` / `play sound effect` | Fare suoni |
 
-**Esempi pronti.** La cartella [examples](../examples/) contiene sette programmi completi, dalla prova dei motori all'inseguitore di linea, commentati in inglese, cinese e italiano. Per usarne uno: crea un progetto, aggiungi l'estensione (passo 2), passa a **JavaScript** in alto, sostituisci il codice con quello dell'esempio e torna a **Blocchi**.
+**Esempi pronti.** La cartella [examples](../examples/) contiene diciassette programmi completi, dalla prova dei motori e dall'inseguitore di linea fino al robot sumo e al radar, commentati in inglese, cinese e italiano. Per usarne uno: crea un progetto, aggiungi l'estensione (passo 2), passa a **JavaScript** in alto, sostituisci il codice con quello dell'esempio e torna a **Blocchi**.
 
 ### 10.2 Pybricks EV3 MicroPython (Python)
 
@@ -403,7 +404,7 @@ Comandi principali:
 
 Tutti i progetti usano lo schema di collegamento della [sezione 3](#3-collegare-motori-e-sensori) e un semplice veicolo a due ruote motrici (motori su B e C). Vanno bene le istruzioni LEGO del "Robot Educator" o qualunque veicolo con due ruote motrici e un ruotino o un pattino dietro.
 
-La cartella [examples](../examples/) contiene i programmi BrickCode per le stesse idee (partenza col battito, inseguitore di linea, evita-ostacoli, paraurti), pronti da incollare.
+La cartella [examples](../examples/) contiene i programmi BrickCode per le stesse idee (partenza col battito, inseguitore di linea, evita-ostacoli, paraurti), pronti da incollare. Gli esempi 08–17 sono altri progetti: theremin, gioco dei riflessi, applausometro, auto radiocomandata, scrigno segreto, robot cucciolo, radar, sumo, robot disegnatore e smistatore; l'elenco è nel [README](README.md#esempi).
 
 ### Progetto 1 – Partenza con il pulsante (contatto, BrickCode)
 

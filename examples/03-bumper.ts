@@ -10,6 +10,7 @@ sensors.nxtTouch3.onEvent(ButtonEvent.Pressed, function () {
     motors.largeBC.tank(40, -40, 1, MoveUnit.Rotations)
     motors.largeBC.tank(50, 50)
 })
-brick.showString("Press centre button", 1)
+brick.showLargeString("Press the", 1)
+brick.showLargeString("centre button", 2)
 brick.buttonEnter.pauseUntil(ButtonEvent.Pressed)
 motors.largeBC.tank(50, 50)

@@ -312,6 +312,7 @@ BrickCode 是由社区维护的 Microsoft MakeCode for EV3。
 |---|---|---|
 | 程序块 | `pause until button enter pressed` | 等待中间键 |
 | 程序块 | `show string` / `show value` | 在屏幕上显示文字（请用英文或数字：程序块屏幕只能显示拉丁字母） |
+| 程序块 | `显示大号字符串` / `显示大号数值` | 用大字显示文字：6 行，每行 14 个字符，离远一点也看得清（来自本套组件的扩展） |
 | Motors | `run large motor A at 50 %` | 启动一个电机 |
 | Motors | `tank motors large motors B+C 50 % 50 %` | 用两个电机行驶 |
 | Motors | `停止所有电机` | 全部停止 |
@@ -325,7 +326,7 @@ BrickCode 是由社区维护的 Microsoft MakeCode for EV3。
 
 积木里常见的英文词：*pause until* = 等待直到，*pressed* = 按下，*run* = 运行，*stop* = 停止，*sound level* = 音量，*show* = 显示，*at line* = 在第几行。
 
-**现成的示例程序。** [examples](../examples/) 文件夹里有七个完整的程序，从检查电机到巡线，注释有中文、英文和意大利文。使用方法：新建项目，添加扩展（第 2 步），点上方的 **JavaScript**，把代码换成示例的代码，再点回 **方块**。
+**现成的示例程序。** [examples](../examples/) 文件夹里有十七个完整的程序，从检查电机、巡线到相扑机器人和雷达，注释有中文、英文和意大利文。使用方法：新建项目，添加扩展（第 2 步），点上方的 **JavaScript**，把代码换成示例的代码，再点回 **方块**。
 
 ### 10.2 Pybricks EV3 MicroPython（Python）
 
@@ -403,7 +404,7 @@ ev3.speaker.beep()
 
 所有项目都使用[第 3 节](#3-连接电机和传感器)的接法和一辆简单的两轮小车（电机接 B 和 C）。可以按乐高“Robot Educator”的搭建说明来搭，也可以搭任何有两个驱动轮、后面有一个万向轮或滑块的小车。
 
-[examples](../examples/) 文件夹里有同样思路的 BrickCode 程序（拍手启动、巡线、避障、保险杠），可以直接粘贴使用。
+[examples](../examples/) 文件夹里有同样思路的 BrickCode 程序（拍手启动、巡线、避障、保险杠），可以直接粘贴使用。示例 08–17 是更多的项目：特雷门琴、反应速度游戏、拍手计、遥控车、秘密宝箱、机器宠物、雷达、相扑、画画机器人和分拣机，介绍见[示例列表](../examples/README.md)。
 
 ### 项目 1 – 按按钮出发（触碰，BrickCode）
 

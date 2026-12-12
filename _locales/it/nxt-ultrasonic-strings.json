@@ -1,6 +1,9 @@
 {
   "NXTUltrasonicSensorEvent.ObjectDetected|block": "oggetto rilevato",
   "NXTUltrasonicSensorEvent.ObjectNear|block": "oggetto vicino",
+  "brick.showLargeNumber|block": "mostra numero grande %value|alla riga %line",
+  "brick.showLargeString|block": "mostra testo grande %text|alla riga %line",
+  "brick.showLargeValue|block": "mostra valore grande %name|= %value|alla riga %line",
   "sensors.NXTUltrasonicSensor.distance|block": "**ultrasuoni NXT** %this|distanza",
   "sensors.NXTUltrasonicSensor.onEvent|block": "quando **ultrasuoni NXT** %this|%event",
   "sensors.NXTUltrasonicSensor.pauseUntil|block": "attendi finché **ultrasuoni NXT** %this| %event",
