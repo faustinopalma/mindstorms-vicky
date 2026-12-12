@@ -16,7 +16,7 @@ namespace brick {
      * @param line the line number (1-6), eg: 1
      */
     //% blockId=nxtShowLargeString block="show large string %text|at line %line"
-    //% weight=96 group="Screen" inlineInputMode="inline" blockGap=8
+    //% weight=91 group="Screen" inlineInputMode="inline" blockGap=8
     //% line.min=1 line.max=6
     export function showLargeString(text: string, line: number) {
         // Same screen mode switch as "show string": the first call clears the screen,
@@ -38,7 +38,7 @@ namespace brick {
      * @param line the line number (1-6), eg: 1
      */
     //% blockId=nxtShowLargeNumber block="show large number %value|at line %line"
-    //% weight=95 group="Screen" inlineInputMode="inline" blockGap=8
+    //% weight=90 group="Screen" inlineInputMode="inline" blockGap=8
     //% line.min=1 line.max=6
     export function showLargeNumber(value: number, line: number) {
         showLargeString("" + value, line);
@@ -51,7 +51,7 @@ namespace brick {
      * @param line the line number (1-6), eg: 1
      */
     //% blockId=nxtShowLargeValue block="show large value %name|= %value|at line %line"
-    //% weight=94 group="Screen" inlineInputMode="inline" blockGap=8
+    //% weight=89 group="Screen" inlineInputMode="inline" blockGap=8
     //% line.min=1 line.max=6
     export function showLargeValue(name: string, value: number, line: number) {
         showLargeString(name + " " + value, line);
