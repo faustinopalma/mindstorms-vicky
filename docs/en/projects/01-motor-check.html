@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>01 Motor check – Vicky&#x27;s robot kit</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="../../assets/img/ev3-brick.png">
+</head>
+<body class="lang-en">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../index.html"><img src="../../assets/img/ev3-brick.png" alt=""><span>Vicky's robot kit</span></a>
+    <nav class="menu">
+      <a href="../index.html">Home</a>
+      <a href="../guide.html">Guide</a>
+      <a class="active" href="../index.html#projects">Projects</a>
+      <a href="../index.html#print">Print</a>
+    </nav>
+    <nav class="langs"><a href="../../projects/01-motor-check.html" lang="zh-CN">中文</a><a class="current" href="01-motor-check.html" lang="en">English</a><a href="../../it/projects/01-motor-check.html" lang="it">Italiano</a></nav>
+  </div>
+</header>
+<main>
+<article class="wrap project">
+<p class="crumbs"><a href="../index.html#projects">← All projects</a></p>
+<div class="project-head">
+  <img src="../../assets/img/nxt-motor.png" alt="">
+  <div><h1><span class="num">01</span> Motor check</h1><p class="lead">Press the centre button: A, B, C, D turn one rotation each</p></div>
+</div>
+<div class="two">
+  <div><h2>How to build and play</h2><p>Motor check. Press the centre button: motors A, B, C and D turn one rotation each, one after the other.</p></div>
+  <div><h2>Ports</h2><ul class="plain portlist"><li><span class='chip'>A</span> Motor A (arm, gripper)</li><li><span class='chip'>B</span> Motor B (left wheel)</li><li><span class='chip'>C</span> Motor C (right wheel)</li><li><span class='chip'>D</span> Motor D (extra)</li></ul></div>
+</div>
+<h2>How to use it</h2>
+<ol class="steps"><li>In BrickCode create a project and add the extension <code>https://github.com/faustinopalma/mindstorms-vicky</code>.</li><li>Click <strong>JavaScript</strong> at the top and delete the code that is there.</li><li>Click <strong>Copy code</strong> and paste into BrickCode.</li><li>Switch back to <strong>Blocks</strong>, try it in the simulator, then <strong>Download</strong> it to the brick.</li></ol>
+<div class="code-head"><h2>Program · 01-motor-check.ts</h2>
+<button class="button copy" data-copied="Copied">Copy code</button>
+<a class="button" href="https://github.com/faustinopalma/mindstorms-vicky/blob/main/examples/01-motor-check.ts">View on GitHub</a></div>
+<pre class="code"><code>// EN: Motor check. Press the centre button: motors A, B, C and D turn one rotation each, one after the other.
+// 中文：电机检查。按下中间按钮，电机 A、B、C、D 依次各转一圈。
+// IT: Prova motori. Premi il pulsante centrale: i motori A, B, C e D fanno un giro ciascuno, uno dopo l&#x27;altro.
+
+brick.showLargeString(&quot;Press the&quot;, 1)
+brick.showLargeString(&quot;centre button&quot;, 2)
+brick.buttonEnter.pauseUntil(ButtonEvent.Pressed)
+brick.showLargeString(&quot;Motor A&quot;, 4)
+motors.largeA.run(40, 1, MoveUnit.Rotations)
+brick.showLargeString(&quot;Motor B&quot;, 4)
+motors.largeB.run(40, 1, MoveUnit.Rotations)
+brick.showLargeString(&quot;Motor C&quot;, 4)
+motors.largeC.run(40, 1, MoveUnit.Rotations)
+brick.showLargeString(&quot;Motor D&quot;, 4)
+motors.largeD.run(40, 1, MoveUnit.Rotations)
+brick.showLargeString(&quot;Done&quot;, 4)
+</code></pre>
+<nav class="pager"><span></span><a href="02-sensor-dashboard.html">02 Brick explorer →</a></nav>
+</article>
+</main>
+<footer class="bottom">
+  <div class="wrap">
+    <p>LEGO® and MINDSTORMS® are trademarks of the LEGO Group, which is not associated with this project. Device images from the Pybricks documentation (MIT licence).</p>
+    <p><a href="https://github.com/faustinopalma/mindstorms-vicky">github.com/faustinopalma/mindstorms-vicky</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

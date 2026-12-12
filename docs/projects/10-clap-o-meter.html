@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10 拍手计 – Vicky 的机器人套装</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/img/ev3-brick.png">
+</head>
+<body class="lang-zh">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../index.html"><img src="../assets/img/ev3-brick.png" alt=""><span>Vicky 的机器人套装</span></a>
+    <nav class="menu">
+      <a href="../index.html">首页</a>
+      <a href="../guide.html">使用指南</a>
+      <a class="active" href="../index.html#projects">项目</a>
+      <a href="../index.html#print">打印版</a>
+    </nav>
+    <nav class="langs"><a class="current" href="10-clap-o-meter.html" lang="zh-CN">中文</a><a href="../en/projects/10-clap-o-meter.html" lang="en">English</a><a href="../it/projects/10-clap-o-meter.html" lang="it">Italiano</a></nav>
+  </div>
+</header>
+<main>
+<article class="wrap project">
+<p class="crumbs"><a href="../index.html#projects">← 所有项目</a></p>
+<div class="project-head">
+  <img src="../assets/img/nxt-sound.png" alt="">
+  <div><h1><span class="num">10</span> 拍手计</h1><span class="stars" title="★★">★★</span><p class="lead">电机 A 上的指针显示声音有多大，屏幕上有音量条和最高纪录</p></div>
+</div>
+<div class="two">
+  <div><h2>怎么搭、怎么玩</h2><p>拍手计。一个带真指针的音量表：在电机 A 的输出轴上装一根长梁或长轴，先把它指向左边（零点），再启动程序。声音越大，指针转得越多（最多 90 度）。屏幕显示音量条和目前最大的声音；按中间键清零。</p></div>
+  <div><h2>端口</h2><ul class="plain portlist"><li><span class='chip'>A</span> 电机 A（手臂、抓手）</li><li><span class='chip'>4</span> 声音传感器</li></ul></div>
+</div>
+<h2>怎么使用</h2>
+<ol class="steps"><li>在 BrickCode 里新建项目，添加扩展 <code>https://github.com/faustinopalma/mindstorms-vicky</code>。</li><li>点上方的 <strong>JavaScript</strong>，删掉原来的代码。</li><li>点 <strong>复制代码</strong>，粘贴到 BrickCode 里。</li><li>点回 <strong>方块</strong>，先在模拟器里试一试，再 <strong>下载</strong> 到程序块。</li></ol>
+<div class="code-head"><h2>程序 · 10-clap-o-meter.ts</h2>
+<button class="button copy" data-copied="已复制">复制代码</button>
+<a class="button" href="https://github.com/faustinopalma/mindstorms-vicky/blob/main/examples/10-clap-o-meter.ts">在 GitHub 上查看</a></div>
+<pre class="code"><code>// EN: Clap-o-meter. A loudness meter with a real needle: fix a long beam or axle to the hub of motor A,
+//     point it to the left (zero) and start the program. The louder the sound, the further the needle
+//     turns (up to 90 degrees). The screen shows a bar and the loudest sound so far; ENTER resets it.
+// 中文：拍手计。一个带真指针的音量表：在电机 A 的输出轴上装一根长梁或长轴，先把它指向左边（零点），
+//     再启动程序。声音越大，指针转得越多（最多 90 度）。屏幕显示音量条和目前最大的声音；
+//     按中间键清零。
+// IT: Applausometro. Un misuratore di rumore con una lancetta vera: fissa una trave lunga o un asse al mozzo
+//     del motore A, puntala a sinistra (zero) e avvia il programma. Più forte è il suono, più gira la
+//     lancetta (fino a 90 gradi). Lo schermo mostra una barra e il suono più forte finora; ENTER lo azzera.
+//
+// Ports / 端口 / Porte: A = needle motor 指针电机 motore lancetta, 4 = sound 声音 suono
+
+let shown = 0
+let record = 0
+
+motors.largeA.clearCounts()
+brick.buttonEnter.onEvent(ButtonEvent.Pressed, function () {
+    record = 0
+})
+
+brick.showLargeString(&quot;CLAP-O-METER&quot;, 1)
+brick.showLargeString(&quot;clap, shout!&quot;, 5)
+brick.showLargeString(&quot;ENTER = reset&quot;, 6)
+forever(function () {
+    let level = sensors.nxtSound4.soundLevel(NXTSoundSensorMode.DbA)
+    // The needle jumps up quickly and falls back slowly, like a real meter
+    if (level &gt; shown) {
+        shown = level
+    } else {
+        shown = Math.max(0, shown - 1)
+    }
+    if (level &gt; record) {
+        record = level
+    }
+
+    let error = Math.round(shown * 0.9) - motors.largeA.angle()
+    if (Math.abs(error) &lt; 3) {
+        motors.largeA.stop()
+    } else {
+        motors.largeA.run(Math.constrain(error, -60, 60))
+    }
+
+    brick.showLargeValue(&quot;level&quot;, level, 2)
+    brick.showLargeValue(&quot;record&quot;, record, 3)
+    // Bar between line 3 and line 5
+    screen.fillRect(4, 66, 170, 18, 0)
+    screen.drawRect(4, 66, 170, 18, 1)
+    screen.fillRect(6, 68, Math.round(shown * 1.66), 14, 1)
+    if (level &gt; 80) {
+        brick.setStatusLight(StatusLight.Red)
+    } else if (level &gt; 40) {
+        brick.setStatusLight(StatusLight.Orange)
+    } else {
+        brick.setStatusLight(StatusLight.Green)
+    }
+    pause(20)
+})
+</code></pre>
+<nav class="pager"><a href="09-reaction-game.html">← 09 反应速度游戏</a><a href="11-remote-control-car.html">11 遥控车 →</a></nav>
+</article>
+</main>
+<footer class="bottom">
+  <div class="wrap">
+    <p>LEGO® 和 MINDSTORMS® 是乐高集团的商标，乐高集团与本项目无关。设备图片来自 Pybricks 文档（MIT 许可）。</p>
+    <p><a href="https://github.com/faustinopalma/mindstorms-vicky">github.com/faustinopalma/mindstorms-vicky</a></p>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

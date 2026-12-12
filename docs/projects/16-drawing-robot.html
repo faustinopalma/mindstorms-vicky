@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>16 画画机器人 – Vicky 的机器人套装</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/img/ev3-brick.png">
+</head>
+<body class="lang-zh">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../index.html"><img src="../assets/img/ev3-brick.png" alt=""><span>Vicky 的机器人套装</span></a>
+    <nav class="menu">
+      <a href="../index.html">首页</a>
+      <a href="../guide.html">使用指南</a>
+      <a class="active" href="../index.html#projects">项目</a>
+      <a href="../index.html#print">打印版</a>
+    </nav>
+    <nav class="langs"><a class="current" href="16-drawing-robot.html" lang="zh-CN">中文</a><a href="../en/projects/16-drawing-robot.html" lang="en">English</a><a href="../it/projects/16-drawing-robot.html" lang="it">Italiano</a></nav>
+  </div>
+</header>
+<main>
+<article class="wrap project">
+<p class="crumbs"><a href="../index.html#projects">← 所有项目</a></p>
+<div class="project-head">
+  <img src="../assets/img/nxt-motor.png" alt="">
+  <div><h1><span class="num">16</span> 画画机器人</h1><span class="stars" title="★★★">★★★</span><p class="lead">在小车后面装一支笔，用左右键选择图案（花、螺旋、波浪、惊喜），按中间键开始画</p></div>
+</div>
+<div class="two">
+  <div><h2>怎么搭、怎么玩</h2><p>画画机器人。在两轮机器人的后面固定一支水彩笔，笔尖碰到一大张纸，机器人一边走一边画出图案。用左右键选择图案，按中间键开始画。如果在电机 A 上做了一个抬笔装置，程序会在两幅画之间把笔抬起来。如果在电机 A 上做了抬笔装置，把 PEN_LIFTER 改成 true，开始时笔要抬起。</p></div>
+  <div><h2>端口</h2><ul class="plain portlist"><li><span class='chip'>B</span> 电机 B（左轮）</li><li><span class='chip'>C</span> 电机 C（右轮）</li><li><span class='chip'>A</span> 电机 A（手臂、抓手）</li></ul></div>
+</div>
+<h2>怎么使用</h2>
+<ol class="steps"><li>在 BrickCode 里新建项目，添加扩展 <code>https://github.com/faustinopalma/mindstorms-vicky</code>。</li><li>点上方的 <strong>JavaScript</strong>，删掉原来的代码。</li><li>点 <strong>复制代码</strong>，粘贴到 BrickCode 里。</li><li>点回 <strong>方块</strong>，先在模拟器里试一试，再 <strong>下载</strong> 到程序块。</li></ol>
+<div class="code-head"><h2>程序 · 16-drawing-robot.ts</h2>
+<button class="button copy" data-copied="已复制">复制代码</button>
+<a class="button" href="https://github.com/faustinopalma/mindstorms-vicky/blob/main/examples/16-drawing-robot.ts">在 GitHub 上查看</a></div>
+<pre class="code"><code>// EN: Drawing robot. Fix a felt-tip pen to the back of a two-wheeled robot, with the tip touching a large sheet
+//     of paper, and the robot draws patterns while it drives. LEFT and RIGHT choose the drawing, ENTER
+//     starts it. If you build a pen lifter on motor A, the program lifts the pen between drawings.
+// 中文：画画机器人。在两轮机器人的后面固定一支水彩笔，笔尖碰到一大张纸，机器人一边走一边画出图案。
+//     用左右键选择图案，按中间键开始画。如果在电机 A 上做了一个抬笔装置，程序会在两幅画之间把笔抬起来。
+// IT: Robot disegnatore. Fissa un pennarello sul retro di un robot a due ruote, con la punta appoggiata su un
+//     grande foglio, e il robot disegna mentre si muove. SINISTRA e DESTRA scelgono il disegno, ENTER lo
+//     avvia. Se costruisci un alzapenna sul motore A, il programma solleva la penna tra un disegno e l&#x27;altro.
+//
+// Ports / 端口 / Porte: B = left motor 左电机 motore sinistro, C = right motor 右电机 motore destro,
+//                       A = pen lifter (optional) 抬笔电机（可选） alzapenna (facoltativo)
+//
+// EN: With a pen lifter on motor A, set PEN_LIFTER to true and start with the pen up.
+// 中文：如果在电机 A 上做了抬笔装置，把 PEN_LIFTER 改成 true，开始时笔要抬起。
+// IT: Con l&#x27;alzapenna sul motore A, imposta PEN_LIFTER a true e parti con la penna sollevata.
+
+let PEN_LIFTER = false
+let drawings = [&quot;flower&quot;, &quot;spiral&quot;, &quot;waves&quot;, &quot;surprise&quot;]
+let choice = 0
+
+motors.largeA.setBrake(true)
+
+function penUp() {
+    if (PEN_LIFTER) {
+        motors.largeA.run(20, 45, MoveUnit.Degrees)
+    }
+}
+
+function penDown() {
+    if (PEN_LIFTER) {
+        motors.largeA.run(-20, 45, MoveUnit.Degrees)
+    }
+}
+
+function showMenu() {
+    brick.showLargeString(&quot;DRAWING ROBOT&quot;, 1)
+    brick.showLargeString(&quot;&lt; &quot; + drawings[choice] + &quot; &gt;&quot;, 3)
+    brick.showLargeString(&quot;ENTER = draw&quot;, 5)
+}
+
+brick.buttonLeft.onEvent(ButtonEvent.Pressed, function () {
+    choice = (choice + drawings.length - 1) % drawings.length
+    showMenu()
+})
+brick.buttonRight.onEvent(ButtonEvent.Pressed, function () {
+    choice = (choice + 1) % drawings.length
+    showMenu()
+})
+
+showMenu()
+forever(function () {
+    brick.buttonEnter.pauseUntil(ButtonEvent.Pressed)
+    brick.showLargeString(&quot;drawing...&quot;, 5)
+    brick.setStatusLight(StatusLight.GreenPulse)
+    penDown()
+    if (choice == 0) {
+        for (let i = 0; i &lt; 8; i++) {
+            motors.largeBC.tank(50, 10, 2, MoveUnit.Seconds)
+            motors.largeBC.tank(30, -30, 0.3, MoveUnit.Seconds)
+        }
+    } else if (choice == 1) {
+        for (let left = 10; left &lt;= 50; left += 2) {
+            motors.largeBC.tank(left, 50, 0.5, MoveUnit.Seconds)
+        }
+    } else if (choice == 2) {
+        for (let i = 0; i &lt; 6; i++) {
+            motors.largeBC.tank(50, 20, 1, MoveUnit.Seconds)
+            motors.largeBC.tank(20, 50, 1, MoveUnit.Seconds)
+        }
+    } else {
+        for (let i = 0; i &lt; 10; i++) {
+            motors.largeBC.tank(Math.randomRange(-40, 60), Math.randomRange(-40, 60), 1, MoveUnit.Seconds)
+        }
+    }
+    motors.largeBC.stop()
+    penUp()
+    brick.setStatusLight(StatusLight.Green)
+    music.playSoundEffect(sounds.expressionsMagicWand)
+    showMenu()
+})
+</code></pre>
+<nav class="pager"><a href="15-sumo.html">← 15 相扑机器人</a><a href="17-sorting-machine.html">17 分拣机 →</a></nav>
+</article>
+</main>
+<footer class="bottom">
+  <div class="wrap">
+    <p>LEGO® 和 MINDSTORMS® 是乐高集团的商标，乐高集团与本项目无关。设备图片来自 Pybricks 文档（MIT 许可）。</p>
+    <p><a href="https://github.com/faustinopalma/mindstorms-vicky">github.com/faustinopalma/mindstorms-vicky</a></p>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>07 距离警报 – Vicky 的机器人套装</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/img/ev3-brick.png">
+</head>
+<body class="lang-zh">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../index.html"><img src="../assets/img/ev3-brick.png" alt=""><span>Vicky 的机器人套装</span></a>
+    <nav class="menu">
+      <a href="../index.html">首页</a>
+      <a href="../guide.html">使用指南</a>
+      <a class="active" href="../index.html#projects">项目</a>
+      <a href="../index.html#print">打印版</a>
+    </nav>
+    <nav class="langs"><a class="current" href="07-distance-alarm.html" lang="zh-CN">中文</a><a href="../en/projects/07-distance-alarm.html" lang="en">English</a><a href="../it/projects/07-distance-alarm.html" lang="it">Italiano</a></nav>
+  </div>
+</header>
+<main>
+<article class="wrap project">
+<p class="crumbs"><a href="../index.html#projects">← 所有项目</a></p>
+<div class="project-head">
+  <img src="../assets/img/nxt-ultrasonic.png" alt="">
+  <div><h1><span class="num">07</span> 距离警报</h1><p class="lead">手靠近时灯变红并发声，手移开后灯变绿</p></div>
+</div>
+<div class="two">
+  <div><h2>怎么搭、怎么玩</h2><p>距离警报。使用 NXT 超声波传感器的事件积木：手靠近到 15 厘米以内时，程序块的灯变红并发出提示音；手移开后，灯重新变绿。</p></div>
+  <div><h2>端口</h2><ul class="plain portlist"><li><span class='chip'>2</span> 超声波传感器</li></ul></div>
+</div>
+<h2>怎么使用</h2>
+<ol class="steps"><li>在 BrickCode 里新建项目，添加扩展 <code>https://github.com/faustinopalma/mindstorms-vicky</code>。</li><li>点上方的 <strong>JavaScript</strong>，删掉原来的代码。</li><li>点 <strong>复制代码</strong>，粘贴到 BrickCode 里。</li><li>点回 <strong>方块</strong>，先在模拟器里试一试，再 <strong>下载</strong> 到程序块。</li></ol>
+<div class="code-head"><h2>程序 · 07-distance-alarm.ts</h2>
+<button class="button copy" data-copied="已复制">复制代码</button>
+<a class="button" href="https://github.com/faustinopalma/mindstorms-vicky/blob/main/examples/07-distance-alarm.ts">在 GitHub 上查看</a></div>
+<pre class="code"><code>// EN: Distance alarm. Uses the event blocks of the NXT ultrasonic sensor: the brick light turns red and beeps
+//     when a hand comes closer than 15 cm, and turns green again when the hand moves away.
+// 中文：距离警报。使用 NXT 超声波传感器的事件积木：手靠近到 15 厘米以内时，程序块的灯变红并发出提示音；
+//     手移开后，灯重新变绿。
+// IT: Allarme distanza. Usa i blocchi evento del sensore NXT a ultrasuoni: la luce del mattoncino diventa rossa e suona
+//     quando una mano si avvicina a meno di 15 cm, e torna verde quando la mano si allontana.
+//
+// Ports / 端口 / Porte: 2 = ultrasonic 超声波 ultrasuoni
+
+sensors.nxtUltrasonic2.setThreshold(NXTUltrasonicSensorEvent.ObjectNear, 15)
+sensors.nxtUltrasonic2.onEvent(NXTUltrasonicSensorEvent.ObjectNear, function () {
+    brick.setStatusLight(StatusLight.Red)
+    music.playTone(880, 300)
+})
+sensors.nxtUltrasonic2.onEvent(NXTUltrasonicSensorEvent.ObjectDetected, function () {
+    if (sensors.nxtUltrasonic2.distance() &gt; 15) {
+        brick.setStatusLight(StatusLight.Green)
+    }
+})
+forever(function () {
+    brick.showLargeValue(&quot;cm&quot;, sensors.nxtUltrasonic2.distance(), 1)
+    pause(100)
+})
+</code></pre>
+<nav class="pager"><a href="06-line-follower.html">← 06 巡线机器人</a><a href="08-theremin.html">08 特雷门琴 →</a></nav>
+</article>
+</main>
+<footer class="bottom">
+  <div class="wrap">
+    <p>LEGO® 和 MINDSTORMS® 是乐高集团的商标，乐高集团与本项目无关。设备图片来自 Pybricks 文档（MIT 许可）。</p>
+    <p><a href="https://github.com/faustinopalma/mindstorms-vicky">github.com/faustinopalma/mindstorms-vicky</a></p>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

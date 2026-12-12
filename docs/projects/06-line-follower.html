@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>06 巡线机器人 – Vicky 的机器人套装</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/img/ev3-brick.png">
+</head>
+<body class="lang-zh">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../index.html"><img src="../assets/img/ev3-brick.png" alt=""><span>Vicky 的机器人套装</span></a>
+    <nav class="menu">
+      <a href="../index.html">首页</a>
+      <a href="../guide.html">使用指南</a>
+      <a class="active" href="../index.html#projects">项目</a>
+      <a href="../index.html#print">打印版</a>
+    </nav>
+    <nav class="langs"><a class="current" href="06-line-follower.html" lang="zh-CN">中文</a><a href="../en/projects/06-line-follower.html" lang="en">English</a><a href="../it/projects/06-line-follower.html" lang="it">Italiano</a></nav>
+  </div>
+</header>
+<main>
+<article class="wrap project">
+<p class="crumbs"><a href="../index.html#projects">← 所有项目</a></p>
+<div class="project-head">
+  <img src="../assets/img/nxt-light.png" alt="">
+  <div><h1><span class="num">06</span> 巡线机器人</h1><p class="lead">沿着黑线的边缘走</p></div>
+</div>
+<div class="two">
+  <div><h2>怎么搭、怎么玩</h2><p>巡线机器人。沿着白色地面上黑线的边缘走。先运行传感器面板（02），记下白色和黑色上的光线数值，把两者中间的数字填到 "target"。</p></div>
+  <div><h2>端口</h2><ul class="plain portlist"><li><span class='chip'>B</span> 电机 B（左轮）</li><li><span class='chip'>C</span> 电机 C（右轮）</li><li><span class='chip'>1</span> 光线传感器</li></ul></div>
+</div>
+<h2>怎么使用</h2>
+<ol class="steps"><li>在 BrickCode 里新建项目，添加扩展 <code>https://github.com/faustinopalma/mindstorms-vicky</code>。</li><li>点上方的 <strong>JavaScript</strong>，删掉原来的代码。</li><li>点 <strong>复制代码</strong>，粘贴到 BrickCode 里。</li><li>点回 <strong>方块</strong>，先在模拟器里试一试，再 <strong>下载</strong> 到程序块。</li></ol>
+<div class="code-head"><h2>程序 · 06-line-follower.ts</h2>
+<button class="button copy" data-copied="已复制">复制代码</button>
+<a class="button" href="https://github.com/faustinopalma/mindstorms-vicky/blob/main/examples/06-line-follower.ts">在 GitHub 上查看</a></div>
+<pre class="code"><code>// EN: Line follower. Follows the edge of a black line on a white surface.
+//     First run the sensor dashboard (02) and write down the light value on white and on black;
+//     put the number halfway between them in &quot;target&quot;.
+// 中文：巡线机器人。沿着白色地面上黑线的边缘走。
+//     先运行传感器面板（02），记下白色和黑色上的光线数值，把两者中间的数字填到 &quot;target&quot;。
+// IT: Segui linea. Segue il bordo di una linea nera su una superficie bianca.
+//     Prima avvia il pannello sensori (02) e annota il valore della luce sul bianco e sul nero;
+//     metti in &quot;target&quot; il numero a metà tra i due.
+//
+// Ports / 端口 / Porte: B = left motor 左电机 motore sinistro, C = right motor 右电机 motore destro, 1 = light 光线 luce
+
+let target = 45
+let error = 0
+brick.showLargeString(&quot;Press the&quot;, 1)
+brick.showLargeString(&quot;centre button&quot;, 2)
+brick.buttonEnter.pauseUntil(ButtonEvent.Pressed)
+forever(function () {
+    error = sensors.nxtLight1.light(NXTLightIntensityMode.Reflected) - target
+    motors.largeBC.tank(30 + error, 30 - error)
+    pause(10)
+})
+</code></pre>
+<nav class="pager"><a href="05-clap-start.html">← 05 拍手启动</a><a href="07-distance-alarm.html">07 距离警报 →</a></nav>
+</article>
+</main>
+<footer class="bottom">
+  <div class="wrap">
+    <p>LEGO® 和 MINDSTORMS® 是乐高集团的商标，乐高集团与本项目无关。设备图片来自 Pybricks 文档（MIT 许可）。</p>
+    <p><a href="https://github.com/faustinopalma/mindstorms-vicky">github.com/faustinopalma/mindstorms-vicky</a></p>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

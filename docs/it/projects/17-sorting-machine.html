@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>17 Smistatore – Il kit robot di Vicky</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="../../assets/img/ev3-brick.png">
+</head>
+<body class="lang-it">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../index.html"><img src="../../assets/img/ev3-brick.png" alt=""><span>Il kit robot di Vicky</span></a>
+    <nav class="menu">
+      <a href="../index.html">Home</a>
+      <a href="../guide.html">Guida</a>
+      <a class="active" href="../index.html#projects">Progetti</a>
+      <a href="../index.html#print">Da stampare</a>
+    </nav>
+    <nav class="langs"><a href="../../projects/17-sorting-machine.html" lang="zh-CN">中文</a><a href="../../en/projects/17-sorting-machine.html" lang="en">English</a><a class="current" href="17-sorting-machine.html" lang="it">Italiano</a></nav>
+  </div>
+</header>
+<main>
+<article class="wrap project">
+<p class="crumbs"><a href="../index.html#projects">← Tutti i progetti</a></p>
+<div class="project-head">
+  <img src="../../assets/img/nxt-light.png" alt="">
+  <div><h1><span class="num">17</span> Smistatore</h1><span class="stars" title="★★">★★</span><p class="lead">Il sensore di luce distingue i mattoncini bianchi dai neri, il motore A li spinge da due lati diversi e li conta</p></div>
+</div>
+<div class="two">
+  <div><h2>Come si costruisce e come si gioca</h2><p>Macchina smistatrice. Costruisci un supporto dove un mattoncino LEGO si ferma a circa 1 cm dal sensore di luce e un braccio sul motore A che spinge il mattoncino a sinistra o a destra. Metti un mattoncino nel supporto e premi il sensore di contatto: la macchina lo misura, dice "white" o "black" e lo spinge nel mucchio giusto. Lo schermo conta i mattoncini di ogni tipo. Con il pannello sensori (02) imposta "MIDDLE": il valore a metà tra la luce di un mattoncino bianco e di uno nero.</p></div>
+  <div><h2>Porte</h2><ul class="plain portlist"><li><span class='chip'>A</span> Motore A (braccio, pinza)</li><li><span class='chip'>1</span> Sensore di luce</li><li><span class='chip'>3</span> Sensore di contatto</li></ul></div>
+</div>
+<h2>Come si usa</h2>
+<ol class="steps"><li>In BrickCode crea un progetto e aggiungi l'estensione <code>https://github.com/faustinopalma/mindstorms-vicky</code>.</li><li>Fai clic su <strong>JavaScript</strong> in alto e cancella il codice presente.</li><li>Fai clic su <strong>Copia codice</strong> e incolla in BrickCode.</li><li>Torna a <strong>Blocchi</strong>, prova nel simulatore e poi fai <strong>Download</strong> sul mattoncino.</li></ol>
+<div class="code-head"><h2>Programma · 17-sorting-machine.ts</h2>
+<button class="button copy" data-copied="Copiato">Copia codice</button>
+<a class="button" href="https://github.com/faustinopalma/mindstorms-vicky/blob/main/examples/17-sorting-machine.ts">Apri su GitHub</a></div>
+<pre class="code"><code>// EN: Sorting machine. Build a holder where a LEGO brick sits about 1 cm in front of the light sensor, and an
+//     arm on motor A that can push the brick to the left or to the right. Put a brick in the holder and press
+//     the touch sensor: the machine measures it, says &quot;white&quot; or &quot;black&quot; and pushes it into the right pile.
+//     The screen counts the bricks of each kind. Use the sensor dashboard (02) to set &quot;MIDDLE&quot;: halfway
+//     between the light value of a white brick and of a black brick.
+// 中文：分拣机。搭一个支架，让乐高积木停在光线传感器前面大约 1 厘米的地方，再在电机 A 上装一个手臂，
+//     可以把积木推到左边或右边。把积木放进支架，按触碰传感器：分拣机测量积木，说出 “white”（白色）
+//     或 “black”（黑色），再把它推到对应的一堆。屏幕会统计每种积木的数量。
+//     用传感器面板（02）设置 &quot;MIDDLE&quot;：白色积木和黑色积木光线数值的中间值。
+// IT: Macchina smistatrice. Costruisci un supporto dove un mattoncino LEGO si ferma a circa 1 cm dal sensore di
+//     luce e un braccio sul motore A che spinge il mattoncino a sinistra o a destra. Metti un mattoncino nel
+//     supporto e premi il sensore di contatto: la macchina lo misura, dice &quot;white&quot; o &quot;black&quot; e lo spinge nel
+//     mucchio giusto. Lo schermo conta i mattoncini di ogni tipo. Con il pannello sensori (02) imposta
+//     &quot;MIDDLE&quot;: il valore a metà tra la luce di un mattoncino bianco e di uno nero.
+//
+// Ports / 端口 / Porte: A = sorting arm 分拣手臂 braccio smistatore, 1 = light 光线 luce, 3 = touch 触碰 contatto
+
+let MIDDLE = 45
+let whites = 0
+let blacks = 0
+
+motors.largeA.setBrake(true)
+
+function showCount() {
+    brick.showLargeString(&quot;SORTER&quot;, 1)
+    brick.showLargeValue(&quot;white&quot;, whites, 2)
+    brick.showLargeValue(&quot;black&quot;, blacks, 3)
+    brick.showLargeString(&quot;put a brick,&quot;, 5)
+    brick.showLargeString(&quot;press touch&quot;, 6)
+}
+
+showCount()
+forever(function () {
+    sensors.nxtTouch3.pauseUntil(ButtonEvent.Pressed)
+    let value = sensors.nxtLight1.light(NXTLightIntensityMode.Reflected)
+    brick.showLargeValue(&quot;light&quot;, value, 4)
+    if (value &gt; MIDDLE) {
+        whites += 1
+        music.playSoundEffectUntilDone(sounds.colorsWhite)
+        motors.largeA.run(40, 90, MoveUnit.Degrees)
+        motors.largeA.run(-40, 90, MoveUnit.Degrees)
+    } else {
+        blacks += 1
+        music.playSoundEffectUntilDone(sounds.colorsBlack)
+        motors.largeA.run(-40, 90, MoveUnit.Degrees)
+        motors.largeA.run(40, 90, MoveUnit.Degrees)
+    }
+    showCount()
+    sensors.nxtTouch3.pauseUntil(ButtonEvent.Released)
+})
+</code></pre>
+<nav class="pager"><a href="16-drawing-robot.html">← 16 Robot disegnatore</a><span></span></nav>
+</article>
+</main>
+<footer class="bottom">
+  <div class="wrap">
+    <p>LEGO® e MINDSTORMS® sono marchi del Gruppo LEGO, che non è collegato a questo progetto. Immagini dei dispositivi dalla documentazione Pybricks (licenza MIT).</p>
+    <p><a href="https://github.com/faustinopalma/mindstorms-vicky">github.com/faustinopalma/mindstorms-vicky</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

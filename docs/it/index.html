@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Il kit robot di Vicky</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/img/ev3-brick.png">
+</head>
+<body class="lang-it">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="index.html"><img src="../assets/img/ev3-brick.png" alt=""><span>Il kit robot di Vicky</span></a>
+    <nav class="menu">
+      <a class="active" href="index.html">Home</a>
+      <a href="guide.html">Guida</a>
+      <a href="index.html#projects">Progetti</a>
+      <a href="index.html#print">Da stampare</a>
+    </nav>
+    <nav class="langs"><a href="../index.html" lang="zh-CN">中文</a><a href="../en/index.html" lang="en">English</a><a class="current" href="index.html" lang="it">Italiano</a></nav>
+  </div>
+</header>
+<main>
+<section class="hero">
+<div class="wrap hero-inner">
+  <div class="hero-text">
+    <h1>Il kit robot di Vicky</h1>
+    <p class="subtitle">Mattoncino LEGO® MINDSTORMS® EV3 · 4 motori · 4 sensori</p>
+    <p>Si costruisce un robot, si mette insieme un programma al computer, e il robot cammina, sente gli applausi, si accorge quando viene toccato e misura quanto sono lontane le cose. Qui trovi come funziona ogni pezzo, come cominciare e diciassette progetti da provare.</p>
+    <p class="hero-buttons"><a class="button primary" href="#start">Il primo programma</a><a class="button" href="#projects">Progetti</a></p>
+  </div>
+  <img class="hero-img" src="../assets/img/kit-overview.png" alt="">
+</div>
+</section>
+<section id="box" class="wrap">
+<h2>Cosa c'è nella scatola</h2>
+<div class="items"><div class="item"><img src="../assets/img/ev3-brick.png" alt=""><div><h3>Mattoncino EV3</h3><p>Il cervello del robot. Esegue i programmi, legge i sensori e comanda i motori. Ha uno schermo, sei pulsanti, una luce di stato e un altoparlante.</p></div></div><div class="item"><img src="../assets/img/nxt-motor.png" alt=""><div><h3>4 motori</h3><p>I muscoli del robot. Fanno girare ruote, bracci e pinze e misurano di quanto hanno girato.</p></div></div><div class="item"><img src="../assets/img/nxt-touch.png" alt=""><div><h3>Sensore di contatto</h3><p>Un pulsante che sa se è premuto o rilasciato.</p></div></div><div class="item"><img src="../assets/img/nxt-light.png" alt=""><div><h3>Sensore di luce</h3><p>Distingue il chiaro dallo scuro: superfici bianche e nere, oppure la luce della stanza.</p></div></div><div class="item"><img src="../assets/img/nxt-sound.png" alt=""><div><h3>Sensore di suono</h3><p>Misura quanto è forte il rumore intorno: applausi, voci, musica.</p></div></div><div class="item"><img src="../assets/img/nxt-ultrasonic.png" alt=""><div><h3>Sensore a ultrasuoni</h3><p>Come un pipistrello, emette un suono troppo acuto per l'orecchio e dall'eco calcola quanto è lontano un oggetto.</p></div></div></div>
+<p class="note">Ci sono anche i <strong>cavi</strong> che collegano motori e sensori al mattoncino.</p>
+<div class="callout"><h3>Serve anche</h3><ul><li>6 pile stilo AA</li><li>Un cavo mini-USB per la porta del mattoncino segnata <strong>PC</strong></li><li>Un computer con Edge o Chrome</li><li>Travi, assi e ruote LEGO Technic per costruire il corpo del robot</li></ul></div>
+</section>
+<section id="how" class="wrap">
+<h2>Come funziona un robot</h2>
+<p class="lead">Ogni robot ripete di continuo tre cose: sentire, pensare, agire.</p>
+<div class="how"><div class="how-step s0"><div class="how-verb">Sentire</div><div class="how-who">Sensori</div><p>I sensori trasformano quello che succede fuori in numeri: il pulsante è premuto, quanto è chiara la superficie, quanto è forte il suono, quanto è lontano l'oggetto davanti.</p></div><div class="how-arrow">→</div><div class="how-step s1"><div class="how-verb">Pensare</div><div class="how-who">Mattoncino</div><p>Il mattoncino legge questi numeri molte volte al secondo e, seguendo il tuo programma, decide cosa fare.</p></div><div class="how-arrow">→</div><div class="how-step s2"><div class="how-verb">Agire</div><div class="how-who">Motori</div><p>I motori girano come dice il programma e il robot si muove. Il mattoncino può anche suonare, cambiare il colore della luce di stato e scrivere sullo schermo.</p></div></div>
+<p class="example"><strong>Esempio:</strong> il sensore a ultrasuoni misura 12 cm → il programma decide "troppo vicino" → i motori si fermano, il robot arretra e gira.</p>
+</section>
+<section id="wiring" class="wrap two">
+<div><h2>Collegamenti</h2><p>I motori vanno nelle porte <strong>A, B, C, D</strong> in alto sul mattoncino, i sensori nelle porte <strong>1, 2, 3, 4</strong> in basso. La spina entra in un solo verso: spingila finché fa clic. Tutti i progetti usano questi collegamenti:</p><table class="ports"><thead><tr><th>Porta</th><th>Dispositivo</th><th>Porta</th><th>Dispositivo</th></tr></thead><tbody><tr><td class='port'>A</td><td>Motore A (braccio, pinza)</td><td class='port'>1</td><td>Sensore di luce</td></tr><tr><td class='port'>B</td><td>Motore B (ruota sinistra)</td><td class='port'>2</td><td>Sensore a ultrasuoni</td></tr><tr><td class='port'>C</td><td>Motore C (ruota destra)</td><td class='port'>3</td><td>Sensore di contatto</td></tr><tr><td class='port'>D</td><td>Motore D (in più)</td><td class='port'>4</td><td>Sensore di suono</td></tr></tbody></table></div>
+<div><h2>I pulsanti del mattoncino</h2><ul class="plain"><li><strong>Accensione:</strong> premi il pulsante centrale scuro e aspetta circa 30 secondi.</li><li><strong>Menu:</strong> le frecce spostano, il pulsante centrale conferma.</li><li><strong>Indietro</strong> (il pulsantino in alto a sinistra): torna al passo precedente e ferma il programma in corso.</li><li><strong>Spegnimento:</strong> nella schermata principale premi Indietro, scegli ✓ e premi il pulsante centrale.</li><li><strong>Luce di stato:</strong> verde = pronto, verde lampeggiante = programma in corso, rossa = in accensione o spegnimento.</li></ul></div>
+</section>
+<section id="try" class="wrap"><h2>Prova subito, senza computer</h2><p>Sul mattoncino c'è già il programma <strong>explorer</strong>. Nella seconda scheda (File Navigation) apri la cartella <strong>BrkProg_SAVE</strong>, scegli <strong>explorer</strong> e premi il pulsante centrale.</p><p>Lo schermo mostra in grande i valori dei quattro sensori. Premi il sensore di contatto, avvicina e allontana la mano dal sensore a ultrasuoni, batti le mani vicino al sensore di suono, passa il sensore di luce su un foglio bianco e uno nero, e guarda come cambiano i numeri.</p><p>Sinistra e destra scelgono un motore, tenendo premuto su o giù il motore gira, il pulsante centrale azzera l'angolo. Indietro chiude il programma.</p><p>Anche <strong>Port View</strong>, nella terza scheda (Brick Apps), mostra tutti i valori.</p></section>
+<section id="start" class="wrap">
+<h2>Il primo programma</h2>
+<ol class="steps"><li>Apri <strong>brickcode.org</strong> in Edge o Chrome, fai clic su <strong>New Project</strong> e dagli un nome.</li><li>Fai clic sull'ingranaggio in alto a destra → <strong>Extensions</strong>, incolla <code>https://github.com/faustinopalma/mindstorms-vicky</code>, premi Invio e fai clic sulla scheda <strong>nxt-ultrasonic</strong>. I blocchi dei sensori NXT compaiono in <strong>Sensori</strong>.</li><li>Trascina i blocchi dalle categorie a sinistra nell'area di lavoro. Il simulatore a sinistra mostra subito il risultato.</li><li>Collega il mattoncino al computer con il cavo USB e fai clic su <strong>Download</strong>.</li><li>Copia il file <code>.uf2</code> scaricato sull'unità chiamata <strong>EV3</strong>. Finita la copia il programma parte da solo, e resta nella cartella <strong>BrkProg_SAVE</strong> per le volte successive.</li></ol>
+<p class="tip"><strong>Testo grande sullo schermo:</strong> in <strong>Brick → Screen</strong> ci sono tre blocchi, <code>show large string</code>, <code>show large number</code> e <code>show large value</code>. Le lettere sono grandi il doppio, 6 righe per schermata, leggibili anche da lontano.</p>
+<p class="tip"><strong>Usare un progetto pronto:</strong> apri la pagina del progetto e fai clic su <strong>Copia codice</strong>. In BrickCode crea un progetto e aggiungi l'estensione, fai clic su <strong>JavaScript</strong> in alto, cancella il codice presente, incolla e torna a <strong>Blocchi</strong> per vedere i blocchi.</p>
+</section>
+<section id="projects" class="wrap">
+<h2>Progetti</h2>
+<h3 class="group">Primi passi</h3><p>Si prova ogni pezzo e si imparano i blocchi di base. Conviene partire da 01 e 02.</p>
+<div class="cards"><a class="card" href="projects/01-motor-check.html">
+<img src="../assets/img/nxt-motor.png" alt="">
+<div class="card-body"><div class="card-head"><span class="num">01</span><h3>Prova motori</h3></div>
+<p>Premi il pulsante centrale: A, B, C, D fanno un giro ciascuno</p>
+<div class="chips"><span class="chips-label">Porte</span><span class="chip">A</span><span class="chip">B</span><span class="chip">C</span><span class="chip">D</span></div></div>
+</a><a class="card" href="projects/02-sensor-dashboard.html">
+<img src="../assets/img/ev3-brick.png" alt="">
+<div class="card-body"><div class="card-head"><span class="num">02</span><h3>Esploratore del mattoncino</h3></div>
+<p>Mostra sullo schermo i valori di tutti i sensori (serve anche a trovare le soglie); i pulsanti del mattoncino fanno girare ogni motore</p>
+<div class="chips"><span class="chips-label">Porte</span><span class="chip">1</span><span class="chip">2</span><span class="chip">3</span><span class="chip">4</span><span class="chip">A</span><span class="chip">B</span><span class="chip">C</span><span class="chip">D</span></div></div>
+</a><a class="card" href="projects/03-bumper.html">
+<img src="../assets/img/nxt-touch.png" alt="">
+<div class="card-body"><div class="card-head"><span class="num">03</span><h3>Robot paraurti</h3></div>
+<p>Va avanti finché urta qualcosa, poi suona, torna indietro e gira</p>
+<div class="chips"><span class="chips-label">Porte</span><span class="chip">B</span><span class="chip">C</span><span class="chip">3</span></div></div>
+</a><a class="card" href="projects/04-obstacle-avoider.html">
+<img src="../assets/img/nxt-ultrasonic.png" alt="">
+<div class="card-body"><div class="card-head"><span class="num">04</span><h3>Robot evita-ostacoli</h3></div>
+<p>Si ferma, torna indietro e gira quando un ostacolo è a meno di 20 cm</p>
+<div class="chips"><span class="chips-label">Porte</span><span class="chip">B</span><span class="chip">C</span><span class="chip">2</span></div></div>
+</a><a class="card" href="projects/05-clap-start.html">
+<img src="../assets/img/nxt-sound.png" alt="">
+<div class="card-body"><div class="card-head"><span class="num">05</span><h3>Via con un applauso</h3></div>
+<p>Un battito di mani lo fa partire, il successivo lo ferma</p>
+<div class="chips"><span class="chips-label">Porte</span><span class="chip">B</span><span class="chip">C</span><span class="chip">4</span></div></div>
+</a><a class="card" href="projects/06-line-follower.html">
+<img src="../assets/img/nxt-light.png" alt="">
+<div class="card-body"><div class="card-head"><span class="num">06</span><h3>Segui-linea</h3></div>
+<p>Segue il bordo di una linea nera</p>
+<div class="chips"><span class="chips-label">Porte</span><span class="chip">B</span><span class="chip">C</span><span class="chip">1</span></div></div>
+</a><a class="card" href="projects/07-distance-alarm.html">
+<img src="../assets/img/nxt-ultrasonic.png" alt="">
+<div class="card-body"><div class="card-head"><span class="num">07</span><h3>Allarme di distanza</h3></div>
+<p>Luce rossa e suono quando una mano si avvicina a meno di 15 cm, verde quando si allontana</p>
+<div class="chips"><span class="chips-label">Porte</span><span class="chip">2</span></div></div>
+</a></div>
+<h3 class="group">Altri progetti</h3><p>★ = senza costruzioni, ★★ = piccola costruzione, ★★★ = costruire un robot.</p>
+<div class="cards"><a class="card" href="projects/08-theremin.html">
+<img src="../assets/img/nxt-ultrasonic.png" alt="">
+<div class="card-body"><div class="card-head"><span class="num">08</span><h3>Theremin</h3><span class="stars" title="★">★</span></div>
+<p>Muovendo la mano sopra il sensore a ultrasuoni si suonano note, più acute allontanandosi; il contatto accende e spegne il suono</p>
+<div class="chips"><span class="chips-label">Porte</span><span class="chip">2</span><span class="chip">3</span></div></div>
+</a><a class="card" href="projects/09-reaction-game.html">
+<img src="../assets/img/nxt-touch.png" alt="">
+<div class="card-body"><div class="card-head"><span class="num">09</span><h3>Gioco dei riflessi</h3><span class="stars" title="★">★</span></div>
+<p>Premi il sensore di contatto quando la luce diventa verde; mostra il tuo tempo e il record</p>
+<div class="chips"><span class="chips-label">Porte</span><span class="chip">3</span></div></div>
+</a><a class="card" href="projects/10-clap-o-meter.html">
+<img src="../assets/img/nxt-sound.png" alt="">
+<div class="card-body"><div class="card-head"><span class="num">10</span><h3>Applausometro</h3><span class="stars" title="★★">★★</span></div>
+<p>Una lancetta sul motore A indica quanto è forte il suono, con barra e record sullo schermo</p>
+<div class="chips"><span class="chips-label">Porte</span><span class="chip">A</span><span class="chip">4</span></div></div>
+</a><a class="card" href="projects/11-remote-control-car.html">
+<img src="../assets/img/nxt-motor.png" alt="">
+<div class="card-body"><div class="card-head"><span class="num">11</span><h3>Auto radiocomandata</h3><span class="stars" title="★★★">★★★</span></div>
+<p>Si guida girando a mano il motore D (velocità) e il motore A (sterzo); davanti a un ostacolo si ferma da sola</p>
+<div class="chips"><span class="chips-label">Porte</span><span class="chip">A</span><span class="chip">B</span><span class="chip">C</span><span class="chip">D</span><span class="chip">2</span><span class="chip">3</span></div></div>
+</a><a class="card" href="projects/12-secret-treasure-box.html">
+<img src="../assets/img/nxt-sound.png" alt="">
+<div class="card-body"><div class="card-head"><span class="num">12</span><h3>Scrigno segreto</h3><span class="stars" title="★★">★★</span></div>
+<p>Tre battiti di mani entro 3 secondi aprono il coperchio con il motore A; il contatto lo richiude</p>
+<div class="chips"><span class="chips-label">Porte</span><span class="chip">A</span><span class="chip">3</span><span class="chip">4</span></div></div>
+</a><a class="card" href="projects/13-robot-pet.html">
+<img src="../assets/img/nxt-ultrasonic.png" alt="">
+<div class="card-body"><div class="card-head"><span class="num">13</span><h3>Robot cucciolo</h3><span class="stars" title="★★★">★★★</span></div>
+<p>Segue la mano, mostra l'umore con gli occhi sullo schermo, fa le fusa se lo tocchi, gira su se stesso quando batti le mani</p>
+<div class="chips"><span class="chips-label">Porte</span><span class="chip">B</span><span class="chip">C</span><span class="chip">2</span><span class="chip">3</span><span class="chip">4</span></div></div>
+</a><a class="card" href="projects/14-radar.html">
+<img src="../assets/img/nxt-ultrasonic.png" alt="">
+<div class="card-body"><div class="card-head"><span class="num">14</span><h3>Radar</h3><span class="stars" title="★★">★★</span></div>
+<p>Il motore A fa ruotare il sensore a ultrasuoni, disegna la mappa della stanza sullo schermo e punta l'oggetto più vicino</p>
+<div class="chips"><span class="chips-label">Porte</span><span class="chip">A</span><span class="chip">2</span></div></div>
+</a><a class="card" href="projects/15-sumo.html">
+<img src="../assets/img/nxt-light.png" alt="">
+<div class="card-body"><div class="card-head"><span class="num">15</span><h3>Robot sumo</h3><span class="stars" title="★★★">★★★</span></div>
+<p>Cerca l'avversario nel ring e lo spinge fuori, arretra quando vede il bordo nero</p>
+<div class="chips"><span class="chips-label">Porte</span><span class="chip">B</span><span class="chip">C</span><span class="chip">1</span><span class="chip">2</span><span class="chip">3</span></div></div>
+</a><a class="card" href="projects/16-drawing-robot.html">
+<img src="../assets/img/nxt-motor.png" alt="">
+<div class="card-body"><div class="card-head"><span class="num">16</span><h3>Robot disegnatore</h3><span class="stars" title="★★★">★★★</span></div>
+<p>Un pennarello sul retro dell'auto; con le frecce si sceglie fiore, spirale, onde o sorpresa</p>
+<div class="chips"><span class="chips-label">Porte</span><span class="chip">B</span><span class="chip">C</span><span class="chip">A</span></div></div>
+</a><a class="card" href="projects/17-sorting-machine.html">
+<img src="../assets/img/nxt-light.png" alt="">
+<div class="card-body"><div class="card-head"><span class="num">17</span><h3>Smistatore</h3><span class="stars" title="★★">★★</span></div>
+<p>Il sensore di luce distingue i mattoncini bianchi dai neri, il motore A li spinge da due lati diversi e li conta</p>
+<div class="chips"><span class="chips-label">Porte</span><span class="chip">A</span><span class="chip">1</span><span class="chip">3</span></div></div>
+</a></div>
+</section>
+<section id="more" class="wrap two">
+<div class="panel"><h2>La guida completa</h2><p>Come funziona ogni pezzo, come provarlo, la programmazione a blocchi e in Python, altre idee e soluzioni ai problemi.</p><p><a class="button primary" href="guide.html">Leggi la guida</a></p></div>
+<div class="panel" id="print"><h2>Libretto da stampare</h2><p>Un libretto A4 da tenere insieme al kit.</p><p class="buttons"><a class="button" href="../print/vicky-robot-kit-zh.pdf">PDF · 中文</a><a class="button" href="../print/vicky-robot-kit-en.pdf">PDF · English</a><a class="button primary" href="../print/vicky-robot-kit-it.pdf">PDF · Italiano</a></p></div>
+</section>
+</main>
+<footer class="bottom">
+  <div class="wrap">
+    <p>LEGO® e MINDSTORMS® sono marchi del Gruppo LEGO, che non è collegato a questo progetto. Immagini dei dispositivi dalla documentazione Pybricks (licenza MIT).</p>
+    <p><a href="https://github.com/faustinopalma/mindstorms-vicky">github.com/faustinopalma/mindstorms-vicky</a></p>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

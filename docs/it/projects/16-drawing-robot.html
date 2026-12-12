@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>16 Robot disegnatore – Il kit robot di Vicky</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="../../assets/img/ev3-brick.png">
+</head>
+<body class="lang-it">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../index.html"><img src="../../assets/img/ev3-brick.png" alt=""><span>Il kit robot di Vicky</span></a>
+    <nav class="menu">
+      <a href="../index.html">Home</a>
+      <a href="../guide.html">Guida</a>
+      <a class="active" href="../index.html#projects">Progetti</a>
+      <a href="../index.html#print">Da stampare</a>
+    </nav>
+    <nav class="langs"><a href="../../projects/16-drawing-robot.html" lang="zh-CN">中文</a><a href="../../en/projects/16-drawing-robot.html" lang="en">English</a><a class="current" href="16-drawing-robot.html" lang="it">Italiano</a></nav>
+  </div>
+</header>
+<main>
+<article class="wrap project">
+<p class="crumbs"><a href="../index.html#projects">← Tutti i progetti</a></p>
+<div class="project-head">
+  <img src="../../assets/img/nxt-motor.png" alt="">
+  <div><h1><span class="num">16</span> Robot disegnatore</h1><span class="stars" title="★★★">★★★</span><p class="lead">Un pennarello sul retro dell'auto; con le frecce si sceglie fiore, spirale, onde o sorpresa</p></div>
+</div>
+<div class="two">
+  <div><h2>Come si costruisce e come si gioca</h2><p>Robot disegnatore. Fissa un pennarello sul retro di un robot a due ruote, con la punta appoggiata su un grande foglio, e il robot disegna mentre si muove. SINISTRA e DESTRA scelgono il disegno, ENTER lo avvia. Se costruisci un alzapenna sul motore A, il programma solleva la penna tra un disegno e l'altro. Con l'alzapenna sul motore A, imposta PEN_LIFTER a true e parti con la penna sollevata.</p></div>
+  <div><h2>Porte</h2><ul class="plain portlist"><li><span class='chip'>B</span> Motore B (ruota sinistra)</li><li><span class='chip'>C</span> Motore C (ruota destra)</li><li><span class='chip'>A</span> Motore A (braccio, pinza)</li></ul></div>
+</div>
+<h2>Come si usa</h2>
+<ol class="steps"><li>In BrickCode crea un progetto e aggiungi l'estensione <code>https://github.com/faustinopalma/mindstorms-vicky</code>.</li><li>Fai clic su <strong>JavaScript</strong> in alto e cancella il codice presente.</li><li>Fai clic su <strong>Copia codice</strong> e incolla in BrickCode.</li><li>Torna a <strong>Blocchi</strong>, prova nel simulatore e poi fai <strong>Download</strong> sul mattoncino.</li></ol>
+<div class="code-head"><h2>Programma · 16-drawing-robot.ts</h2>
+<button class="button copy" data-copied="Copiato">Copia codice</button>
+<a class="button" href="https://github.com/faustinopalma/mindstorms-vicky/blob/main/examples/16-drawing-robot.ts">Apri su GitHub</a></div>
+<pre class="code"><code>// EN: Drawing robot. Fix a felt-tip pen to the back of a two-wheeled robot, with the tip touching a large sheet
+//     of paper, and the robot draws patterns while it drives. LEFT and RIGHT choose the drawing, ENTER
+//     starts it. If you build a pen lifter on motor A, the program lifts the pen between drawings.
+// 中文：画画机器人。在两轮机器人的后面固定一支水彩笔，笔尖碰到一大张纸，机器人一边走一边画出图案。
+//     用左右键选择图案，按中间键开始画。如果在电机 A 上做了一个抬笔装置，程序会在两幅画之间把笔抬起来。
+// IT: Robot disegnatore. Fissa un pennarello sul retro di un robot a due ruote, con la punta appoggiata su un
+//     grande foglio, e il robot disegna mentre si muove. SINISTRA e DESTRA scelgono il disegno, ENTER lo
+//     avvia. Se costruisci un alzapenna sul motore A, il programma solleva la penna tra un disegno e l&#x27;altro.
+//
+// Ports / 端口 / Porte: B = left motor 左电机 motore sinistro, C = right motor 右电机 motore destro,
+//                       A = pen lifter (optional) 抬笔电机（可选） alzapenna (facoltativo)
+//
+// EN: With a pen lifter on motor A, set PEN_LIFTER to true and start with the pen up.
+// 中文：如果在电机 A 上做了抬笔装置，把 PEN_LIFTER 改成 true，开始时笔要抬起。
+// IT: Con l&#x27;alzapenna sul motore A, imposta PEN_LIFTER a true e parti con la penna sollevata.
+
+let PEN_LIFTER = false
+let drawings = [&quot;flower&quot;, &quot;spiral&quot;, &quot;waves&quot;, &quot;surprise&quot;]
+let choice = 0
+
+motors.largeA.setBrake(true)
+
+function penUp() {
+    if (PEN_LIFTER) {
+        motors.largeA.run(20, 45, MoveUnit.Degrees)
+    }
+}
+
+function penDown() {
+    if (PEN_LIFTER) {
+        motors.largeA.run(-20, 45, MoveUnit.Degrees)
+    }
+}
+
+function showMenu() {
+    brick.showLargeString(&quot;DRAWING ROBOT&quot;, 1)
+    brick.showLargeString(&quot;&lt; &quot; + drawings[choice] + &quot; &gt;&quot;, 3)
+    brick.showLargeString(&quot;ENTER = draw&quot;, 5)
+}
+
+brick.buttonLeft.onEvent(ButtonEvent.Pressed, function () {
+    choice = (choice + drawings.length - 1) % drawings.length
+    showMenu()
+})
+brick.buttonRight.onEvent(ButtonEvent.Pressed, function () {
+    choice = (choice + 1) % drawings.length
+    showMenu()
+})
+
+showMenu()
+forever(function () {
+    brick.buttonEnter.pauseUntil(ButtonEvent.Pressed)
+    brick.showLargeString(&quot;drawing...&quot;, 5)
+    brick.setStatusLight(StatusLight.GreenPulse)
+    penDown()
+    if (choice == 0) {
+        for (let i = 0; i &lt; 8; i++) {
+            motors.largeBC.tank(50, 10, 2, MoveUnit.Seconds)
+            motors.largeBC.tank(30, -30, 0.3, MoveUnit.Seconds)
+        }
+    } else if (choice == 1) {
+        for (let left = 10; left &lt;= 50; left += 2) {
+            motors.largeBC.tank(left, 50, 0.5, MoveUnit.Seconds)
+        }
+    } else if (choice == 2) {
+        for (let i = 0; i &lt; 6; i++) {
+            motors.largeBC.tank(50, 20, 1, MoveUnit.Seconds)
+            motors.largeBC.tank(20, 50, 1, MoveUnit.Seconds)
+        }
+    } else {
+        for (let i = 0; i &lt; 10; i++) {
+            motors.largeBC.tank(Math.randomRange(-40, 60), Math.randomRange(-40, 60), 1, MoveUnit.Seconds)
+        }
+    }
+    motors.largeBC.stop()
+    penUp()
+    brick.setStatusLight(StatusLight.Green)
+    music.playSoundEffect(sounds.expressionsMagicWand)
+    showMenu()
+})
+</code></pre>
+<nav class="pager"><a href="15-sumo.html">← 15 Robot sumo</a><a href="17-sorting-machine.html">17 Smistatore →</a></nav>
+</article>
+</main>
+<footer class="bottom">
+  <div class="wrap">
+    <p>LEGO® e MINDSTORMS® sono marchi del Gruppo LEGO, che non è collegato a questo progetto. Immagini dei dispositivi dalla documentazione Pybricks (licenza MIT).</p>
+    <p><a href="https://github.com/faustinopalma/mindstorms-vicky">github.com/faustinopalma/mindstorms-vicky</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

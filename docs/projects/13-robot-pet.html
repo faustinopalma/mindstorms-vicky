@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>13 机器宠物 – Vicky 的机器人套装</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/img/ev3-brick.png">
+</head>
+<body class="lang-zh">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../index.html"><img src="../assets/img/ev3-brick.png" alt=""><span>Vicky 的机器人套装</span></a>
+    <nav class="menu">
+      <a href="../index.html">首页</a>
+      <a href="../guide.html">使用指南</a>
+      <a class="active" href="../index.html#projects">项目</a>
+      <a href="../index.html#print">打印版</a>
+    </nav>
+    <nav class="langs"><a class="current" href="13-robot-pet.html" lang="zh-CN">中文</a><a href="../en/projects/13-robot-pet.html" lang="en">English</a><a href="../it/projects/13-robot-pet.html" lang="it">Italiano</a></nav>
+  </div>
+</header>
+<main>
+<article class="wrap project">
+<p class="crumbs"><a href="../index.html#projects">← 所有项目</a></p>
+<div class="project-head">
+  <img src="../assets/img/nxt-ultrasonic.png" alt="">
+  <div><h1><span class="num">13</span> 机器宠物</h1><span class="stars" title="★★★">★★★</span><p class="lead">跟着你的手走，屏幕上的眼睛表示心情；摸它会发出呼噜声，拍手它会转圈</p></div>
+</div>
+<div class="two">
+  <div><h2>怎么搭、怎么玩</h2><p>机器宠物。一个两轮机器人，像小狗一样：它跟着你的手走，并且尽量和手保持 20 厘米的距离；附近没有人时会难过；拍拍它头上的触碰传感器，它会发出呼噜声并摇一摇；拍手时它会转圈。屏幕上的眼睛会显示它的心情。</p></div>
+  <div><h2>端口</h2><ul class="plain portlist"><li><span class='chip'>B</span> 电机 B（左轮）</li><li><span class='chip'>C</span> 电机 C（右轮）</li><li><span class='chip'>2</span> 超声波传感器</li><li><span class='chip'>3</span> 触碰传感器</li><li><span class='chip'>4</span> 声音传感器</li></ul></div>
+</div>
+<h2>怎么使用</h2>
+<ol class="steps"><li>在 BrickCode 里新建项目，添加扩展 <code>https://github.com/faustinopalma/mindstorms-vicky</code>。</li><li>点上方的 <strong>JavaScript</strong>，删掉原来的代码。</li><li>点 <strong>复制代码</strong>，粘贴到 BrickCode 里。</li><li>点回 <strong>方块</strong>，先在模拟器里试一试，再 <strong>下载</strong> 到程序块。</li></ol>
+<div class="code-head"><h2>程序 · 13-robot-pet.ts</h2>
+<button class="button copy" data-copied="已复制">复制代码</button>
+<a class="button" href="https://github.com/faustinopalma/mindstorms-vicky/blob/main/examples/13-robot-pet.ts">在 GitHub 上查看</a></div>
+<pre class="code"><code>// EN: Robot pet. A two-wheeled robot that behaves like a puppy: it follows your hand and tries to stay
+//     20 cm away from it, looks sad when nobody is near, purrs and wiggles when you pat the touch sensor
+//     on its head, and spins around when you clap. Its eyes on the screen show how it feels.
+// 中文：机器宠物。一个两轮机器人，像小狗一样：它跟着你的手走，并且尽量和手保持 20 厘米的距离；
+//     附近没有人时会难过；拍拍它头上的触碰传感器，它会发出呼噜声并摇一摇；拍手时它会转圈。
+//     屏幕上的眼睛会显示它的心情。
+// IT: Robot cucciolo. Un robot a due ruote che si comporta come un cagnolino: segue la tua mano cercando di
+//     restare a 20 cm, è triste quando non c&#x27;è nessuno vicino, fa le fusa e scodinzola quando gli
+//     accarezzi il sensore di contatto sulla testa e gira su se stesso quando batti le mani.
+//     Gli occhi sullo schermo mostrano il suo umore.
+//
+// Ports / 端口 / Porte: B = left motor 左电机 motore sinistro, C = right motor 右电机 motore destro,
+//                       2 = ultrasonic 超声波 ultrasuoni, 3 = touch 触碰 contatto, 4 = sound 声音 suono
+
+let mood = &quot;&quot;
+let lonelySince = 0
+
+function setMood(m: string) {
+    if (m != mood) {
+        mood = m
+        if (m == &quot;happy&quot;) {
+            brick.showImage(images.eyesAwake, 0)
+            brick.setStatusLight(StatusLight.Green)
+        } else if (m == &quot;lonely&quot;) {
+            brick.showImage(images.eyesTear, 0)
+            brick.setStatusLight(StatusLight.Orange)
+        } else if (m == &quot;love&quot;) {
+            brick.showImage(images.eyesLove, 0)
+            brick.setStatusLight(StatusLight.GreenPulse)
+        } else if (m == &quot;dizzy&quot;) {
+            brick.showImage(images.eyesDizzy, 0)
+            brick.setStatusLight(StatusLight.OrangeFlash)
+        }
+    }
+}
+
+lonelySince = control.millis()
+forever(function () {
+    if (sensors.nxtTouch3.isPressed()) {
+        motors.largeBC.stop()
+        setMood(&quot;love&quot;)
+        music.playSoundEffect(sounds.animalsCatPurr)
+        for (let i = 0; i &lt; 3; i++) {
+            motors.largeBC.tank(30, -30, 150, MoveUnit.MilliSeconds)
+            motors.largeBC.tank(-30, 30, 150, MoveUnit.MilliSeconds)
+        }
+        pause(500)
+    } else if (sensors.nxtSound4.soundLevel(NXTSoundSensorMode.DbA) &gt; 60) {
+        setMood(&quot;dizzy&quot;)
+        music.playSoundEffect(sounds.animalsDogBark1)
+        motors.largeBC.tank(60, -60, 2, MoveUnit.Rotations)
+    } else {
+        let d = sensors.nxtUltrasonic2.distance()
+        if (d &lt; 60) {
+            setMood(&quot;happy&quot;)
+            lonelySince = control.millis()
+            let speed = Math.constrain((d - 20) * 3, -50, 60)
+            if (Math.abs(d - 20) &lt; 3) {
+                motors.largeBC.stop()
+            } else {
+                motors.largeBC.tank(speed, speed)
+            }
+        } else {
+            motors.largeBC.stop()
+            setMood(&quot;lonely&quot;)
+            if (control.millis() - lonelySince &gt; 5000) {
+                music.playSoundEffectUntilDone(sounds.animalsDogWhine)
+                lonelySince = control.millis()
+            }
+        }
+    }
+    pause(20)
+})
+</code></pre>
+<nav class="pager"><a href="12-secret-treasure-box.html">← 12 秘密宝箱</a><a href="14-radar.html">14 雷达 →</a></nav>
+</article>
+</main>
+<footer class="bottom">
+  <div class="wrap">
+    <p>LEGO® 和 MINDSTORMS® 是乐高集团的商标，乐高集团与本项目无关。设备图片来自 Pybricks 文档（MIT 许可）。</p>
+    <p><a href="https://github.com/faustinopalma/mindstorms-vicky">github.com/faustinopalma/mindstorms-vicky</a></p>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>08 特雷门琴 – Vicky 的机器人套装</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/img/ev3-brick.png">
+</head>
+<body class="lang-zh">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../index.html"><img src="../assets/img/ev3-brick.png" alt=""><span>Vicky 的机器人套装</span></a>
+    <nav class="menu">
+      <a href="../index.html">首页</a>
+      <a href="../guide.html">使用指南</a>
+      <a class="active" href="../index.html#projects">项目</a>
+      <a href="../index.html#print">打印版</a>
+    </nav>
+    <nav class="langs"><a class="current" href="08-theremin.html" lang="zh-CN">中文</a><a href="../en/projects/08-theremin.html" lang="en">English</a><a href="../it/projects/08-theremin.html" lang="it">Italiano</a></nav>
+  </div>
+</header>
+<main>
+<article class="wrap project">
+<p class="crumbs"><a href="../index.html#projects">← 所有项目</a></p>
+<div class="project-head">
+  <img src="../assets/img/nxt-ultrasonic.png" alt="">
+  <div><h1><span class="num">08</span> 特雷门琴</h1><span class="stars" title="★">★</span><p class="lead">手在超声波传感器上方移动就能弹出音符，越远音越高；触碰传感器开关声音</p></div>
+</div>
+<div class="two">
+  <div><h2>怎么搭、怎么玩</h2><p>特雷门琴。一种不用碰就能演奏的乐器：手在超声波传感器上方移动，程序块就会按照手的高度弹出音符，越近越低，越远越高。触碰传感器用来打开或关闭声音。不需要搭建。</p></div>
+  <div><h2>端口</h2><ul class="plain portlist"><li><span class='chip'>2</span> 超声波传感器</li><li><span class='chip'>3</span> 触碰传感器</li></ul></div>
+</div>
+<h2>怎么使用</h2>
+<ol class="steps"><li>在 BrickCode 里新建项目，添加扩展 <code>https://github.com/faustinopalma/mindstorms-vicky</code>。</li><li>点上方的 <strong>JavaScript</strong>，删掉原来的代码。</li><li>点 <strong>复制代码</strong>，粘贴到 BrickCode 里。</li><li>点回 <strong>方块</strong>，先在模拟器里试一试，再 <strong>下载</strong> 到程序块。</li></ol>
+<div class="code-head"><h2>程序 · 08-theremin.ts</h2>
+<button class="button copy" data-copied="已复制">复制代码</button>
+<a class="button" href="https://github.com/faustinopalma/mindstorms-vicky/blob/main/examples/08-theremin.ts">在 GitHub 上查看</a></div>
+<pre class="code"><code>// EN: Theremin. A musical instrument played without touching it: move your hand above the ultrasonic sensor
+//     and the brick plays the note for that height, from low (close) to high (far). The touch sensor
+//     switches the sound on and off. No building needed.
+// 中文：特雷门琴。一种不用碰就能演奏的乐器：手在超声波传感器上方移动，程序块就会按照手的高度
+//     弹出音符，越近越低，越远越高。触碰传感器用来打开或关闭声音。不需要搭建。
+// IT: Theremin. Uno strumento che si suona senza toccarlo: muovi la mano sopra il sensore a ultrasuoni
+//     e il brick suona la nota corrispondente all&#x27;altezza, dal grave (vicino) all&#x27;acuto (lontano).
+//     Il sensore di contatto accende e spegne il suono. Non serve costruire nulla.
+//
+// Ports / 端口 / Porte: 2 = ultrasonic 超声波 ultrasuoni, 3 = touch 触碰 contatto
+
+let notes = [262, 294, 330, 349, 392, 440, 494, 523, 587, 659, 698, 784, 880, 988, 1047]
+let names = [&quot;do&quot;, &quot;re&quot;, &quot;mi&quot;, &quot;fa&quot;, &quot;sol&quot;, &quot;la&quot;, &quot;si&quot;, &quot;DO&quot;, &quot;RE&quot;, &quot;MI&quot;, &quot;FA&quot;, &quot;SOL&quot;, &quot;LA&quot;, &quot;SI&quot;, &quot;DO+&quot;]
+let playing = true
+
+sensors.nxtTouch3.onEvent(ButtonEvent.Pressed, function () {
+    playing = !(playing)
+})
+
+brick.showLargeString(&quot;THEREMIN&quot;, 1)
+brick.showLargeString(&quot;close = low&quot;, 2)
+brick.showLargeString(&quot;far = high&quot;, 3)
+brick.showLargeString(&quot;touch = on/off&quot;, 6)
+forever(function () {
+    let d = sensors.nxtUltrasonic2.distance()
+    if (playing &amp;&amp; d &gt;= 5 &amp;&amp; d &lt; 65) {
+        let i = Math.idiv(d - 5, 4)
+        brick.showLargeValue(&quot;cm&quot;, d, 4)
+        brick.showLargeString(&quot;note &quot; + names[i], 5)
+        brick.setStatusLight(StatusLight.Green)
+        music.playTone(notes[i], 120)
+    } else {
+        brick.showLargeString(playing ? &quot;hand closer&quot; : &quot;silent&quot;, 4)
+        brick.showLargeString(&quot;&quot;, 5)
+        brick.setStatusLight(StatusLight.Orange)
+        pause(120)
+    }
+})
+</code></pre>
+<nav class="pager"><a href="07-distance-alarm.html">← 07 距离警报</a><a href="09-reaction-game.html">09 反应速度游戏 →</a></nav>
+</article>
+</main>
+<footer class="bottom">
+  <div class="wrap">
+    <p>LEGO® 和 MINDSTORMS® 是乐高集团的商标，乐高集团与本项目无关。设备图片来自 Pybricks 文档（MIT 许可）。</p>
+    <p><a href="https://github.com/faustinopalma/mindstorms-vicky">github.com/faustinopalma/mindstorms-vicky</a></p>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,839 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide – Vicky&#x27;s robot kit</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/img/ev3-brick.png">
+</head>
+<body class="lang-en">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="index.html"><img src="../assets/img/ev3-brick.png" alt=""><span>Vicky's robot kit</span></a>
+    <nav class="menu">
+      <a href="index.html">Home</a>
+      <a class="active" href="guide.html">Guide</a>
+      <a href="index.html#projects">Projects</a>
+      <a href="index.html#print">Print</a>
+    </nav>
+    <nav class="langs"><a href="../guide.html" lang="zh-CN">中文</a><a class="current" href="guide.html" lang="en">English</a><a href="../it/guide.html" lang="it">Italiano</a></nav>
+  </div>
+</header>
+<main>
+<article class="wrap guide"><h1 id="lego-mindstorms-ev3-brick-with-nxt-motors-and-sensors--user-guide">LEGO MINDSTORMS EV3 brick with NXT motors and sensors – User guide</h1>
+<p><img alt="The EV3 brick, an NXT motor and the four NXT sensors" src="../assets/img/kit-overview.png" /></p>
+<p>This guide covers the parts of the kit: one <strong>EV3 brick</strong> (the computer) and six <strong>NXT</strong> devices from the previous MINDSTORMS generation. It explains how each part works, how to connect it, how to test it without writing code, and how to program it.</p>
+<h2 id="contents">Contents</h2>
+<ol>
+<li><a href="#1-what-is-in-the-set">What is in the set</a></li>
+<li><a href="#2-the-ev3-brick">The EV3 brick</a></li>
+<li><a href="#3-connecting-motors-and-sensors">Connecting motors and sensors</a></li>
+<li><a href="#4-nxt-servo-motors-4">NXT servo motors (×4)</a></li>
+<li><a href="#5-touch-sensor">Touch sensor</a></li>
+<li><a href="#6-light-sensor">Light sensor</a></li>
+<li><a href="#7-sound-sensor">Sound sensor</a></li>
+<li><a href="#8-ultrasonic-sensor-distance">Ultrasonic sensor (distance)</a></li>
+<li><a href="#9-testing-everything-without-programming">Testing everything without programming</a></li>
+<li><a href="#10-programming-the-robot">Programming the robot</a></li>
+<li><a href="#11-first-projects">First projects</a></li>
+<li><a href="#12-troubleshooting-and-care">Troubleshooting and care</a></li>
+</ol>
+<hr />
+<h2 id="1-what-is-in-the-set">1. What is in the set</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Image</th>
+<th>Device</th>
+<th>LEGO part no.</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="" src="../assets/img/ev3-brick.png" /></td>
+<td>EV3 Intelligent Brick</td>
+<td>45500</td>
+<td>The robot's computer: runs programs, reads sensors, drives motors</td>
+</tr>
+<tr>
+<td><img alt="" src="../assets/img/nxt-motor.png" /></td>
+<td>NXT Interactive Servo Motor (×4)</td>
+<td>9842</td>
+<td>Turns wheels, arms and grippers; measures how far it has turned</td>
+</tr>
+<tr>
+<td><img alt="" src="../assets/img/nxt-touch.png" /></td>
+<td>NXT Touch Sensor</td>
+<td>9843</td>
+<td>A button: pressed or released</td>
+</tr>
+<tr>
+<td><img alt="" src="../assets/img/nxt-light.png" /></td>
+<td>NXT Light Sensor</td>
+<td>9844</td>
+<td>Measures brightness (light or dark surface, room light)</td>
+</tr>
+<tr>
+<td><img alt="" src="../assets/img/nxt-sound.png" /></td>
+<td>NXT Sound Sensor</td>
+<td>9845</td>
+<td>Measures how loud the surroundings are</td>
+</tr>
+<tr>
+<td><img alt="" src="../assets/img/nxt-ultrasonic.png" /></td>
+<td>NXT Ultrasonic Sensor</td>
+<td>9846</td>
+<td>Measures the distance to an object, like a bat</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>NXT and EV3 together.</strong> All NXT motors and these four NXT sensors work on the EV3 brick, using the same cables. The EV3 brick recognises them automatically.</p>
+<hr />
+<h2 id="2-the-ev3-brick">2. The EV3 brick</h2>
+<p><img alt="EV3 brick" src="../assets/img/ev3-brick.png" /></p>
+<h3 id="what-is-inside">What is inside</h3>
+<ul>
+<li>A small computer (ARM9 processor at 300 MHz running Linux), 64 MB of memory and 16 MB of storage</li>
+<li>A black-and-white screen (178 × 128 pixels) and a loudspeaker</li>
+<li>Six buttons and a status light behind the buttons</li>
+<li><strong>4 input ports (1, 2, 3, 4)</strong> on the bottom edge, for sensors</li>
+<li><strong>4 output ports (A, B, C, D)</strong> on the top edge, for motors</li>
+<li>A <strong>mini-USB port</strong> (top edge, labelled PC) to connect to a computer</li>
+<li>A <strong>USB host port</strong> and a <strong>microSD card slot</strong> on the side</li>
+<li>Bluetooth built in; Wi-Fi with an optional USB dongle</li>
+</ul>
+<h3 id="power">Power</h3>
+<p>The brick runs on <strong>6 AA batteries</strong> or the <strong>EV3 rechargeable battery</strong> (45501). Rechargeable AA (NiMH) cells also work, but give a lower voltage, so motors run a little slower. Remove AA batteries if the brick will sit unused for weeks.</p>
+<h3 id="buttons">Buttons</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Button</th>
+<th>Position</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Centre (dark square)</td>
+<td>Middle</td>
+<td>Switch on; confirm (OK); start a program</td>
+</tr>
+<tr>
+<td>Up / Down / Left / Right</td>
+<td>Around the centre</td>
+<td>Move through menus</td>
+</tr>
+<tr>
+<td>Back</td>
+<td>Small grey button at the top left, under the screen</td>
+<td>Go back; stop a running program; switch off</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Switch on:</strong> press the centre button. Start-up takes about 30 seconds.</li>
+<li><strong>Switch off:</strong> from the main screen press <strong>Back</strong>, select <strong>✓</strong> and press the centre button.</li>
+<li><strong>Stop a program:</strong> press <strong>Back</strong>.</li>
+</ul>
+<h3 id="status-light">Status light</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Colour</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Green, steady</td>
+<td>Ready</td>
+</tr>
+<tr>
+<td>Green, pulsing</td>
+<td>A program is running</td>
+</tr>
+<tr>
+<td>Orange, steady</td>
+<td>Ready, but attention needed (for example, low battery)</td>
+</tr>
+<tr>
+<td>Orange, pulsing</td>
+<td>Program running, attention needed</td>
+</tr>
+<tr>
+<td>Red, steady</td>
+<td>Starting, updating or shutting down</td>
+</tr>
+<tr>
+<td>Red, pulsing</td>
+<td>Busy</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="main-menu-tabs">Main menu tabs</h3>
+<p>The four tabs at the top of the screen are:</p>
+<ol>
+<li><strong>Run Recent</strong> – programs started recently</li>
+<li><strong>File Navigation</strong> – all programs and files on the brick</li>
+<li><strong>Brick Apps</strong> – built-in tools: <em>Port View</em>, <em>Motor Control</em>, <em>IR Control</em>, <em>Brick Program</em>, <em>Brick Datalog</em></li>
+<li><strong>Settings</strong> – volume, sleep timer, Bluetooth, Wi-Fi, and <strong>Brick Info</strong> (firmware version and free memory)</li>
+</ol>
+<hr />
+<h2 id="3-connecting-motors-and-sensors">3. Connecting motors and sensors</h2>
+<ul>
+<li><strong>Motors go into A, B, C, D.</strong> <strong>Sensors go into 1, 2, 3, 4.</strong></li>
+<li>The plugs have an off-centre clip and fit only one way. Push until you hear a click; press the clip to remove.</li>
+<li>Old NXT cables and new EV3 cables are interchangeable.</li>
+</ul>
+<p>A port layout that works for most robots, and that this guide and the <a href="index.html#projects">examples</a> use:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Port</th>
+<th>Device</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B</td>
+<td>Left drive motor</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Right drive motor</td>
+</tr>
+<tr>
+<td>A</td>
+<td>Extra motor (arm, gripper)</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Extra motor</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Light sensor</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Ultrasonic sensor</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Touch sensor</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Sound sensor</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="4-nxt-servo-motors-4">4. NXT servo motors (×4)</h2>
+<p><img alt="NXT motor" src="../assets/img/nxt-motor.png" /></p>
+<h3 id="how-it-works">How it works</h3>
+<p>Inside the white case there is a small electric motor and a chain of gears that make the orange hub turn slower and with more force. The motor also contains a <strong>rotation sensor</strong>: a disc with slots and a light beam that counts how far the hub has turned, with a precision of <strong>1 degree</strong>. This allows the brick to say "turn exactly 360 degrees" or "turn exactly 2.5 rotations" and to keep two wheels at the same speed so the robot drives straight.</p>
+<ul>
+<li>Top speed: about 160–170 rotations per minute with fresh batteries</li>
+<li>The orange hub has a cross-axle hole in the middle and four pin holes around it</li>
+<li>The holes on the body are for attaching the motor to the robot frame</li>
+</ul>
+<h3 id="how-to-use-it">How to use it</h3>
+<ul>
+<li>On the EV3 the NXT motor behaves like the <strong>EV3 Large Motor</strong>. In every program, choose "large motor".</li>
+<li>You can control it by <strong>power or speed</strong> (for example 50 %), by <strong>time</strong> (2 seconds), by <strong>degrees</strong> (90°) or by <strong>rotations</strong> (3 rotations).</li>
+<li>At the end of a movement choose <strong>brake</strong> (stops immediately and holds position) or <strong>coast</strong> (rolls freely to a stop).</li>
+<li>For a vehicle, use two motors (B and C) and the "tank" or "steering" blocks, which control both together.</li>
+</ul>
+<h3 id="tips">Tips</h3>
+<ul>
+<li>Avoid stalling a motor for long (for example a robot pushing against a wall at full power). It wastes battery and heats the motor.</li>
+<li>If the robot drives in a circle when it should go straight, check that both motors are mounted the same way. If one is mirrored, invert its direction in the program.</li>
+</ul>
+<hr />
+<h2 id="5-touch-sensor">5. Touch sensor</h2>
+<p><img alt="Touch sensor" src="../assets/img/nxt-touch.png" /></p>
+<h3 id="how-it-works_1">How it works</h3>
+<p>The orange cross is the end of a spring-loaded plunger. When pushed in, it closes an electrical switch inside the sensor. The brick reads two states:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>State</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Released</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Pressed</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<p>Programs can also detect a <strong>bump</strong>: pressed and released again quickly, like a click.</p>
+<h3 id="how-to-use-it_1">How to use it</h3>
+<ul>
+<li>As a <strong>start button</strong>: the program waits until the sensor is pressed.</li>
+<li>As a <strong>bumper</strong>: mount it at the front of the robot with a beam or axle in the cross-hole so that hitting a wall presses it. When pressed, the robot reverses and turns.</li>
+<li>As a <strong>limit switch</strong>: an arm stops moving when it touches the sensor.</li>
+</ul>
+<p>A beam or axle in the orange cross makes the sensitive area larger.</p>
+<hr />
+<h2 id="6-light-sensor">6. Light sensor</h2>
+<p><img alt="Light sensor" src="../assets/img/nxt-light.png" /></p>
+<h3 id="how-it-works_2">How it works</h3>
+<p>The front has two lenses:</p>
+<ul>
+<li>a <strong>red LED</strong> that lights up the surface in front of the sensor;</li>
+<li>a <strong>light detector</strong> (phototransistor) that measures how much light comes back.</li>
+</ul>
+<p>A white surface reflects a lot of light; a black surface reflects little. The brick converts the measurement to a number from <strong>0 (dark) to 100 (bright)</strong>.</p>
+<h3 id="two-modes">Two modes</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>LED</th>
+<th>What it measures</th>
+<th>Typical use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reflected light</td>
+<td>On</td>
+<td>Light bounced back from a surface</td>
+<td>Following a black line; stopping at the edge of a table</td>
+</tr>
+<tr>
+<td>Ambient light</td>
+<td>Off</td>
+<td>Light in the room</td>
+<td>Robot that reacts when the lights are switched off, or moves towards a torch</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="how-to-use-it_2">How to use it</h3>
+<ul>
+<li>Point it <strong>downwards, about 0.5–1 cm above the surface</strong>, for line following.</li>
+<li>The numbers depend on the surface and on room light. Before using it, <strong>measure</strong> (see Port View, section 9) the value on black and on white. The threshold to use in programs is halfway between the two. Example: black = 30, white = 60 → threshold = 45.</li>
+<li>It sees only how bright something is: a red and a green sheet can give similar numbers.</li>
+</ul>
+<hr />
+<h2 id="7-sound-sensor">7. Sound sensor</h2>
+<p><img alt="Sound sensor" src="../assets/img/nxt-sound.png" /></p>
+<h3 id="how-it-works_3">How it works</h3>
+<p>Behind the orange foam there is a <strong>microphone</strong>. The sensor measures <strong>how loud</strong> the sound is, from <strong>0 (silence) to 100 (very loud, about 90 decibels)</strong>. It does not record sounds and cannot recognise words: it measures volume only.</p>
+<h3 id="two-modes_1">Two modes</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>What it measures</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dB</td>
+<td>All sounds, including those people barely hear</td>
+</tr>
+<tr>
+<td>dBA</td>
+<td>Sounds weighted the way the human ear hears them (recommended for voices and claps)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Approximate values:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Quiet room</td>
+<td>4–5</td>
+</tr>
+<tr>
+<td>Someone talking at a distance</td>
+<td>5–10</td>
+</tr>
+<tr>
+<td>Normal conversation close to the sensor</td>
+<td>10–30</td>
+</tr>
+<tr>
+<td>Shouting, clapping, loud music</td>
+<td>30–100</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="how-to-use-it_3">How to use it</h3>
+<ul>
+<li><strong>Clap to start:</strong> the program waits until the value goes above about 40–50.</li>
+<li><strong>Noise meter:</strong> show the value on the screen or as a bar.</li>
+<li>Motor noise is picked up too. Place the sensor away from the motors, or ignore the readings while the robot moves.</li>
+</ul>
+<hr />
+<h2 id="8-ultrasonic-sensor-distance">8. Ultrasonic sensor (distance)</h2>
+<p><img alt="Ultrasonic sensor" src="../assets/img/nxt-ultrasonic.png" /></p>
+<h3 id="how-it-works_4">How it works</h3>
+<p>The two "eyes" are a loudspeaker and a microphone for <strong>ultrasound</strong> (40 kHz, too high for people to hear). One eye sends a short sound pulse; the other listens for the echo. The longer the echo takes to come back, the further away the object is. Bats and parking sensors use the same principle.</p>
+<ul>
+<li>Range: <strong>0–255 cm</strong>; reliable from about <strong>5 cm to 150 cm</strong></li>
+<li>Precision: about <strong>±3 cm</strong></li>
+<li>When nothing is in range the sensor returns <strong>255 cm</strong></li>
+</ul>
+<h3 id="how-to-use-it_4">How to use it</h3>
+<ul>
+<li>Place it facing forwards at the height of the obstacles you want to detect.</li>
+<li>It works best on <strong>hard, flat surfaces facing the sensor</strong> (walls, boxes). Soft materials (cushions, clothes), thin objects (chair legs) and surfaces at an angle can return wrong or no readings.</li>
+<li>Two ultrasonic sensors pointing at the same area disturb each other.</li>
+<li>Typical use: stop or turn when an obstacle is closer than 20 cm; follow a hand; measure the size of a room.</li>
+</ul>
+<hr />
+<h2 id="9-testing-everything-without-programming">9. Testing everything without programming</h2>
+<p>The brick has built-in tools to check that every part works.</p>
+<h3 id="port-view">Port View</h3>
+<ol>
+<li>Connect the sensors and motors.</li>
+<li>On the brick, go to <strong>Brick Apps → Port View</strong>.</li>
+<li>The screen shows eight small boxes: the top row is ports A–D, the bottom row ports 1–4. Each shows the device detected and its current value.</li>
+<li>Use the arrows to select a port. Press the centre button to change the mode (for example, reflected or ambient light).</li>
+</ol>
+<p>Try this:</p>
+<ul>
+<li>Press the touch sensor: 0 → 1.</li>
+<li>Move the light sensor from a white sheet to a black line: the number changes.</li>
+<li>Clap near the sound sensor: the number jumps up.</li>
+<li>Move your hand in front of the ultrasonic sensor: the distance changes.</li>
+<li>Turn a motor hub by hand: the degree count changes.</li>
+</ul>
+<p>This is also how to find the black/white values for the light sensor and the threshold for the sound sensor.</p>
+<h3 id="motor-control">Motor Control</h3>
+<p><strong>Brick Apps → Motor Control</strong> makes motors turn with the arrow buttons, without a program. Use it to check that every motor works and turns in the expected direction.</p>
+<hr />
+<h2 id="10-programming-the-robot">10. Programming the robot</h2>
+<p>LEGO no longer maintains its EV3 programming apps. Two free tools are recommended:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th><strong>BrickCode</strong> (MakeCode)</th>
+<th><strong>Pybricks EV3 MicroPython</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Style</td>
+<td>Coloured blocks, or JavaScript</td>
+<td>Python text code</td>
+</tr>
+<tr>
+<td>Suited to</td>
+<td>Beginners, ages 8 and up</td>
+<td>Older children and adults who want to learn Python</td>
+</tr>
+<tr>
+<td>Runs on</td>
+<td>Web browser at <a href="https://brickcode.org">brickcode.org</a></td>
+<td>Visual Studio Code on the computer + microSD card in the brick</td>
+</tr>
+<tr>
+<td>Simulator</td>
+<td>Yes, on screen</td>
+<td>No</td>
+</tr>
+<tr>
+<td>NXT motors</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>NXT touch</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>NXT light</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>NXT sound</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>NXT ultrasonic</td>
+<td>✅ with the <em>mindstorms-vicky</em> extension (see 10.1)</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Languages</td>
+<td>Interface and blocks in many languages, including Chinese and Italian</td>
+<td>English commands</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Suggested path:</strong> start with BrickCode, which covers every device in this kit. Move to Pybricks later to learn Python.</p>
+<h3 id="101-brickcode-blocks-in-the-browser">10.1 BrickCode (blocks in the browser)</h3>
+<p>BrickCode is the community-maintained version of Microsoft MakeCode for EV3.</p>
+<p><strong>Requirement:</strong> brick firmware <strong>1.10E</strong> or newer. Check it under <strong>Settings → Brick Info</strong>. If it is older, update it with LEGO's EV3 firmware updater (EV3 Device Manager or the EV3 Lab app, if available).</p>
+<ol>
+<li>Open <a href="https://brickcode.org">brickcode.org</a> in Edge or Chrome and click <strong>New Project</strong>. To change the language, use <strong>gear icon → Language</strong> (for example 简体中文 or Italiano).</li>
+<li>Add the extension for this kit, once per project:
+   - <strong>gear icon → Extensions</strong>;
+   - paste <code>https://github.com/faustinopalma/mindstorms-vicky</code> in the search box and press Enter;
+   - click the <strong>nxt-ultrasonic</strong> card.</li>
+</ol>
+<p>The extension adds the NXT ultrasonic sensor blocks and also loads the NXT touch, light and sound sensor blocks. They all appear under <strong>Sensors</strong>, in the <strong>NXT</strong> group.
+3. Build the program by dragging blocks. The simulator on the left shows what will happen; drag the slider under a sensor to change its value.
+4. Click <strong>Download</strong> and save the <code>.uf2</code> file.
+5. Connect the brick with the mini-USB cable. It appears on the computer as a drive called <strong>EV3</strong>. Copy the <code>.uf2</code> file onto it. The drive disappears for a moment and <strong>the program starts by itself</strong> when the copy is complete.
+6. To run the program again later: on the brick open <strong>File Navigation → BrkProg_SAVE</strong>, select the program and press the centre button. Press <strong>Back</strong> to stop it.</p>
+<p>Useful blocks:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Block</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Brick</td>
+<td><code>pause until button enter pressed</code></td>
+<td>Wait for the centre button</td>
+</tr>
+<tr>
+<td>Brick</td>
+<td><code>show string</code> / <code>show value</code></td>
+<td>Write on the screen (use English text: the brick screen shows Latin letters only)</td>
+</tr>
+<tr>
+<td>Brick</td>
+<td><code>show large string</code> / <code>show large value</code></td>
+<td>Write in large letters: 6 lines of 14 characters, readable from a distance (from this kit's extension)</td>
+</tr>
+<tr>
+<td>Motors</td>
+<td><code>run large motor A at 50 %</code></td>
+<td>Start a motor</td>
+</tr>
+<tr>
+<td>Motors</td>
+<td><code>tank motors large motors B+C 50 % 50 %</code></td>
+<td>Drive with two motors</td>
+</tr>
+<tr>
+<td>Motors</td>
+<td><code>stop all motors</code></td>
+<td>Stop everything</td>
+</tr>
+<tr>
+<td>Sensors</td>
+<td><code>pause until nxt touch sensor 3 pressed</code></td>
+<td>Wait for the touch sensor</td>
+</tr>
+<tr>
+<td>Sensors</td>
+<td><code>nxt light sensor 1 reflected light</code></td>
+<td>Read the light value (0–100)</td>
+</tr>
+<tr>
+<td>Sensors</td>
+<td><code>nxt sound sensor 4 sound level dBA</code></td>
+<td>Read the sound level (0–100)</td>
+</tr>
+<tr>
+<td>Sensors</td>
+<td><code>nxt ultrasonic 2 distance</code></td>
+<td>Read the distance in cm (0–255)</td>
+</tr>
+<tr>
+<td>Sensors</td>
+<td><code>on nxt ultrasonic 2 object near</code></td>
+<td>Run blocks when something comes closer than the threshold</td>
+</tr>
+<tr>
+<td>Sensors</td>
+<td><code>set nxt ultrasonic 2 object near to 20</code></td>
+<td>Change the threshold (cm)</td>
+</tr>
+<tr>
+<td>Music</td>
+<td><code>play tone</code> / <code>play sound effect</code></td>
+<td>Make sounds</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Ready-made examples.</strong> The <a href="index.html#projects">examples</a> folder has seventeen complete programs, from a motor check and a line follower to a sumo robot and a radar, with comments in English, Chinese and Italian. To use one: create a project, add the extension (step 2), switch to <strong>JavaScript</strong> at the top, replace the code with the example's code, then switch back to <strong>Blocks</strong>.</p>
+<h3 id="102-pybricks-ev3-micropython-python">10.2 Pybricks EV3 MicroPython (Python)</h3>
+<p>This is the Python system officially released by LEGO Education for EV3 and developed by the Pybricks team. It runs from a microSD card, so the brick's original software is left unchanged: remove the card and the brick starts as before.</p>
+<p><strong>What you need:</strong> a microSD card of 4–32 GB (microSDHC), a card reader, the mini-USB cable, a Windows or Mac computer.</p>
+<p><strong>Setup (once):</strong></p>
+<ol>
+<li>Install <a href="https://code.visualstudio.com/Download">Visual Studio Code</a>.</li>
+<li>In VS Code open <strong>Extensions</strong> and install <strong>LEGO® MINDSTORMS® EV3 MicroPython</strong>.</li>
+<li>Download the <strong>EV3 MicroPython microSD card image</strong> from <a href="https://education.lego.com/en-us/support/mindstorms-ev3/python-for-ev3">LEGO Education</a>.</li>
+<li>Write the image to the microSD card with <a href="https://etcher.balena.io/">balenaEtcher</a> (this erases the card).</li>
+<li>Insert the card into the brick (with the brick switched off) and switch on. The first start takes 1–2 minutes; the screen shows a different menu (ev3dev).</li>
+</ol>
+<p><strong>Writing and running a program:</strong></p>
+<ol>
+<li>In VS Code click the EV3 icon on the left bar → <strong>Create a new project</strong>. A <code>main.py</code> file appears.</li>
+<li>Connect the brick with the USB cable. In the <strong>EV3DEV DEVICE BROWSER</strong> panel at the bottom left, click <strong>Click here to connect to a device</strong> and choose the brick.</li>
+<li>Write the program and press <strong>F5</strong>: VS Code copies it to the brick and starts it.</li>
+</ol>
+<p>Full documentation: <a href="https://pybricks.com/ev3-micropython/">pybricks.com/ev3-micropython</a>.</p>
+<p>Template with all the devices in this set:</p>
+<pre><code class="language-python">#!/usr/bin/env pybricks-micropython
+from pybricks.hubs import EV3Brick
+from pybricks.ev3devices import Motor
+from pybricks.nxtdevices import TouchSensor, LightSensor, SoundSensor, UltrasonicSensor
+from pybricks.parameters import Port, Stop, Color
+from pybricks.robotics import DriveBase
+from pybricks.tools import wait
+
+ev3 = EV3Brick()
+
+# NXT motors are used as EV3 Large Motors
+left_motor = Motor(Port.B)
+right_motor = Motor(Port.C)
+arm_motor = Motor(Port.A)
+
+touch = TouchSensor(Port.S3)
+sound = SoundSensor(Port.S4)
+light = LightSensor(Port.S1)
+distance = UltrasonicSensor(Port.S2)
+
+# Measure your wheels and the distance between them (in mm) and update these numbers
+robot = DriveBase(left_motor, right_motor, wheel_diameter=56, axle_track=115)
+
+ev3.screen.print(&quot;Ready&quot;)
+ev3.speaker.beep()
+</code></pre>
+<p>Main commands:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>robot.straight(300)</code></td>
+<td>Drive forward 300 mm (negative = backward)</td>
+</tr>
+<tr>
+<td><code>robot.turn(90)</code></td>
+<td>Turn on the spot by 90 degrees</td>
+</tr>
+<tr>
+<td><code>robot.drive(150, 0)</code></td>
+<td>Keep driving at 150 mm/s (second number = turning speed)</td>
+</tr>
+<tr>
+<td><code>robot.stop()</code></td>
+<td>Stop</td>
+</tr>
+<tr>
+<td><code>arm_motor.run_angle(200, 90)</code></td>
+<td>Turn the arm 90° at 200 degrees per second</td>
+</tr>
+<tr>
+<td><code>touch.pressed()</code></td>
+<td><code>True</code> if the button is pressed</td>
+</tr>
+<tr>
+<td><code>light.reflection()</code></td>
+<td>Reflected light 0–100</td>
+</tr>
+<tr>
+<td><code>light.ambient()</code></td>
+<td>Room light 0–100</td>
+</tr>
+<tr>
+<td><code>sound.intensity()</code></td>
+<td>Loudness 0–100</td>
+</tr>
+<tr>
+<td><code>distance.distance()</code></td>
+<td>Distance in <strong>millimetres</strong></td>
+</tr>
+<tr>
+<td><code>ev3.screen.print(...)</code></td>
+<td>Write on the screen</td>
+</tr>
+<tr>
+<td><code>ev3.speaker.say("hello")</code></td>
+<td>Speak a word</td>
+</tr>
+<tr>
+<td><code>wait(1000)</code></td>
+<td>Wait 1 second</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="11-first-projects">11. First projects</h2>
+<p>All projects assume the port layout in <a href="#3-connecting-motors-and-sensors">section 3</a> and a simple two-wheeled vehicle (motors on B and C). The LEGO building instructions for the "Robot Educator" base, or any vehicle with two driven wheels and a caster or skid at the back, are suitable.</p>
+<p>The <a href="index.html#projects">examples</a> folder contains BrickCode programs for the same ideas (clap start, line follower, obstacle avoider, bumper), ready to paste. Examples 08–17 are further projects: theremin, reaction game, clap-o-meter, remote control car, secret treasure box, robot pet, radar, sumo, drawing robot and sorting machine; see the <a href="index.html#projects">list of examples</a>.</p>
+<h3 id="project-1--start-with-a-button-touch-brickcode">Project 1 – Start with a button (touch, BrickCode)</h3>
+<p>The robot waits for the touch sensor, drives forward for 2 seconds and plays a sound.</p>
+<p>Blocks:</p>
+<pre><code>on start
+    show string &quot;Press the button&quot; at line 1
+    pause until nxt touch sensor 3 pressed
+    tank motors large motors B+C 50 % 50 %
+    pause 2000 ms
+    stop all motors
+    play sound effect expressions fanfare until done
+</code></pre>
+<h3 id="project-2--clap-to-go-clap-to-stop-sound-brickcode">Project 2 – Clap to go, clap to stop (sound, BrickCode)</h3>
+<pre><code>forever
+    if (nxt sound sensor 4 sound level dB) &gt; 60 then
+        set running to (not running)
+        if running then
+            tank motors large motors B+C 50 % 50 %
+        else
+            stop large motors B+C
+        pause 500 ms
+    pause 10 ms
+</code></pre>
+<p>The 500 ms pause prevents the same clap from being counted twice. Full program: <a href="projects/05-clap-start.html">05-clap-start.ts</a>.</p>
+<h3 id="project-3--follow-a-black-line-light-python">Project 3 – Follow a black line (light, Python)</h3>
+<p>Use black electrical tape on a light floor or a white sheet. Measure black and white with Port View first.</p>
+<pre><code class="language-python">BLACK = 30   # value measured on the line
+WHITE = 60   # value measured on the floor
+threshold = (BLACK + WHITE) / 2
+GAIN = 1.5   # how strongly the robot steers
+
+while True:
+    error = light.reflection() - threshold
+    robot.drive(100, GAIN * error)
+    wait(10)
+</code></pre>
+<p>The robot follows the edge of the line, steering one way on black and the other on white. If it leaves the line, lower the speed (100) or change <code>GAIN</code>. If it turns the wrong way, change <code>GAIN</code> to a negative number.</p>
+<h3 id="project-4--avoid-obstacles-ultrasonic-python">Project 4 – Avoid obstacles (ultrasonic, Python)</h3>
+<pre><code class="language-python">while True:
+    if distance.distance() &lt; 200:      # closer than 20 cm
+        robot.stop()
+        ev3.speaker.beep()
+        robot.straight(-100)            # back up 10 cm
+        robot.turn(90)                  # turn right
+    else:
+        robot.drive(150, 0)
+    wait(20)
+</code></pre>
+<h3 id="project-5--bumper-car-touch--ultrasonic-python">Project 5 – Bumper car (touch + ultrasonic, Python)</h3>
+<p>Mount the touch sensor at the front as a bumper. The robot drives until it either sees an obstacle or bumps into one.</p>
+<pre><code class="language-python">while True:
+    if touch.pressed() or distance.distance() &lt; 150:
+        robot.straight(-150)
+        robot.turn(120)
+    else:
+        robot.drive(150, 0)
+    wait(10)
+</code></pre>
+<h3 id="more-ideas">More ideas</h3>
+<ul>
+<li><strong>Night light:</strong> the arm motor raises a flag when the room goes dark (<code>light.ambient()</code>).</li>
+<li><strong>Measuring tape:</strong> show the ultrasonic distance on the screen in centimetres.</li>
+<li><strong>Table guard:</strong> light sensor pointing down; the robot stops at the edge of the table (value drops sharply). Test it on the floor first.</li>
+<li><strong>Robot arm:</strong> motors A and D move an arm and gripper; the touch sensor stops the arm at its starting position.</li>
+</ul>
+<hr />
+<h2 id="12-troubleshooting-and-care">12. Troubleshooting and care</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Problem</th>
+<th>What to check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The brick does not switch on</td>
+<td>Batteries flat or inserted the wrong way; try fresh batteries</td>
+</tr>
+<tr>
+<td>A sensor shows nothing in Port View</td>
+<td>Plug pushed in fully? Sensor in ports 1–4? Try another cable</td>
+</tr>
+<tr>
+<td>A motor does not turn</td>
+<td>Motor in ports A–D? Try it in Motor Control; check gears are not jammed</td>
+</tr>
+<tr>
+<td>The robot turns when it should go straight</td>
+<td>One motor mounted the other way; wheels of different size; tyres slipping</td>
+</tr>
+<tr>
+<td>The ultrasonic sensor always shows 255 cm</td>
+<td>Nothing within range, or the object is soft or at an angle</td>
+</tr>
+<tr>
+<td>Light sensor values change from day to day</td>
+<td>Room light changes: measure black and white again</td>
+</tr>
+<tr>
+<td>BrickCode cannot download</td>
+<td>Firmware older than 1.10E (update it with <a href="https://github.com/faustinopalma/mindstorms-vicky/blob/main/tools/Update-EV3-Firmware.ps1">Update-EV3-Firmware.ps1</a> or EV3 Lab); use the USB cable</td>
+</tr>
+<tr>
+<td>BrickCode: no NXT blocks under Sensors</td>
+<td>Add the extension again (section 10.1, step 2); each project needs it</td>
+</tr>
+<tr>
+<td>BrickCode: the program does not start</td>
+<td>It starts by itself after the copy; to restart it use <strong>File Navigation → BrkProg_SAVE</strong></td>
+</tr>
+<tr>
+<td>Pybricks: VS Code cannot find the brick</td>
+<td>Brick started from the microSD card? USB cable connected? Wait until start-up has finished</td>
+</tr>
+<tr>
+<td>The brick is frozen</td>
+<td>Hold <strong>Back</strong>, then also hold <strong>Centre + Left</strong>; when the screen goes blank release <strong>Back</strong>; release <strong>Centre + Left</strong> when "Starting" appears</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Care:</strong></p>
+<ul>
+<li>Pull plugs out by pressing the clip, never by the cable.</li>
+<li>Keep the sensors' lenses and the ultrasonic "eyes" clean and free of scratches.</li>
+<li>Keep the foam of the sound sensor dry.</li>
+<li>Remove AA batteries for long storage; they can leak and damage the contacts.</li>
+</ul>
+<hr />
+<h3 id="sources">Sources</h3>
+<ul>
+<li>Pybricks EV3 MicroPython documentation, NXT devices: <a href="https://pybricks.com/ev3-micropython/nxtdevices.html">https://pybricks.com/ev3-micropython/nxtdevices.html</a></li>
+<li>Pybricks EV3 MicroPython installation: <a href="https://pybricks.com/ev3-micropython/startinstall.html">https://pybricks.com/ev3-micropython/startinstall.html</a></li>
+<li>BrickCode (pxt-ev3) v1.6.0 release notes, NXT sensor support: <a href="https://forum.makecode.com/t/brickcode-pxt-ev3-v1-6-0-released/46912">https://forum.makecode.com/t/brickcode-pxt-ev3-v1-6-0-released/46912</a></li>
+<li>BrickCode source code: <a href="https://github.com/THEb0nny/pxt-ev3">https://github.com/THEb0nny/pxt-ev3</a></li>
+<li>Kit project with the NXT ultrasonic extension and examples: <a href="https://github.com/faustinopalma/mindstorms-vicky">https://github.com/faustinopalma/mindstorms-vicky</a></li>
+</ul>
+<p>Images: device renders from the Pybricks documentation (<a href="https://github.com/pybricks/pybricks-api">https://github.com/pybricks/pybricks-api</a>), MIT licence, © The Pybricks Authors. LEGO® and MINDSTORMS® are trademarks of the LEGO Group.</p></article>
+</main>
+<footer class="bottom">
+  <div class="wrap">
+    <p>LEGO® and MINDSTORMS® are trademarks of the LEGO Group, which is not associated with this project. Device images from the Pybricks documentation (MIT licence).</p>
+    <p><a href="https://github.com/faustinopalma/mindstorms-vicky">github.com/faustinopalma/mindstorms-vicky</a></p>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

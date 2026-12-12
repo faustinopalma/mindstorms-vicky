@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guida – Il kit robot di Vicky</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/img/ev3-brick.png">
+</head>
+<body class="lang-it">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="index.html"><img src="../assets/img/ev3-brick.png" alt=""><span>Il kit robot di Vicky</span></a>
+    <nav class="menu">
+      <a href="index.html">Home</a>
+      <a class="active" href="guide.html">Guida</a>
+      <a href="index.html#projects">Progetti</a>
+      <a href="index.html#print">Da stampare</a>
+    </nav>
+    <nav class="langs"><a href="../guide.html" lang="zh-CN">中文</a><a href="../en/guide.html" lang="en">English</a><a class="current" href="guide.html" lang="it">Italiano</a></nav>
+  </div>
+</header>
+<main>
+<article class="wrap guide"><h1 id="lego-mindstorms-ev3-con-motori-e-sensori-nxt--guida-alluso">LEGO MINDSTORMS EV3 con motori e sensori NXT – Guida all'uso</h1>
+<p><img alt="Il mattoncino EV3, un motore NXT e i quattro sensori NXT" src="../assets/img/kit-overview.png" /></p>
+<p>In questa guida trovi i componenti del kit: un <strong>mattoncino EV3</strong> (il computer del robot) e sei dispositivi <strong>NXT</strong>, la generazione MINDSTORMS precedente. Per ciascuno vediamo come funziona, come si collega, come provarlo senza programmare e come usarlo nei programmi.</p>
+<h2 id="indice">Indice</h2>
+<ol>
+<li><a href="#1-cosa-cè-nel-set">Cosa c'è nel set</a></li>
+<li><a href="#2-il-mattoncino-ev3">Il mattoncino EV3</a></li>
+<li><a href="#3-collegare-motori-e-sensori">Collegare motori e sensori</a></li>
+<li><a href="#4-i-servomotori-nxt-4">I servomotori NXT (×4)</a></li>
+<li><a href="#5-sensore-di-contatto">Sensore di contatto</a></li>
+<li><a href="#6-sensore-di-luce">Sensore di luce</a></li>
+<li><a href="#7-sensore-di-suono">Sensore di suono</a></li>
+<li><a href="#8-sensore-a-ultrasuoni-distanza">Sensore a ultrasuoni (distanza)</a></li>
+<li><a href="#9-provare-tutto-senza-programmare">Provare tutto senza programmare</a></li>
+<li><a href="#10-programmare-il-robot">Programmare il robot</a></li>
+<li><a href="#11-primi-progetti">Primi progetti</a></li>
+<li><a href="#12-problemi-comuni-e-manutenzione">Problemi comuni e manutenzione</a></li>
+</ol>
+<hr />
+<h2 id="1-cosa-cè-nel-set">1. Cosa c'è nel set</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Immagine</th>
+<th>Dispositivo</th>
+<th>Codice LEGO</th>
+<th>A cosa serve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="" src="../assets/img/ev3-brick.png" /></td>
+<td>Mattoncino intelligente EV3</td>
+<td>45500</td>
+<td>Il computer del robot: esegue i programmi, legge i sensori, comanda i motori</td>
+</tr>
+<tr>
+<td><img alt="" src="../assets/img/nxt-motor.png" /></td>
+<td>Servomotore interattivo NXT (×4)</td>
+<td>9842</td>
+<td>Fa girare ruote, bracci e pinze e misura di quanto ha girato</td>
+</tr>
+<tr>
+<td><img alt="" src="../assets/img/nxt-touch.png" /></td>
+<td>Sensore di contatto NXT</td>
+<td>9843</td>
+<td>Un pulsante: premuto o rilasciato</td>
+</tr>
+<tr>
+<td><img alt="" src="../assets/img/nxt-light.png" /></td>
+<td>Sensore di luce NXT</td>
+<td>9844</td>
+<td>Misura la luminosità (superficie chiara o scura, luce della stanza)</td>
+</tr>
+<tr>
+<td><img alt="" src="../assets/img/nxt-sound.png" /></td>
+<td>Sensore di suono NXT</td>
+<td>9845</td>
+<td>Misura quanto è forte il rumore intorno</td>
+</tr>
+<tr>
+<td><img alt="" src="../assets/img/nxt-ultrasonic.png" /></td>
+<td>Sensore a ultrasuoni NXT</td>
+<td>9846</td>
+<td>Misura la distanza da un oggetto, come fanno i pipistrelli</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>NXT ed EV3 insieme.</strong> Tutti i motori NXT e questi quattro sensori NXT funzionano sul mattoncino EV3 con gli stessi cavi, e il mattoncino li riconosce da solo.</p>
+<hr />
+<h2 id="2-il-mattoncino-ev3">2. Il mattoncino EV3</h2>
+<p><img alt="Mattoncino EV3" src="../assets/img/ev3-brick.png" /></p>
+<h3 id="cosa-cè-dentro">Cosa c'è dentro</h3>
+<ul>
+<li>Un piccolo computer (processore ARM9 a 300 MHz con Linux), 64 MB di memoria e 16 MB di spazio per i file</li>
+<li>Uno schermo in bianco e nero (178 × 128 pixel) e un altoparlante</li>
+<li>Sei pulsanti e una luce di stato dietro i pulsanti</li>
+<li><strong>4 porte di ingresso (1, 2, 3, 4)</strong> sul lato inferiore, per i sensori</li>
+<li><strong>4 porte di uscita (A, B, C, D)</strong> sul lato superiore, per i motori</li>
+<li>Una <strong>porta mini-USB</strong> (lato superiore, scritta PC) per collegarlo al computer</li>
+<li>Una <strong>porta USB</strong> e uno <strong>slot per scheda microSD</strong> sul fianco</li>
+<li>Bluetooth integrato; Wi-Fi con una chiavetta USB opzionale</li>
+</ul>
+<h3 id="alimentazione">Alimentazione</h3>
+<p>Il mattoncino funziona con <strong>6 pile AA</strong> oppure con la <strong>batteria ricaricabile EV3</strong> (45501). Vanno bene anche le stilo ricaricabili (NiMH), ma hanno una tensione più bassa e i motori girano un po' più lenti. Se il mattoncino resta fermo per settimane, togli le pile.</p>
+<h3 id="pulsanti">Pulsanti</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Pulsante</th>
+<th>Dove si trova</th>
+<th>A cosa serve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Centrale (quadrato scuro)</td>
+<td>Al centro</td>
+<td>Accendere; confermare (OK); avviare un programma</td>
+</tr>
+<tr>
+<td>Su / Giù / Sinistra / Destra</td>
+<td>Intorno al centrale</td>
+<td>Muoversi nei menu</td>
+</tr>
+<tr>
+<td>Indietro</td>
+<td>Piccolo tasto grigio in alto a sinistra, sotto lo schermo</td>
+<td>Tornare indietro; fermare un programma; spegnere</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Accendere:</strong> premi il pulsante centrale. L'avvio dura circa 30 secondi.</li>
+<li><strong>Spegnere:</strong> dalla schermata principale premi <strong>Indietro</strong>, scegli <strong>✓</strong> e premi il pulsante centrale.</li>
+<li><strong>Fermare un programma:</strong> premi <strong>Indietro</strong>.</li>
+</ul>
+<h3 id="luce-di-stato">Luce di stato</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Colore</th>
+<th>Significato</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Verde fisso</td>
+<td>Pronto</td>
+</tr>
+<tr>
+<td>Verde pulsante</td>
+<td>Un programma è in esecuzione</td>
+</tr>
+<tr>
+<td>Arancione fisso</td>
+<td>Pronto, ma c'è un avviso (per esempio pile scariche)</td>
+</tr>
+<tr>
+<td>Arancione pulsante</td>
+<td>Programma in esecuzione, con un avviso</td>
+</tr>
+<tr>
+<td>Rosso fisso</td>
+<td>In avvio, in aggiornamento o in spegnimento</td>
+</tr>
+<tr>
+<td>Rosso pulsante</td>
+<td>Occupato</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="le-schede-del-menu-principale">Le schede del menu principale</h3>
+<p>In alto sullo schermo ci sono quattro schede:</p>
+<ol>
+<li><strong>Esecuzioni recenti</strong> – i programmi usati di recente</li>
+<li><strong>Navigazione file</strong> – tutti i programmi e i file nel mattoncino</li>
+<li><strong>App del mattoncino</strong> – strumenti già pronti: <em>Port View</em> (vista porte), <em>Motor Control</em> (controllo motori), <em>IR Control</em>, <em>Brick Program</em>, <em>Brick Datalog</em></li>
+<li><strong>Impostazioni</strong> – volume, spegnimento automatico, Bluetooth, Wi-Fi e <strong>Brick Info</strong> (versione del firmware e memoria libera)</li>
+</ol>
+<p>Sul mattoncino i nomi delle voci compaiono in inglese.</p>
+<hr />
+<h2 id="3-collegare-motori-e-sensori">3. Collegare motori e sensori</h2>
+<ul>
+<li><strong>I motori vanno nelle porte A, B, C, D.</strong> <strong>I sensori vanno nelle porte 1, 2, 3, 4.</strong></li>
+<li>Gli spinotti hanno la linguetta spostata da un lato ed entrano in un solo verso. Spingi fino al clic; per staccarli premi la linguetta.</li>
+<li>I vecchi cavi NXT e i nuovi cavi EV3 sono intercambiabili.</li>
+</ul>
+<p>Uno schema di collegamento adatto alla maggior parte dei robot, usato anche in questa guida e negli <a href="index.html#projects">esempi</a>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Porta</th>
+<th>Dispositivo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B</td>
+<td>Motore ruota sinistra</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Motore ruota destra</td>
+</tr>
+<tr>
+<td>A</td>
+<td>Motore aggiuntivo (braccio, pinza)</td>
+</tr>
+<tr>
+<td>D</td>
+<td>Motore aggiuntivo</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Sensore di luce</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Sensore a ultrasuoni</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Sensore di contatto</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Sensore di suono</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="4-i-servomotori-nxt-4">4. I servomotori NXT (×4)</h2>
+<p><img alt="Motore NXT" src="../assets/img/nxt-motor.png" /></p>
+<h3 id="come-funziona">Come funziona</h3>
+<p>Dentro l'involucro bianco ci sono un piccolo motore elettrico e una serie di ingranaggi che fanno girare il mozzo arancione più lentamente ma con più forza. Il motore contiene anche un <strong>sensore di rotazione</strong>: un dischetto forato attraversato da un raggio di luce, che conta di quanto è girato il mozzo con la precisione di <strong>1 grado</strong>. Grazie a questo il mattoncino può dire "gira esattamente di 360 gradi" o "fai esattamente 2,5 giri", e può tenere due ruote alla stessa velocità perché il robot vada dritto.</p>
+<ul>
+<li>Velocità massima: circa 160–170 giri al minuto con pile cariche</li>
+<li>Il mozzo arancione ha un foro a croce al centro per gli assi e quattro fori per i perni intorno</li>
+<li>I fori sul corpo servono a fissare il motore al telaio del robot</li>
+</ul>
+<h3 id="come-si-usa">Come si usa</h3>
+<ul>
+<li>Sull'EV3 il motore NXT si comporta come il <strong>motore grande EV3</strong> (<em>Large Motor</em>). In tutti i programmi scegli "large motor".</li>
+<li>Puoi comandarlo per <strong>potenza o velocità</strong> (per esempio 50 %), per <strong>tempo</strong> (2 secondi), per <strong>gradi</strong> (90°) o per <strong>giri</strong> (3 rotazioni).</li>
+<li>Alla fine del movimento puoi scegliere <strong>freno</strong> (<em>brake</em>: si ferma subito e tiene la posizione) oppure <strong>folle</strong> (<em>coast</em>: rallenta da solo).</li>
+<li>Per un veicolo usa due motori (B e C) e i blocchi "tank" o "steering", che li comandano insieme.</li>
+</ul>
+<h3 id="consigli">Consigli</h3>
+<ul>
+<li>Evita di tenere un motore bloccato a lungo, per esempio un robot che spinge contro il muro a tutta potenza: consuma le pile e scalda il motore.</li>
+<li>Se il robot gira in tondo invece di andare dritto, controlla che i due motori siano montati nello stesso verso. Se uno è montato a specchio, inverti il suo senso di rotazione nel programma.</li>
+</ul>
+<hr />
+<h2 id="5-sensore-di-contatto">5. Sensore di contatto</h2>
+<p><img alt="Sensore di contatto" src="../assets/img/nxt-touch.png" /></p>
+<h3 id="come-funziona_1">Come funziona</h3>
+<p>La croce arancione è la punta di un pistoncino con una molla. Quando la spingi dentro chiude un interruttore elettrico. Il mattoncino legge due stati:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Stato</th>
+<th>Valore</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rilasciato</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Premuto</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<p>I programmi possono anche riconoscere un <strong>colpetto</strong> (<em>bumped</em>): premuto e subito rilasciato, come un clic.</p>
+<h3 id="come-si-usa_1">Come si usa</h3>
+<ul>
+<li>Come <strong>pulsante di partenza</strong>: il programma aspetta che il sensore venga premuto.</li>
+<li>Come <strong>paraurti</strong>: montalo davanti al robot con una trave o un asse infilati nella croce, così urtando un muro il sensore si preme. A quel punto il robot fa retromarcia e gira.</li>
+<li>Come <strong>finecorsa</strong>: un braccio si ferma quando tocca il sensore.</li>
+</ul>
+<p>Una trave o un asse nella croce arancione allarga la zona sensibile.</p>
+<hr />
+<h2 id="6-sensore-di-luce">6. Sensore di luce</h2>
+<p><img alt="Sensore di luce" src="../assets/img/nxt-light.png" /></p>
+<h3 id="come-funziona_2">Come funziona</h3>
+<p>Sul frontale ci sono due lenti:</p>
+<ul>
+<li>un <strong>LED rosso</strong> che illumina la superficie davanti al sensore;</li>
+<li>un <strong>rilevatore di luce</strong> (fototransistor) che misura quanta luce torna indietro.</li>
+</ul>
+<p>Una superficie bianca riflette molta luce, una nera molto poca. Il mattoncino trasforma la misura in un numero da <strong>0 (buio) a 100 (molto chiaro)</strong>.</p>
+<h3 id="due-modalità">Due modalità</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Modalità</th>
+<th>LED</th>
+<th>Cosa misura</th>
+<th>Uso tipico</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Luce riflessa (<em>reflected</em>)</td>
+<td>Acceso</td>
+<td>La luce rimandata da una superficie</td>
+<td>Seguire una linea nera; fermarsi sul bordo del tavolo</td>
+</tr>
+<tr>
+<td>Luce ambiente (<em>ambient</em>)</td>
+<td>Spento</td>
+<td>La luce della stanza</td>
+<td>Robot che reagisce quando si spegne la luce, o che va verso una torcia</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="come-si-usa_2">Come si usa</h3>
+<ul>
+<li>Per seguire una linea, montalo <strong>rivolto verso il basso, a circa 0,5–1 cm dalla superficie</strong>.</li>
+<li>I numeri cambiano in base alla superficie e alla luce della stanza. Prima di usarlo <strong>misura</strong> (con Port View, sezione 9) il valore sul nero e sul bianco. La soglia da usare nei programmi è a metà strada. Esempio: nero = 30, bianco = 60 → soglia = 45.</li>
+<li>Il sensore vede soltanto quanto è chiara una cosa: un foglio rosso e uno verde possono dare numeri simili.</li>
+</ul>
+<hr />
+<h2 id="7-sensore-di-suono">7. Sensore di suono</h2>
+<p><img alt="Sensore di suono" src="../assets/img/nxt-sound.png" /></p>
+<h3 id="come-funziona_3">Come funziona</h3>
+<p>Dietro la spugnetta arancione c'è un <strong>microfono</strong>. Il sensore misura <strong>quanto è forte</strong> il suono, da <strong>0 (silenzio) a 100 (molto forte, circa 90 decibel)</strong>. Non registra i suoni e non riconosce le parole: misura solo il volume.</p>
+<h3 id="due-modalità_1">Due modalità</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Modalità</th>
+<th>Cosa misura</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dB</td>
+<td>Tutti i suoni, anche quelli che sentiamo appena</td>
+</tr>
+<tr>
+<td>dBA</td>
+<td>I suoni pesati come li sente l'orecchio umano (consigliata per voce e battiti di mani)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Valori indicativi:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Situazione</th>
+<th>Valore</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stanza silenziosa</td>
+<td>4–5</td>
+</tr>
+<tr>
+<td>Qualcuno che parla lontano</td>
+<td>5–10</td>
+</tr>
+<tr>
+<td>Conversazione normale vicino al sensore</td>
+<td>10–30</td>
+</tr>
+<tr>
+<td>Urla, battiti di mani, musica alta</td>
+<td>30–100</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="come-si-usa_3">Come si usa</h3>
+<ul>
+<li><strong>Battimani per partire:</strong> il programma aspetta che il valore superi circa 40–50.</li>
+<li><strong>Misuratore di rumore:</strong> mostra il valore sullo schermo o come una barra.</li>
+<li>Il sensore sente anche il rumore dei motori. Montalo lontano dai motori, oppure ignora le letture mentre il robot si muove.</li>
+</ul>
+<hr />
+<h2 id="8-sensore-a-ultrasuoni-distanza">8. Sensore a ultrasuoni (distanza)</h2>
+<p><img alt="Sensore a ultrasuoni" src="../assets/img/nxt-ultrasonic.png" /></p>
+<h3 id="come-funziona_4">Come funziona</h3>
+<p>I due "occhi" sono un altoparlante e un microfono per gli <strong>ultrasuoni</strong> (40 kHz, troppo acuti per il nostro orecchio). Un occhio emette un breve impulso sonoro, l'altro ascolta l'eco. Più l'eco ci mette a tornare, più l'oggetto è lontano. È lo stesso principio dei pipistrelli e dei sensori di parcheggio delle auto.</p>
+<ul>
+<li>Portata: <strong>0–255 cm</strong>; affidabile da circa <strong>5 cm a 150 cm</strong></li>
+<li>Precisione: circa <strong>±3 cm</strong></li>
+<li>Se non c'è niente a portata, il sensore restituisce <strong>255 cm</strong></li>
+</ul>
+<h3 id="come-si-usa_4">Come si usa</h3>
+<ul>
+<li>Montalo rivolto in avanti, all'altezza degli ostacoli da rilevare.</li>
+<li>Funziona meglio con <strong>superfici dure e piatte, rivolte verso il sensore</strong> (pareti, scatole). Materiali morbidi (cuscini, vestiti), oggetti sottili (gambe delle sedie) e superfici inclinate possono dare letture sbagliate o nessuna lettura.</li>
+<li>Due sensori a ultrasuoni puntati sulla stessa zona si disturbano a vicenda.</li>
+<li>Usi tipici: fermarsi o girare quando un ostacolo è a meno di 20 cm; seguire una mano; misurare una stanza.</li>
+</ul>
+<hr />
+<h2 id="9-provare-tutto-senza-programmare">9. Provare tutto senza programmare</h2>
+<p>Il mattoncino ha degli strumenti già pronti per controllare che ogni pezzo funzioni.</p>
+<h3 id="port-view-vista-porte">Port View (vista porte)</h3>
+<ol>
+<li>Collega sensori e motori.</li>
+<li>Sul mattoncino vai in <strong>Brick Apps → Port View</strong>.</li>
+<li>Lo schermo mostra otto riquadri: la fila in alto sono le porte A–D, quella in basso le porte 1–4. Ognuno indica il dispositivo riconosciuto e il valore attuale.</li>
+<li>Con le frecce scegli una porta; con il pulsante centrale cambi modalità (per esempio luce riflessa o luce ambiente).</li>
+</ol>
+<p>Prova così:</p>
+<ul>
+<li>Premi il sensore di contatto: 0 → 1.</li>
+<li>Sposta il sensore di luce da un foglio bianco a una linea nera: il numero cambia.</li>
+<li>Batti le mani vicino al sensore di suono: il numero sale di colpo.</li>
+<li>Muovi la mano davanti al sensore a ultrasuoni: la distanza cambia.</li>
+<li>Gira a mano il mozzo di un motore: i gradi cambiano.</li>
+</ul>
+<p>È anche il modo per trovare i valori di nero e bianco del sensore di luce e la soglia del sensore di suono.</p>
+<h3 id="motor-control-controllo-motori">Motor Control (controllo motori)</h3>
+<p><strong>Brick Apps → Motor Control</strong> fa girare i motori con le frecce, senza programmi. Serve a verificare che ogni motore funzioni e giri nel verso giusto.</p>
+<hr />
+<h2 id="10-programmare-il-robot">10. Programmare il robot</h2>
+<p>LEGO non aggiorna più le sue app di programmazione per EV3. Ci sono due strumenti gratuiti consigliati:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th><strong>BrickCode</strong> (MakeCode)</th>
+<th><strong>Pybricks EV3 MicroPython</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stile</td>
+<td>Blocchi colorati, oppure JavaScript</td>
+<td>Codice Python scritto</td>
+</tr>
+<tr>
+<td>Adatto a</td>
+<td>Principianti, dagli 8 anni</td>
+<td>Ragazzi più grandi e adulti che vogliono imparare Python</td>
+</tr>
+<tr>
+<td>Dove si usa</td>
+<td>Nel browser, su <a href="https://brickcode.org">brickcode.org</a></td>
+<td>Visual Studio Code sul computer + scheda microSD nel mattoncino</td>
+</tr>
+<tr>
+<td>Simulatore</td>
+<td>Sì, sullo schermo</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Motori NXT</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Contatto NXT</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Luce NXT</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Suono NXT</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Ultrasuoni NXT</td>
+<td>✅ con l'estensione <em>mindstorms-vicky</em> (vedi 10.1)</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>Lingue</td>
+<td>Interfaccia e blocchi in molte lingue, tra cui cinese e italiano</td>
+<td>Comandi in inglese</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Percorso consigliato:</strong> comincia con BrickCode, che gestisce tutti i dispositivi di questo set. Più avanti passa a Pybricks per imparare Python.</p>
+<h3 id="101-brickcode-blocchi-nel-browser">10.1 BrickCode (blocchi nel browser)</h3>
+<p>BrickCode è la versione di Microsoft MakeCode per EV3 mantenuta dalla comunità.</p>
+<p><strong>Requisito:</strong> firmware del mattoncino <strong>1.10E</strong> o più recente. Lo trovi in <strong>Impostazioni → Brick Info</strong>. Se è più vecchio, aggiornalo con lo strumento di aggiornamento firmware di LEGO (EV3 Device Manager o l'app EV3 Lab, se disponibili).</p>
+<ol>
+<li>Apri <a href="https://brickcode.org">brickcode.org</a> in Edge o Chrome e fai clic su <strong>New Project</strong>. Per cambiare lingua usa <strong>icona a ingranaggio → Language</strong> (per esempio Italiano o 简体中文).</li>
+<li>Aggiungi l'estensione di questo set, una volta per ogni progetto:
+   - <strong>icona a ingranaggio → Extensions</strong>;
+   - incolla <code>https://github.com/faustinopalma/mindstorms-vicky</code> nella casella di ricerca e premi Invio;
+   - fai clic sulla scheda <strong>nxt-ultrasonic</strong>.</li>
+</ol>
+<p>L'estensione aggiunge i blocchi del sensore a ultrasuoni NXT e carica anche quelli dei sensori NXT di contatto, luce e suono. Li trovi tutti in <strong>Sensori</strong>, nel gruppo <strong>NXT</strong>.
+3. Costruisci il programma trascinando i blocchi. Il simulatore a sinistra mostra cosa succederà; trascina il cursore sotto un sensore per cambiarne il valore.
+4. Fai clic su <strong>Download</strong> e salva il file <code>.uf2</code>.
+5. Collega il mattoncino con il cavo mini-USB. Sul computer compare un'unità chiamata <strong>EV3</strong>: copia lì il file <code>.uf2</code>. L'unità sparisce per un momento e, finita la copia, <strong>il programma parte da solo</strong>.
+6. Per rilanciarlo in seguito: sul mattoncino apri <strong>Navigazione file → BrkProg_SAVE</strong>, scegli il programma e premi il pulsante centrale. Con <strong>Indietro</strong> lo fermi.</p>
+<p>Blocchi utili (i nomi sono quelli dell'editor in inglese):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Categoria</th>
+<th>Blocco</th>
+<th>A cosa serve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Brick</td>
+<td><code>pause until button enter pressed</code></td>
+<td>Aspettare il pulsante centrale</td>
+</tr>
+<tr>
+<td>Brick</td>
+<td><code>show string</code> / <code>show value</code></td>
+<td>Scrivere sullo schermo (in inglese: lo schermo del mattoncino mostra solo lettere latine)</td>
+</tr>
+<tr>
+<td>Brick</td>
+<td><code>show large string</code> / <code>show large value</code></td>
+<td>Scrivere a caratteri grandi: 6 righe da 14 caratteri, leggibili anche da lontano (dall'estensione di questo set)</td>
+</tr>
+<tr>
+<td>Motors</td>
+<td><code>run large motor A at 50 %</code></td>
+<td>Avviare un motore</td>
+</tr>
+<tr>
+<td>Motors</td>
+<td><code>tank motors large motors B+C 50 % 50 %</code></td>
+<td>Guidare con due motori</td>
+</tr>
+<tr>
+<td>Motors</td>
+<td><code>stop all motors</code></td>
+<td>Fermare tutto</td>
+</tr>
+<tr>
+<td>Sensors</td>
+<td><code>pause until nxt touch sensor 3 pressed</code></td>
+<td>Aspettare il sensore di contatto</td>
+</tr>
+<tr>
+<td>Sensors</td>
+<td><code>nxt light sensor 1 reflected light</code></td>
+<td>Leggere la luce (0–100)</td>
+</tr>
+<tr>
+<td>Sensors</td>
+<td><code>nxt sound sensor 4 sound level dBA</code></td>
+<td>Leggere il volume (0–100)</td>
+</tr>
+<tr>
+<td>Sensors</td>
+<td><code>nxt ultrasonic 2 distance</code></td>
+<td>Leggere la distanza in cm (0–255)</td>
+</tr>
+<tr>
+<td>Sensors</td>
+<td><code>on nxt ultrasonic 2 object near</code></td>
+<td>Eseguire blocchi quando qualcosa si avvicina oltre la soglia</td>
+</tr>
+<tr>
+<td>Sensors</td>
+<td><code>set nxt ultrasonic 2 object near to 20</code></td>
+<td>Cambiare la soglia (cm)</td>
+</tr>
+<tr>
+<td>Music</td>
+<td><code>play tone</code> / <code>play sound effect</code></td>
+<td>Fare suoni</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Esempi pronti.</strong> La cartella <a href="index.html#projects">examples</a> contiene diciassette programmi completi, dalla prova dei motori e dall'inseguitore di linea fino al robot sumo e al radar, commentati in inglese, cinese e italiano. Per usarne uno: crea un progetto, aggiungi l'estensione (passo 2), passa a <strong>JavaScript</strong> in alto, sostituisci il codice con quello dell'esempio e torna a <strong>Blocchi</strong>.</p>
+<h3 id="102-pybricks-ev3-micropython-python">10.2 Pybricks EV3 MicroPython (Python)</h3>
+<p>È il sistema Python per EV3 rilasciato ufficialmente da LEGO Education e sviluppato dal team Pybricks. Si avvia dalla scheda microSD, quindi il software originale del mattoncino resta com'è: togliendo la scheda il mattoncino riparte come prima.</p>
+<p><strong>Cosa serve:</strong> una scheda microSD da 4 a 32 GB (microSDHC), un lettore di schede, il cavo mini-USB, un computer Windows o Mac.</p>
+<p><strong>Preparazione (una volta sola):</strong></p>
+<ol>
+<li>Installa <a href="https://code.visualstudio.com/Download">Visual Studio Code</a>.</li>
+<li>In VS Code apri <strong>Estensioni</strong> e installa <strong>LEGO® MINDSTORMS® EV3 MicroPython</strong>.</li>
+<li>Scarica l'<strong>immagine microSD EV3 MicroPython</strong> dal sito <a href="https://education.lego.com/en-us/support/mindstorms-ev3/python-for-ev3">LEGO Education</a>.</li>
+<li>Scrivi l'immagine sulla scheda microSD con <a href="https://etcher.balena.io/">balenaEtcher</a> (la scheda viene cancellata).</li>
+<li>Inserisci la scheda nel mattoncino spento e accendilo. Il primo avvio dura 1–2 minuti; sullo schermo compare un menu diverso (ev3dev).</li>
+</ol>
+<p><strong>Scrivere ed eseguire un programma:</strong></p>
+<ol>
+<li>In VS Code fai clic sull'icona EV3 nella barra a sinistra → <strong>Create a new project</strong>. Compare un file <code>main.py</code>.</li>
+<li>Collega il mattoncino con il cavo USB. Nel pannello <strong>EV3DEV DEVICE BROWSER</strong> in basso a sinistra fai clic su <strong>Click here to connect to a device</strong> e scegli il mattoncino.</li>
+<li>Scrivi il programma e premi <strong>F5</strong>: VS Code lo copia sul mattoncino e lo avvia.</li>
+</ol>
+<p>Documentazione completa: <a href="https://pybricks.com/ev3-micropython/">pybricks.com/ev3-micropython</a>.</p>
+<p>Modello di partenza con tutti i dispositivi del set:</p>
+<pre><code class="language-python">#!/usr/bin/env pybricks-micropython
+from pybricks.hubs import EV3Brick
+from pybricks.ev3devices import Motor
+from pybricks.nxtdevices import TouchSensor, LightSensor, SoundSensor, UltrasonicSensor
+from pybricks.parameters import Port, Stop, Color
+from pybricks.robotics import DriveBase
+from pybricks.tools import wait
+
+ev3 = EV3Brick()
+
+# I motori NXT si usano come motori grandi EV3
+motore_sinistro = Motor(Port.B)
+motore_destro = Motor(Port.C)
+motore_braccio = Motor(Port.A)
+
+contatto = TouchSensor(Port.S3)
+suono = SoundSensor(Port.S4)
+luce = LightSensor(Port.S1)
+distanza = UltrasonicSensor(Port.S2)
+
+# Misura le ruote e la distanza tra le ruote (in mm) e correggi questi numeri
+robot = DriveBase(motore_sinistro, motore_destro, wheel_diameter=56, axle_track=115)
+
+ev3.screen.print(&quot;Pronto&quot;)
+ev3.speaker.beep()
+</code></pre>
+<p>Comandi principali:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Comando</th>
+<th>Cosa fa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>robot.straight(300)</code></td>
+<td>Avanza di 300 mm (negativo = indietro)</td>
+</tr>
+<tr>
+<td><code>robot.turn(90)</code></td>
+<td>Gira sul posto di 90 gradi</td>
+</tr>
+<tr>
+<td><code>robot.drive(150, 0)</code></td>
+<td>Continua ad andare a 150 mm/s (il secondo numero è la velocità di sterzata)</td>
+</tr>
+<tr>
+<td><code>robot.stop()</code></td>
+<td>Si ferma</td>
+</tr>
+<tr>
+<td><code>motore_braccio.run_angle(200, 90)</code></td>
+<td>Gira il braccio di 90° a 200 gradi al secondo</td>
+</tr>
+<tr>
+<td><code>contatto.pressed()</code></td>
+<td><code>True</code> se il pulsante è premuto</td>
+</tr>
+<tr>
+<td><code>luce.reflection()</code></td>
+<td>Luce riflessa 0–100</td>
+</tr>
+<tr>
+<td><code>luce.ambient()</code></td>
+<td>Luce della stanza 0–100</td>
+</tr>
+<tr>
+<td><code>suono.intensity()</code></td>
+<td>Volume 0–100</td>
+</tr>
+<tr>
+<td><code>distanza.distance()</code></td>
+<td>Distanza in <strong>millimetri</strong></td>
+</tr>
+<tr>
+<td><code>ev3.screen.print(...)</code></td>
+<td>Scrive sullo schermo</td>
+</tr>
+<tr>
+<td><code>ev3.speaker.say("hello")</code></td>
+<td>Pronuncia una parola (con voce inglese)</td>
+</tr>
+<tr>
+<td><code>wait(1000)</code></td>
+<td>Aspetta 1 secondo</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="11-primi-progetti">11. Primi progetti</h2>
+<p>Tutti i progetti usano lo schema di collegamento della <a href="#3-collegare-motori-e-sensori">sezione 3</a> e un semplice veicolo a due ruote motrici (motori su B e C). Vanno bene le istruzioni LEGO del "Robot Educator" o qualunque veicolo con due ruote motrici e un ruotino o un pattino dietro.</p>
+<p>La cartella <a href="index.html#projects">examples</a> contiene i programmi BrickCode per le stesse idee (partenza col battito, inseguitore di linea, evita-ostacoli, paraurti), pronti da incollare. Gli esempi 08–17 sono altri progetti: theremin, gioco dei riflessi, applausometro, auto radiocomandata, scrigno segreto, robot cucciolo, radar, sumo, robot disegnatore e smistatore; l'elenco è nel <a href="index.html#projects">README</a>.</p>
+<h3 id="progetto-1--partenza-con-il-pulsante-contatto-brickcode">Progetto 1 – Partenza con il pulsante (contatto, BrickCode)</h3>
+<p>Il robot aspetta il sensore di contatto, avanza per 2 secondi e suona.</p>
+<p>Blocchi:</p>
+<pre><code>on start
+    show string &quot;Press the button&quot; at line 1
+    pause until nxt touch sensor 3 pressed
+    tank motors large motors B+C 50 % 50 %
+    pause 2000 ms
+    stop all motors
+    play sound effect expressions fanfare until done
+</code></pre>
+<h3 id="progetto-2--un-battito-per-partire-uno-per-fermarsi-suono-brickcode">Progetto 2 – Un battito per partire, uno per fermarsi (suono, BrickCode)</h3>
+<pre><code>forever
+    if (nxt sound sensor 4 sound level dB) &gt; 60 then
+        set running to (not running)
+        if running then
+            tank motors large motors B+C 50 % 50 %
+        else
+            stop large motors B+C
+        pause 500 ms
+    pause 10 ms
+</code></pre>
+<p>La pausa da 500 ms evita che lo stesso battito venga contato due volte. Programma completo: <a href="projects/05-clap-start.html">05-clap-start.ts</a>.</p>
+<h3 id="progetto-3--seguire-una-linea-nera-luce-python">Progetto 3 – Seguire una linea nera (luce, Python)</h3>
+<p>Usa del nastro isolante nero su un pavimento chiaro o su un foglio bianco. Prima misura nero e bianco con Port View.</p>
+<pre><code class="language-python">NERO = 30      # valore misurato sulla linea
+BIANCO = 60    # valore misurato sul pavimento
+soglia = (NERO + BIANCO) / 2
+GUADAGNO = 1.5 # quanto sterza il robot
+
+while True:
+    errore = luce.reflection() - soglia
+    robot.drive(100, GUADAGNO * errore)
+    wait(10)
+</code></pre>
+<p>Il robot segue il bordo della linea, sterzando da una parte sul nero e dall'altra sul bianco. Se perde la linea, abbassa la velocità (100) o cambia <code>GUADAGNO</code>. Se sterza dalla parte sbagliata, rendi <code>GUADAGNO</code> negativo.</p>
+<h3 id="progetto-4--evitare-gli-ostacoli-ultrasuoni-python">Progetto 4 – Evitare gli ostacoli (ultrasuoni, Python)</h3>
+<pre><code class="language-python">while True:
+    if distanza.distance() &lt; 200:      # più vicino di 20 cm
+        robot.stop()
+        ev3.speaker.beep()
+        robot.straight(-100)            # indietro di 10 cm
+        robot.turn(90)                  # gira a destra
+    else:
+        robot.drive(150, 0)
+    wait(20)
+</code></pre>
+<h3 id="progetto-5--autoscontro-contatto--ultrasuoni-python">Progetto 5 – Autoscontro (contatto + ultrasuoni, Python)</h3>
+<p>Monta il sensore di contatto davanti come paraurti. Il robot avanza finché vede un ostacolo o ci sbatte contro.</p>
+<pre><code class="language-python">while True:
+    if contatto.pressed() or distanza.distance() &lt; 150:
+        robot.straight(-150)
+        robot.turn(120)
+    else:
+        robot.drive(150, 0)
+    wait(10)
+</code></pre>
+<h3 id="altre-idee">Altre idee</h3>
+<ul>
+<li><strong>Luce notturna:</strong> il motore del braccio alza una bandierina quando la stanza diventa buia (<code>luce.ambient()</code>).</li>
+<li><strong>Metro elettronico:</strong> mostra sullo schermo la distanza misurata dagli ultrasuoni, in centimetri.</li>
+<li><strong>Guardiano del tavolo:</strong> sensore di luce rivolto in basso; il robot si ferma sul bordo del tavolo (il valore crolla). Provalo prima sul pavimento.</li>
+<li><strong>Braccio robotico:</strong> i motori A e D muovono un braccio e una pinza; il sensore di contatto ferma il braccio nella posizione di partenza.</li>
+</ul>
+<hr />
+<h2 id="12-problemi-comuni-e-manutenzione">12. Problemi comuni e manutenzione</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Problema</th>
+<th>Cosa controllare</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Il mattoncino non si accende</td>
+<td>Pile scariche o messe al contrario; prova con pile nuove</td>
+</tr>
+<tr>
+<td>Un sensore non compare in Port View</td>
+<td>Spinotto inserito fino in fondo? Sensore nelle porte 1–4? Prova un altro cavo</td>
+</tr>
+<tr>
+<td>Un motore non gira</td>
+<td>Motore nelle porte A–D? Provalo con Motor Control; controlla che gli ingranaggi non siano bloccati</td>
+</tr>
+<tr>
+<td>Il robot gira invece di andare dritto</td>
+<td>Un motore montato al contrario; ruote di misure diverse; gomme che slittano</td>
+</tr>
+<tr>
+<td>Gli ultrasuoni segnano sempre 255 cm</td>
+<td>Niente a portata, oppure l'oggetto è morbido o inclinato</td>
+</tr>
+<tr>
+<td>I valori del sensore di luce cambiano da un giorno all'altro</td>
+<td>È cambiata la luce della stanza: rimisura nero e bianco</td>
+</tr>
+<tr>
+<td>BrickCode non riesce a scaricare il programma</td>
+<td>Firmware più vecchio di 1.10E (aggiornalo con <a href="https://github.com/faustinopalma/mindstorms-vicky/blob/main/tools/Update-EV3-Firmware.ps1">Update-EV3-Firmware.ps1</a> o con EV3 Lab); usa il cavo USB</td>
+</tr>
+<tr>
+<td>BrickCode: in Sensori mancano i blocchi NXT</td>
+<td>Aggiungi di nuovo l'estensione (sezione 10.1, passo 2); serve in ogni progetto</td>
+</tr>
+<tr>
+<td>BrickCode: il programma non parte</td>
+<td>Parte da solo dopo la copia; per rilanciarlo usa <strong>Navigazione file → BrkProg_SAVE</strong></td>
+</tr>
+<tr>
+<td>Pybricks: VS Code non trova il mattoncino</td>
+<td>Il mattoncino si è avviato dalla microSD? Cavo USB collegato? Aspetta la fine dell'avvio</td>
+</tr>
+<tr>
+<td>Il mattoncino è bloccato</td>
+<td>Tieni premuto <strong>Indietro</strong>, poi tieni premuti anche <strong>Centrale + Sinistra</strong>; quando lo schermo si spegne rilascia <strong>Indietro</strong>; rilascia <strong>Centrale + Sinistra</strong> quando compare "Starting"</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Manutenzione:</strong></p>
+<ul>
+<li>Stacca gli spinotti premendo la linguetta, mai tirando il cavo.</li>
+<li>Tieni pulite e senza graffi le lenti del sensore di luce e gli "occhi" degli ultrasuoni.</li>
+<li>Tieni asciutta la spugnetta del sensore di suono.</li>
+<li>Togli le pile AA se il set resta inutilizzato a lungo: possono perdere liquido e rovinare i contatti.</li>
+</ul>
+<hr />
+<h3 id="fonti">Fonti</h3>
+<ul>
+<li>Documentazione Pybricks EV3 MicroPython, dispositivi NXT: <a href="https://pybricks.com/ev3-micropython/nxtdevices.html">https://pybricks.com/ev3-micropython/nxtdevices.html</a></li>
+<li>Installazione Pybricks EV3 MicroPython: <a href="https://pybricks.com/ev3-micropython/startinstall.html">https://pybricks.com/ev3-micropython/startinstall.html</a></li>
+<li>Note di rilascio BrickCode (pxt-ev3) v1.6.0, supporto sensori NXT: <a href="https://forum.makecode.com/t/brickcode-pxt-ev3-v1-6-0-released/46912">https://forum.makecode.com/t/brickcode-pxt-ev3-v1-6-0-released/46912</a></li>
+<li>Codice sorgente BrickCode: <a href="https://github.com/THEb0nny/pxt-ev3">https://github.com/THEb0nny/pxt-ev3</a></li>
+<li>Progetto del set, con l'estensione per gli ultrasuoni NXT e gli esempi: <a href="https://github.com/faustinopalma/mindstorms-vicky">https://github.com/faustinopalma/mindstorms-vicky</a></li>
+</ul>
+<p>Immagini: rendering dei dispositivi tratti dalla documentazione Pybricks (<a href="https://github.com/pybricks/pybricks-api">https://github.com/pybricks/pybricks-api</a>), licenza MIT, © The Pybricks Authors. LEGO® e MINDSTORMS® sono marchi registrati del Gruppo LEGO.</p></article>
+</main>
+<footer class="bottom">
+  <div class="wrap">
+    <p>LEGO® e MINDSTORMS® sono marchi del Gruppo LEGO, che non è collegato a questo progetto. Immagini dei dispositivi dalla documentazione Pybricks (licenza MIT).</p>
+    <p><a href="https://github.com/faustinopalma/mindstorms-vicky">github.com/faustinopalma/mindstorms-vicky</a></p>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>08 Theremin – Vicky&#x27;s robot kit</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="../../assets/img/ev3-brick.png">
+</head>
+<body class="lang-en">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../index.html"><img src="../../assets/img/ev3-brick.png" alt=""><span>Vicky's robot kit</span></a>
+    <nav class="menu">
+      <a href="../index.html">Home</a>
+      <a href="../guide.html">Guide</a>
+      <a class="active" href="../index.html#projects">Projects</a>
+      <a href="../index.html#print">Print</a>
+    </nav>
+    <nav class="langs"><a href="../../projects/08-theremin.html" lang="zh-CN">中文</a><a class="current" href="08-theremin.html" lang="en">English</a><a href="../../it/projects/08-theremin.html" lang="it">Italiano</a></nav>
+  </div>
+</header>
+<main>
+<article class="wrap project">
+<p class="crumbs"><a href="../index.html#projects">← All projects</a></p>
+<div class="project-head">
+  <img src="../../assets/img/nxt-ultrasonic.png" alt="">
+  <div><h1><span class="num">08</span> Theremin</h1><span class="stars" title="★">★</span><p class="lead">Move a hand above the ultrasonic sensor to play notes, higher when further away; touch switches the sound on and off</p></div>
+</div>
+<div class="two">
+  <div><h2>How to build and play</h2><p>Theremin. A musical instrument played without touching it: move your hand above the ultrasonic sensor and the brick plays the note for that height, from low (close) to high (far). The touch sensor switches the sound on and off. No building needed.</p></div>
+  <div><h2>Ports</h2><ul class="plain portlist"><li><span class='chip'>2</span> Ultrasonic sensor</li><li><span class='chip'>3</span> Touch sensor</li></ul></div>
+</div>
+<h2>How to use it</h2>
+<ol class="steps"><li>In BrickCode create a project and add the extension <code>https://github.com/faustinopalma/mindstorms-vicky</code>.</li><li>Click <strong>JavaScript</strong> at the top and delete the code that is there.</li><li>Click <strong>Copy code</strong> and paste into BrickCode.</li><li>Switch back to <strong>Blocks</strong>, try it in the simulator, then <strong>Download</strong> it to the brick.</li></ol>
+<div class="code-head"><h2>Program · 08-theremin.ts</h2>
+<button class="button copy" data-copied="Copied">Copy code</button>
+<a class="button" href="https://github.com/faustinopalma/mindstorms-vicky/blob/main/examples/08-theremin.ts">View on GitHub</a></div>
+<pre class="code"><code>// EN: Theremin. A musical instrument played without touching it: move your hand above the ultrasonic sensor
+//     and the brick plays the note for that height, from low (close) to high (far). The touch sensor
+//     switches the sound on and off. No building needed.
+// 中文：特雷门琴。一种不用碰就能演奏的乐器：手在超声波传感器上方移动，程序块就会按照手的高度
+//     弹出音符，越近越低，越远越高。触碰传感器用来打开或关闭声音。不需要搭建。
+// IT: Theremin. Uno strumento che si suona senza toccarlo: muovi la mano sopra il sensore a ultrasuoni
+//     e il brick suona la nota corrispondente all&#x27;altezza, dal grave (vicino) all&#x27;acuto (lontano).
+//     Il sensore di contatto accende e spegne il suono. Non serve costruire nulla.
+//
+// Ports / 端口 / Porte: 2 = ultrasonic 超声波 ultrasuoni, 3 = touch 触碰 contatto
+
+let notes = [262, 294, 330, 349, 392, 440, 494, 523, 587, 659, 698, 784, 880, 988, 1047]
+let names = [&quot;do&quot;, &quot;re&quot;, &quot;mi&quot;, &quot;fa&quot;, &quot;sol&quot;, &quot;la&quot;, &quot;si&quot;, &quot;DO&quot;, &quot;RE&quot;, &quot;MI&quot;, &quot;FA&quot;, &quot;SOL&quot;, &quot;LA&quot;, &quot;SI&quot;, &quot;DO+&quot;]
+let playing = true
+
+sensors.nxtTouch3.onEvent(ButtonEvent.Pressed, function () {
+    playing = !(playing)
+})
+
+brick.showLargeString(&quot;THEREMIN&quot;, 1)
+brick.showLargeString(&quot;close = low&quot;, 2)
+brick.showLargeString(&quot;far = high&quot;, 3)
+brick.showLargeString(&quot;touch = on/off&quot;, 6)
+forever(function () {
+    let d = sensors.nxtUltrasonic2.distance()
+    if (playing &amp;&amp; d &gt;= 5 &amp;&amp; d &lt; 65) {
+        let i = Math.idiv(d - 5, 4)
+        brick.showLargeValue(&quot;cm&quot;, d, 4)
+        brick.showLargeString(&quot;note &quot; + names[i], 5)
+        brick.setStatusLight(StatusLight.Green)
+        music.playTone(notes[i], 120)
+    } else {
+        brick.showLargeString(playing ? &quot;hand closer&quot; : &quot;silent&quot;, 4)
+        brick.showLargeString(&quot;&quot;, 5)
+        brick.setStatusLight(StatusLight.Orange)
+        pause(120)
+    }
+})
+</code></pre>
+<nav class="pager"><a href="07-distance-alarm.html">← 07 Distance alarm</a><a href="09-reaction-game.html">09 Reaction game →</a></nav>
+</article>
+</main>
+<footer class="bottom">
+  <div class="wrap">
+    <p>LEGO® and MINDSTORMS® are trademarks of the LEGO Group, which is not associated with this project. Device images from the Pybricks documentation (MIT licence).</p>
+    <p><a href="https://github.com/faustinopalma/mindstorms-vicky">github.com/faustinopalma/mindstorms-vicky</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

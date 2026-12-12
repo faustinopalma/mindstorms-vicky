@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>05 Via con un applauso – Il kit robot di Vicky</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="../../assets/img/ev3-brick.png">
+</head>
+<body class="lang-it">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../index.html"><img src="../../assets/img/ev3-brick.png" alt=""><span>Il kit robot di Vicky</span></a>
+    <nav class="menu">
+      <a href="../index.html">Home</a>
+      <a href="../guide.html">Guida</a>
+      <a class="active" href="../index.html#projects">Progetti</a>
+      <a href="../index.html#print">Da stampare</a>
+    </nav>
+    <nav class="langs"><a href="../../projects/05-clap-start.html" lang="zh-CN">中文</a><a href="../../en/projects/05-clap-start.html" lang="en">English</a><a class="current" href="05-clap-start.html" lang="it">Italiano</a></nav>
+  </div>
+</header>
+<main>
+<article class="wrap project">
+<p class="crumbs"><a href="../index.html#projects">← Tutti i progetti</a></p>
+<div class="project-head">
+  <img src="../../assets/img/nxt-sound.png" alt="">
+  <div><h1><span class="num">05</span> Via con un applauso</h1><p class="lead">Un battito di mani lo fa partire, il successivo lo ferma</p></div>
+</div>
+<div class="two">
+  <div><h2>Come si costruisce e come si gioca</h2><p>Battimano per partire e fermarsi. Un battito forte fa partire il robot, il successivo lo ferma. Se il robot reagisce anche a chi parla, alza il numero 60; se non sente il battito, abbassalo.</p></div>
+  <div><h2>Porte</h2><ul class="plain portlist"><li><span class='chip'>B</span> Motore B (ruota sinistra)</li><li><span class='chip'>C</span> Motore C (ruota destra)</li><li><span class='chip'>4</span> Sensore di suono</li></ul></div>
+</div>
+<h2>Come si usa</h2>
+<ol class="steps"><li>In BrickCode crea un progetto e aggiungi l'estensione <code>https://github.com/faustinopalma/mindstorms-vicky</code>.</li><li>Fai clic su <strong>JavaScript</strong> in alto e cancella il codice presente.</li><li>Fai clic su <strong>Copia codice</strong> e incolla in BrickCode.</li><li>Torna a <strong>Blocchi</strong>, prova nel simulatore e poi fai <strong>Download</strong> sul mattoncino.</li></ol>
+<div class="code-head"><h2>Programma · 05-clap-start.ts</h2>
+<button class="button copy" data-copied="Copiato">Copia codice</button>
+<a class="button" href="https://github.com/faustinopalma/mindstorms-vicky/blob/main/examples/05-clap-start.ts">Apri su GitHub</a></div>
+<pre class="code"><code>// EN: Clap to start and stop. One loud clap starts the robot, the next clap stops it.
+//     If the robot reacts to normal talking, raise the number 60; if it does not hear the clap, lower it.
+// 中文：拍手启动和停止。大声拍一次手，机器人开始走；再拍一次，机器人停下。
+//     如果机器人对普通说话也有反应，就把数字 60 调高；如果听不到拍手，就调低。
+// IT: Battimano per partire e fermarsi. Un battito forte fa partire il robot, il successivo lo ferma.
+//     Se il robot reagisce anche a chi parla, alza il numero 60; se non sente il battito, abbassalo.
+//
+// Ports / 端口 / Porte: B = left motor 左电机 motore sinistro, C = right motor 右电机 motore destro, 4 = sound 声音 suono
+
+let running = false
+brick.showLargeString(&quot;Clap!&quot;, 1)
+forever(function () {
+    if (sensors.nxtSound4.soundLevel(NXTSoundSensorMode.Db) &gt; 60) {
+        running = !(running)
+        if (running) {
+            motors.largeBC.tank(50, 50)
+        } else {
+            motors.largeBC.stop()
+        }
+        pause(500)
+    }
+    pause(10)
+})
+</code></pre>
+<nav class="pager"><a href="04-obstacle-avoider.html">← 04 Robot evita-ostacoli</a><a href="06-line-follower.html">06 Segui-linea →</a></nav>
+</article>
+</main>
+<footer class="bottom">
+  <div class="wrap">
+    <p>LEGO® e MINDSTORMS® sono marchi del Gruppo LEGO, che non è collegato a questo progetto. Immagini dei dispositivi dalla documentazione Pybricks (licenza MIT).</p>
+    <p><a href="https://github.com/faustinopalma/mindstorms-vicky">github.com/faustinopalma/mindstorms-vicky</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

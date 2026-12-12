@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>09 反应速度游戏 – Vicky 的机器人套装</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/img/ev3-brick.png">
+</head>
+<body class="lang-zh">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../index.html"><img src="../assets/img/ev3-brick.png" alt=""><span>Vicky 的机器人套装</span></a>
+    <nav class="menu">
+      <a href="../index.html">首页</a>
+      <a href="../guide.html">使用指南</a>
+      <a class="active" href="../index.html#projects">项目</a>
+      <a href="../index.html#print">打印版</a>
+    </nav>
+    <nav class="langs"><a class="current" href="09-reaction-game.html" lang="zh-CN">中文</a><a href="../en/projects/09-reaction-game.html" lang="en">English</a><a href="../it/projects/09-reaction-game.html" lang="it">Italiano</a></nav>
+  </div>
+</header>
+<main>
+<article class="wrap project">
+<p class="crumbs"><a href="../index.html#projects">← 所有项目</a></p>
+<div class="project-head">
+  <img src="../assets/img/nxt-touch.png" alt="">
+  <div><h1><span class="num">09</span> 反应速度游戏</h1><span class="stars" title="★">★</span><p class="lead">灯变绿就按触碰传感器，屏幕显示反应时间和最好成绩</p></div>
+</div>
+<div class="two">
+  <div><h2>怎么搭、怎么玩</h2><p>反应速度游戏。按一下触碰传感器开始，灯是红色时等待，灯一变绿就马上再按。屏幕会显示你的反应时间（毫秒）和最好成绩。按早了这一轮就输了。不需要搭建：可以和朋友比一比谁最快。</p></div>
+  <div><h2>端口</h2><ul class="plain portlist"><li><span class='chip'>3</span> 触碰传感器</li></ul></div>
+</div>
+<h2>怎么使用</h2>
+<ol class="steps"><li>在 BrickCode 里新建项目，添加扩展 <code>https://github.com/faustinopalma/mindstorms-vicky</code>。</li><li>点上方的 <strong>JavaScript</strong>，删掉原来的代码。</li><li>点 <strong>复制代码</strong>，粘贴到 BrickCode 里。</li><li>点回 <strong>方块</strong>，先在模拟器里试一试，再 <strong>下载</strong> 到程序块。</li></ol>
+<div class="code-head"><h2>程序 · 09-reaction-game.ts</h2>
+<button class="button copy" data-copied="已复制">复制代码</button>
+<a class="button" href="https://github.com/faustinopalma/mindstorms-vicky/blob/main/examples/09-reaction-game.ts">在 GitHub 上查看</a></div>
+<pre class="code"><code>// EN: Reaction game. Press the touch sensor to start, wait while the light is red, and press again as soon as
+//     it turns green. The screen shows your time in milliseconds and the best time. Pressing too early
+//     loses the round. No building needed: play with friends and see who is fastest.
+// 中文：反应速度游戏。按一下触碰传感器开始，灯是红色时等待，灯一变绿就马上再按。
+//     屏幕会显示你的反应时间（毫秒）和最好成绩。按早了这一轮就输了。
+//     不需要搭建：可以和朋友比一比谁最快。
+// IT: Gioco dei riflessi. Premi il sensore di contatto per iniziare, aspetta finché la luce è rossa e premi di
+//     nuovo appena diventa verde. Lo schermo mostra il tempo in millisecondi e il record. Chi preme troppo
+//     presto perde il turno. Non serve costruire nulla: sfida gli amici.
+//
+// Ports / 端口 / Porte: 3 = touch 触碰 contatto
+
+let best = 0
+
+brick.showLargeString(&quot;REACTION GAME&quot;, 1)
+forever(function () {
+    brick.setStatusLight(StatusLight.Off)
+    brick.showLargeString(&quot;touch = start&quot;, 2)
+    sensors.nxtTouch3.pauseUntil(ButtonEvent.Pressed)
+    sensors.nxtTouch3.pauseUntil(ButtonEvent.Released)
+
+    brick.showLargeString(&quot;wait GREEN...&quot;, 2)
+    brick.showLargeString(&quot;&quot;, 3)
+    brick.showLargeString(&quot;&quot;, 4)
+    brick.setStatusLight(StatusLight.Red)
+    let goTime = control.millis() + Math.randomRange(1500, 5000)
+    let early = false
+    while (control.millis() &lt; goTime) {
+        if (sensors.nxtTouch3.isPressed()) {
+            early = true
+            break
+        }
+        pause(5)
+    }
+
+    if (early) {
+        brick.setStatusLight(StatusLight.Orange)
+        brick.showLargeString(&quot;too early!&quot;, 3)
+        music.playSoundEffectUntilDone(sounds.expressionsBoo)
+    } else {
+        brick.setStatusLight(StatusLight.Green)
+        brick.showLargeString(&quot;GO!&quot;, 2)
+        let start = control.millis()
+        while (!(sensors.nxtTouch3.isPressed())) {
+            pause(1)
+        }
+        let time = control.millis() - start
+        brick.showLargeString(&quot;time &quot; + time + &quot; ms&quot;, 3)
+        if (best == 0 || time &lt; best) {
+            best = time
+            brick.showLargeString(&quot;NEW RECORD!&quot;, 4)
+            music.playSoundEffectUntilDone(sounds.expressionsCheering)
+        } else {
+            music.playTone(660, 200)
+        }
+        brick.showLargeString(&quot;best &quot; + best + &quot; ms&quot;, 5)
+    }
+    sensors.nxtTouch3.pauseUntil(ButtonEvent.Released)
+    pause(1000)
+})
+</code></pre>
+<nav class="pager"><a href="08-theremin.html">← 08 特雷门琴</a><a href="10-clap-o-meter.html">10 拍手计 →</a></nav>
+</article>
+</main>
+<footer class="bottom">
+  <div class="wrap">
+    <p>LEGO® 和 MINDSTORMS® 是乐高集团的商标，乐高集团与本项目无关。设备图片来自 Pybricks 文档（MIT 许可）。</p>
+    <p><a href="https://github.com/faustinopalma/mindstorms-vicky">github.com/faustinopalma/mindstorms-vicky</a></p>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

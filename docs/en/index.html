@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vicky&#x27;s robot kit</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/img/ev3-brick.png">
+</head>
+<body class="lang-en">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="index.html"><img src="../assets/img/ev3-brick.png" alt=""><span>Vicky's robot kit</span></a>
+    <nav class="menu">
+      <a class="active" href="index.html">Home</a>
+      <a href="guide.html">Guide</a>
+      <a href="index.html#projects">Projects</a>
+      <a href="index.html#print">Print</a>
+    </nav>
+    <nav class="langs"><a href="../index.html" lang="zh-CN">中文</a><a class="current" href="index.html" lang="en">English</a><a href="../it/index.html" lang="it">Italiano</a></nav>
+  </div>
+</header>
+<main>
+<section class="hero">
+<div class="wrap hero-inner">
+  <div class="hero-text">
+    <h1>Vicky's robot kit</h1>
+    <p class="subtitle">LEGO® MINDSTORMS® EV3 brick · 4 motors · 4 sensors</p>
+    <p>Build a robot, put a program together on the computer, and the robot drives, hears claps, feels a touch and measures how far away things are. This site explains how each part works and how to start, with seventeen projects to try.</p>
+    <p class="hero-buttons"><a class="button primary" href="#start">The first program</a><a class="button" href="#projects">Projects</a></p>
+  </div>
+  <img class="hero-img" src="../assets/img/kit-overview.png" alt="">
+</div>
+</section>
+<section id="box" class="wrap">
+<h2>What is in the box</h2>
+<div class="items"><div class="item"><img src="../assets/img/ev3-brick.png" alt=""><div><h3>EV3 brick</h3><p>The robot's brain. It runs programs, reads the sensors and drives the motors. It has a screen, six buttons, a status light and a speaker.</p></div></div><div class="item"><img src="../assets/img/nxt-motor.png" alt=""><div><h3>4 motors</h3><p>The robot's muscles. They turn wheels, arms and grippers and measure how far they have turned.</p></div></div><div class="item"><img src="../assets/img/nxt-touch.png" alt=""><div><h3>Touch sensor</h3><p>A button that knows whether it is pressed or released.</p></div></div><div class="item"><img src="../assets/img/nxt-light.png" alt=""><div><h3>Light sensor</h3><p>Tells light from dark: white and black surfaces, or the light in the room.</p></div></div><div class="item"><img src="../assets/img/nxt-sound.png" alt=""><div><h3>Sound sensor</h3><p>Measures how loud the surroundings are: claps, voices, music.</p></div></div><div class="item"><img src="../assets/img/nxt-ultrasonic.png" alt=""><div><h3>Ultrasonic sensor</h3><p>Like a bat, it sends out a sound too high to hear and uses the echo to measure how far away an object is.</p></div></div></div>
+<p class="note">Plus the <strong>cables</strong> that connect the motors and sensors to the brick.</p>
+<div class="callout"><h3>You also need</h3><ul><li>6 AA batteries</li><li>A mini-USB cable for the brick's port marked <strong>PC</strong></li><li>A computer with Edge or Chrome</li><li>LEGO Technic beams, axles and wheels to build the robot's body</li></ul></div>
+</section>
+<section id="how" class="wrap">
+<h2>How a robot works</h2>
+<p class="lead">Every robot does three things over and over again: sense, think, act.</p>
+<div class="how"><div class="how-step s0"><div class="how-verb">Sense</div><div class="how-who">Sensors</div><p>The sensors turn what happens outside into numbers: is the button pressed, how bright is the surface, how loud is the sound, how far away is the object in front.</p></div><div class="how-arrow">→</div><div class="how-step s1"><div class="how-verb">Think</div><div class="how-who">Brick</div><p>The brick reads these numbers many times a second and follows your program to decide what to do next.</p></div><div class="how-arrow">→</div><div class="how-step s2"><div class="how-verb">Act</div><div class="how-who">Motors</div><p>The motors turn as the program says and the robot moves. The brick can also play sounds, change the colour of the status light and write on the screen.</p></div></div>
+<p class="example"><strong>Example:</strong> the ultrasonic sensor measures 12 cm → the program decides "too close" → the motors stop, the robot backs up and turns.</p>
+</section>
+<section id="wiring" class="wrap two">
+<div><h2>Wiring</h2><p>Motors go into ports <strong>A, B, C, D</strong> on top of the brick, sensors into ports <strong>1, 2, 3, 4</strong> at the bottom. A plug fits only one way round: push it in until it clicks. All projects use this layout:</p><table class="ports"><thead><tr><th>Port</th><th>Device</th><th>Port</th><th>Device</th></tr></thead><tbody><tr><td class='port'>A</td><td>Motor A (arm, gripper)</td><td class='port'>1</td><td>Light sensor</td></tr><tr><td class='port'>B</td><td>Motor B (left wheel)</td><td class='port'>2</td><td>Ultrasonic sensor</td></tr><tr><td class='port'>C</td><td>Motor C (right wheel)</td><td class='port'>3</td><td>Touch sensor</td></tr><tr><td class='port'>D</td><td>Motor D (extra)</td><td class='port'>4</td><td>Sound sensor</td></tr></tbody></table></div>
+<div><h2>The brick's buttons</h2><ul class="plain"><li><strong>Switch on:</strong> press the dark centre button and wait about 30 seconds.</li><li><strong>Menus:</strong> the arrow buttons move, the centre button confirms.</li><li><strong>Back button</strong> (small, top left): goes back one step and stops a running program.</li><li><strong>Switch off:</strong> on the main screen press Back, choose ✓ and press the centre button.</li><li><strong>Status light:</strong> green = ready, flashing green = a program is running, red = starting up or shutting down.</li></ul></div>
+</section>
+<section id="try" class="wrap"><h2>Try it without a computer</h2><p>The brick already has the <strong>explorer</strong> program. On the second tab (File Navigation) open the <strong>BrkProg_SAVE</strong> folder, choose <strong>explorer</strong> and press the centre button.</p><p>The screen shows the four sensor values in large letters. Press the touch sensor, move a hand towards the ultrasonic sensor and away again, clap at the sound sensor, hold the light sensor over white and black paper, and watch the numbers change.</p><p>Left and right choose a motor, holding up or down turns it, the centre button sets its angle to 0. Back ends the program.</p><p>The built-in <strong>Port View</strong> on the third tab (Brick Apps) also shows every value.</p></section>
+<section id="start" class="wrap">
+<h2>The first program</h2>
+<ol class="steps"><li>Open <strong>brickcode.org</strong> in Edge or Chrome, click <strong>New Project</strong> and give it a name.</li><li>Click the gear icon at the top right → <strong>Extensions</strong>, paste <code>https://github.com/faustinopalma/mindstorms-vicky</code>, press Enter and click the <strong>nxt-ultrasonic</strong> card. The NXT sensor blocks appear under <strong>Sensors</strong>.</li><li>Drag blocks from the categories on the left into the workspace. The simulator on the left shows the result straight away.</li><li>Connect the brick to the computer with the USB cable and click <strong>Download</strong>.</li><li>Copy the downloaded <code>.uf2</code> file to the drive called <strong>EV3</strong>. The program starts when the copy is complete, and stays in the <strong>BrkProg_SAVE</strong> folder for later.</li></ol>
+<p class="tip"><strong>Large text on the screen:</strong> <strong>Brick → Screen</strong> has three blocks, <code>show large string</code>, <code>show large number</code> and <code>show large value</code>. The letters are twice as big, 6 lines per screen, readable from a distance.</p>
+<p class="tip"><strong>Using a ready-made project:</strong> open the project page and click <strong>Copy code</strong>. In BrickCode create a project and add the extension, click <strong>JavaScript</strong> at the top, delete the code that is there, paste, and switch back to <strong>Blocks</strong> to see the blocks.</p>
+</section>
+<section id="projects" class="wrap">
+<h2>Projects</h2>
+<h3 class="group">First steps</h3><p>Check every part and learn the basic blocks. Start with 01 and 02.</p>
+<div class="cards"><a class="card" href="projects/01-motor-check.html">
+<img src="../assets/img/nxt-motor.png" alt="">
+<div class="card-body"><div class="card-head"><span class="num">01</span><h3>Motor check</h3></div>
+<p>Press the centre button: A, B, C, D turn one rotation each</p>
+<div class="chips"><span class="chips-label">Ports</span><span class="chip">A</span><span class="chip">B</span><span class="chip">C</span><span class="chip">D</span></div></div>
+</a><a class="card" href="projects/02-sensor-dashboard.html">
+<img src="../assets/img/ev3-brick.png" alt="">
+<div class="card-body"><div class="card-head"><span class="num">02</span><h3>Brick explorer</h3></div>
+<p>Shows every sensor value on the screen (also to find thresholds); the brick buttons turn each motor</p>
+<div class="chips"><span class="chips-label">Ports</span><span class="chip">1</span><span class="chip">2</span><span class="chip">3</span><span class="chip">4</span><span class="chip">A</span><span class="chip">B</span><span class="chip">C</span><span class="chip">D</span></div></div>
+</a><a class="card" href="projects/03-bumper.html">
+<img src="../assets/img/nxt-touch.png" alt="">
+<div class="card-body"><div class="card-head"><span class="num">03</span><h3>Bumper robot</h3></div>
+<p>Drives until it bumps into something, then beeps, backs up and turns</p>
+<div class="chips"><span class="chips-label">Ports</span><span class="chip">B</span><span class="chip">C</span><span class="chip">3</span></div></div>
+</a><a class="card" href="projects/04-obstacle-avoider.html">
+<img src="../assets/img/nxt-ultrasonic.png" alt="">
+<div class="card-body"><div class="card-head"><span class="num">04</span><h3>Obstacle avoider</h3></div>
+<p>Stops, backs up and turns when an obstacle is closer than 20 cm</p>
+<div class="chips"><span class="chips-label">Ports</span><span class="chip">B</span><span class="chip">C</span><span class="chip">2</span></div></div>
+</a><a class="card" href="projects/05-clap-start.html">
+<img src="../assets/img/nxt-sound.png" alt="">
+<div class="card-body"><div class="card-head"><span class="num">05</span><h3>Clap start</h3></div>
+<p>One clap starts the robot, the next one stops it</p>
+<div class="chips"><span class="chips-label">Ports</span><span class="chip">B</span><span class="chip">C</span><span class="chip">4</span></div></div>
+</a><a class="card" href="projects/06-line-follower.html">
+<img src="../assets/img/nxt-light.png" alt="">
+<div class="card-body"><div class="card-head"><span class="num">06</span><h3>Line follower</h3></div>
+<p>Follows the edge of a black line</p>
+<div class="chips"><span class="chips-label">Ports</span><span class="chip">B</span><span class="chip">C</span><span class="chip">1</span></div></div>
+</a><a class="card" href="projects/07-distance-alarm.html">
+<img src="../assets/img/nxt-ultrasonic.png" alt="">
+<div class="card-body"><div class="card-head"><span class="num">07</span><h3>Distance alarm</h3></div>
+<p>Red light and beep when a hand comes closer than 15 cm, green when it moves away</p>
+<div class="chips"><span class="chips-label">Ports</span><span class="chip">2</span></div></div>
+</a></div>
+<h3 class="group">More projects</h3><p>★ = no building, ★★ = small build, ★★★ = build a robot.</p>
+<div class="cards"><a class="card" href="projects/08-theremin.html">
+<img src="../assets/img/nxt-ultrasonic.png" alt="">
+<div class="card-body"><div class="card-head"><span class="num">08</span><h3>Theremin</h3><span class="stars" title="★">★</span></div>
+<p>Move a hand above the ultrasonic sensor to play notes, higher when further away; touch switches the sound on and off</p>
+<div class="chips"><span class="chips-label">Ports</span><span class="chip">2</span><span class="chip">3</span></div></div>
+</a><a class="card" href="projects/09-reaction-game.html">
+<img src="../assets/img/nxt-touch.png" alt="">
+<div class="card-body"><div class="card-head"><span class="num">09</span><h3>Reaction game</h3><span class="stars" title="★">★</span></div>
+<p>Press the touch sensor when the light turns green; shows your time and the best time</p>
+<div class="chips"><span class="chips-label">Ports</span><span class="chip">3</span></div></div>
+</a><a class="card" href="projects/10-clap-o-meter.html">
+<img src="../assets/img/nxt-sound.png" alt="">
+<div class="card-body"><div class="card-head"><span class="num">10</span><h3>Clap-o-meter</h3><span class="stars" title="★★">★★</span></div>
+<p>A needle on motor A shows how loud the sound is, with a bar and a record on the screen</p>
+<div class="chips"><span class="chips-label">Ports</span><span class="chip">A</span><span class="chip">4</span></div></div>
+</a><a class="card" href="projects/11-remote-control-car.html">
+<img src="../assets/img/nxt-motor.png" alt="">
+<div class="card-body"><div class="card-head"><span class="num">11</span><h3>Remote control car</h3><span class="stars" title="★★★">★★★</span></div>
+<p>Turn motor D (speed) and motor A (steering) by hand to drive; stops by itself in front of an obstacle</p>
+<div class="chips"><span class="chips-label">Ports</span><span class="chip">A</span><span class="chip">B</span><span class="chip">C</span><span class="chip">D</span><span class="chip">2</span><span class="chip">3</span></div></div>
+</a><a class="card" href="projects/12-secret-treasure-box.html">
+<img src="../assets/img/nxt-sound.png" alt="">
+<div class="card-body"><div class="card-head"><span class="num">12</span><h3>Secret treasure box</h3><span class="stars" title="★★">★★</span></div>
+<p>Three claps within 3 seconds open the lid with motor A; touch closes it</p>
+<div class="chips"><span class="chips-label">Ports</span><span class="chip">A</span><span class="chip">3</span><span class="chip">4</span></div></div>
+</a><a class="card" href="projects/13-robot-pet.html">
+<img src="../assets/img/nxt-ultrasonic.png" alt="">
+<div class="card-body"><div class="card-head"><span class="num">13</span><h3>Robot pet</h3><span class="stars" title="★★★">★★★</span></div>
+<p>Follows your hand, shows its mood with eyes on the screen, purrs when touched, spins when you clap</p>
+<div class="chips"><span class="chips-label">Ports</span><span class="chip">B</span><span class="chip">C</span><span class="chip">2</span><span class="chip">3</span><span class="chip">4</span></div></div>
+</a><a class="card" href="projects/14-radar.html">
+<img src="../assets/img/nxt-ultrasonic.png" alt="">
+<div class="card-body"><div class="card-head"><span class="num">14</span><h3>Radar</h3><span class="stars" title="★★">★★</span></div>
+<p>Motor A sweeps the ultrasonic sensor, draws a map of the room on the screen and points at the closest object</p>
+<div class="chips"><span class="chips-label">Ports</span><span class="chip">A</span><span class="chip">2</span></div></div>
+</a><a class="card" href="projects/15-sumo.html">
+<img src="../assets/img/nxt-light.png" alt="">
+<div class="card-body"><div class="card-head"><span class="num">15</span><h3>Sumo robot</h3><span class="stars" title="★★★">★★★</span></div>
+<p>Finds the opponent in a ring and pushes it out, backs off at the black edge</p>
+<div class="chips"><span class="chips-label">Ports</span><span class="chip">B</span><span class="chip">C</span><span class="chip">1</span><span class="chip">2</span><span class="chip">3</span></div></div>
+</a><a class="card" href="projects/16-drawing-robot.html">
+<img src="../assets/img/nxt-motor.png" alt="">
+<div class="card-body"><div class="card-head"><span class="num">16</span><h3>Drawing robot</h3><span class="stars" title="★★★">★★★</span></div>
+<p>A pen on the back of the car; choose flower, spiral, waves or surprise with the arrow buttons</p>
+<div class="chips"><span class="chips-label">Ports</span><span class="chip">B</span><span class="chip">C</span><span class="chip">A</span></div></div>
+</a><a class="card" href="projects/17-sorting-machine.html">
+<img src="../assets/img/nxt-light.png" alt="">
+<div class="card-body"><div class="card-head"><span class="num">17</span><h3>Sorting machine</h3><span class="stars" title="★★">★★</span></div>
+<p>The light sensor tells white bricks from black ones, motor A pushes them to two sides and counts them</p>
+<div class="chips"><span class="chips-label">Ports</span><span class="chip">A</span><span class="chip">1</span><span class="chip">3</span></div></div>
+</a></div>
+</section>
+<section id="more" class="wrap two">
+<div class="panel"><h2>The full guide</h2><p>How each part works, testing, programming with blocks and Python, more ideas and troubleshooting.</p><p><a class="button primary" href="guide.html">Read the guide</a></p></div>
+<div class="panel" id="print"><h2>Printable booklet</h2><p>An A4 booklet to keep with the kit.</p><p class="buttons"><a class="button" href="../print/vicky-robot-kit-zh.pdf">PDF · 中文</a><a class="button primary" href="../print/vicky-robot-kit-en.pdf">PDF · English</a><a class="button" href="../print/vicky-robot-kit-it.pdf">PDF · Italiano</a></p></div>
+</section>
+</main>
+<footer class="bottom">
+  <div class="wrap">
+    <p>LEGO® and MINDSTORMS® are trademarks of the LEGO Group, which is not associated with this project. Device images from the Pybricks documentation (MIT licence).</p>
+    <p><a href="https://github.com/faustinopalma/mindstorms-vicky">github.com/faustinopalma/mindstorms-vicky</a></p>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

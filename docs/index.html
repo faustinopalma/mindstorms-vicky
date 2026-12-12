@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vicky 的机器人套装</title>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/img/ev3-brick.png">
+</head>
+<body class="lang-zh">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="index.html"><img src="assets/img/ev3-brick.png" alt=""><span>Vicky 的机器人套装</span></a>
+    <nav class="menu">
+      <a class="active" href="index.html">首页</a>
+      <a href="guide.html">使用指南</a>
+      <a href="index.html#projects">项目</a>
+      <a href="index.html#print">打印版</a>
+    </nav>
+    <nav class="langs"><a class="current" href="index.html" lang="zh-CN">中文</a><a href="en/index.html" lang="en">English</a><a href="it/index.html" lang="it">Italiano</a></nav>
+  </div>
+</header>
+<main>
+<section class="hero">
+<div class="wrap hero-inner">
+  <div class="hero-text">
+    <h1>Vicky 的机器人套装</h1>
+    <p class="subtitle">LEGO® MINDSTORMS® EV3 程序块 · 4 个电机 · 4 个传感器</p>
+    <p>用积木搭一个机器人，再在电脑上拼一段程序，机器人就能走路、听到拍手、感觉到触碰、测出前面的东西有多远。这里介绍每个部件怎么工作、怎么开始，还有十七个可以直接试的项目。</p>
+    <p class="hero-buttons"><a class="button primary" href="#start">第一个程序</a><a class="button" href="#projects">项目</a></p>
+  </div>
+  <img class="hero-img" src="assets/img/kit-overview.png" alt="">
+</div>
+</section>
+<section id="box" class="wrap">
+<h2>盒子里有什么</h2>
+<div class="items"><div class="item"><img src="assets/img/ev3-brick.png" alt=""><div><h3>EV3 程序块</h3><p>机器人的大脑。它运行程序，读取传感器，控制电机。上面有屏幕、六个按钮、状态灯和扬声器。</p></div></div><div class="item"><img src="assets/img/nxt-motor.png" alt=""><div><h3>4 个电机</h3><p>机器人的肌肉。它们转动轮子、手臂和抓手，还能测量自己转了多少度。</p></div></div><div class="item"><img src="assets/img/nxt-touch.png" alt=""><div><h3>触碰传感器</h3><p>一个按钮，知道自己是被按下还是松开。</p></div></div><div class="item"><img src="assets/img/nxt-light.png" alt=""><div><h3>光线传感器</h3><p>分辨亮和暗：白色和黑色的表面，或者房间里的光线。</p></div></div><div class="item"><img src="assets/img/nxt-sound.png" alt=""><div><h3>声音传感器</h3><p>测量周围的声音有多响，比如拍手、说话、音乐。</p></div></div><div class="item"><img src="assets/img/nxt-ultrasonic.png" alt=""><div><h3>超声波传感器</h3><p>像蝙蝠一样发出人耳听不见的声音，根据回声测量前面的物体有多远。</p></div></div></div>
+<p class="note">还有 <strong>连接线</strong>，把电机和传感器接到程序块上。</p>
+<div class="callout"><h3>还需要准备</h3><ul><li>6 节 AA（5 号）电池</li><li>一根 mini-USB 数据线，接程序块上标着 <strong>PC</strong> 的接口</li><li>一台电脑，装有 Edge 或 Chrome 浏览器</li><li>搭机器人身体用的乐高机械组（Technic）梁、轴和轮子</li></ul></div>
+</section>
+<section id="how" class="wrap">
+<h2>机器人怎么工作</h2>
+<p class="lead">每个机器人都在一遍又一遍地做三件事：感觉、思考、行动。</p>
+<div class="how"><div class="how-step s0"><div class="how-verb">感觉</div><div class="how-who">传感器</div><p>传感器把外面发生的事情变成数字：按钮有没有被按下，表面有多亮，声音有多响，前面的东西有多远。</p></div><div class="how-arrow">→</div><div class="how-step s1"><div class="how-verb">思考</div><div class="how-who">程序块</div><p>程序块每秒读取这些数字很多次，按照你写的程序决定接下来做什么。</p></div><div class="how-arrow">→</div><div class="how-step s2"><div class="how-verb">行动</div><div class="how-who">电机</div><p>电机按照程序转动，机器人就动起来了。程序块还能发出声音、改变状态灯的颜色、在屏幕上写字。</p></div></div>
+<p class="example"><strong>例子：</strong> 超声波传感器测到 12 厘米 → 程序判断“太近了” → 电机停下，机器人后退并转弯。</p>
+</section>
+<section id="wiring" class="wrap two">
+<div><h2>怎么接线</h2><p>电机接程序块上边的 <strong>A、B、C、D</strong> 端口，传感器接下边的 <strong>1、2、3、4</strong> 端口。插头只能从一个方向插进去，推到听见“咔哒”一声。所有项目都用这种接法：</p><table class="ports"><thead><tr><th>端口</th><th>接什么</th><th>端口</th><th>接什么</th></tr></thead><tbody><tr><td class='port'>A</td><td>电机 A（手臂、抓手）</td><td class='port'>1</td><td>光线传感器</td></tr><tr><td class='port'>B</td><td>电机 B（左轮）</td><td class='port'>2</td><td>超声波传感器</td></tr><tr><td class='port'>C</td><td>电机 C（右轮）</td><td class='port'>3</td><td>触碰传感器</td></tr><tr><td class='port'>D</td><td>电机 D（备用）</td><td class='port'>4</td><td>声音传感器</td></tr></tbody></table></div>
+<div><h2>程序块的按钮</h2><ul class="plain"><li><strong>开机：</strong> 按中间的深色按钮，等大约 30 秒。</li><li><strong>菜单：</strong> 上下左右键移动，中间键确认。</li><li><strong>返回键</strong>（左上角的小按钮）：返回上一级，也能停止正在运行的程序。</li><li><strong>关机：</strong> 在主屏幕按返回键，选 ✓，再按中间键。</li><li><strong>状态灯：</strong> 绿色 = 准备好了，绿色闪烁 = 程序正在运行，红色 = 正在启动或关机。</li></ul></div>
+</section>
+<section id="try" class="wrap"><h2>先试一试，不用电脑</h2><p>程序块里已经装好了 <strong>explorer</strong>（探索器）程序。在第二个选项卡（File Navigation）里打开 <strong>BrkProg_SAVE</strong> 文件夹，选 <strong>explorer</strong>，按中间键。</p><p>屏幕用大字显示四个传感器的数值。按触碰传感器，把手放到超声波传感器前面再慢慢拿开，对着声音传感器拍手，把光线传感器放在白纸和黑纸上，看看数字怎么变化。</p><p>左右键选择电机，按住上键或下键电机就会转动，中间键把角度归零。按返回键退出。</p><p>程序块自带的 <strong>Port View</strong>（端口查看）也能看到所有数值，在第三个选项卡（Brick Apps）里。</p></section>
+<section id="start" class="wrap">
+<h2>第一个程序</h2>
+<ol class="steps"><li>用 Edge 或 Chrome 打开 <strong>brickcode.org</strong>，点 <strong>新建项目</strong>，起一个名字。</li><li>点右上角的齿轮图标 → <strong>扩展</strong>，粘贴 <code>https://github.com/faustinopalma/mindstorms-vicky</code>，按回车，点 <strong>nxt-ultrasonic</strong> 卡片。NXT 传感器的积木会出现在 <strong>传感器</strong> 里。</li><li>从左边的分类里把积木拖到工作区，拼成程序。左边的模拟器会马上显示效果。</li><li>用 USB 线连接程序块和电脑，点 <strong>下载</strong>。</li><li>把下载的 <code>.uf2</code> 文件复制到名为 <strong>EV3</strong> 的驱动器。复制完成后程序会自动运行，以后在 <strong>BrkProg_SAVE</strong> 文件夹里还能找到它。</li></ol>
+<p class="tip"><strong>屏幕上的大字：</strong> <strong>程序块 → 屏幕</strong> 里有 <code>显示大号字符串</code>、<code>显示大号数字</code> 和 <code>显示大号数值</code> 三块积木。字比普通的大一倍，每屏 6 行，离远一点也看得清。</p>
+<p class="tip"><strong>用现成的项目：</strong> 打开项目页面，点 <strong>复制代码</strong>。在 BrickCode 里新建项目并添加扩展，点上方的 <strong>JavaScript</strong>，删掉原来的代码，粘贴，再点回 <strong>方块</strong> 就能看到积木。</p>
+</section>
+<section id="projects" class="wrap">
+<h2>项目</h2>
+<h3 class="group">第一步</h3><p>检查每个部件，学会最基本的积木。建议先运行 01 和 02。</p>
+<div class="cards"><a class="card" href="projects/01-motor-check.html">
+<img src="assets/img/nxt-motor.png" alt="">
+<div class="card-body"><div class="card-head"><span class="num">01</span><h3>电机检查</h3></div>
+<p>按中间键，A、B、C、D 依次各转一圈</p>
+<div class="chips"><span class="chips-label">端口</span><span class="chip">A</span><span class="chip">B</span><span class="chip">C</span><span class="chip">D</span></div></div>
+</a><a class="card" href="projects/02-sensor-dashboard.html">
+<img src="assets/img/ev3-brick.png" alt="">
+<div class="card-body"><div class="card-head"><span class="num">02</span><h3>程序块探索器</h3></div>
+<p>在屏幕上显示所有传感器的数值（也用来找光线和声音的阈值）；用程序块上的按钮让每个电机转动</p>
+<div class="chips"><span class="chips-label">端口</span><span class="chip">1</span><span class="chip">2</span><span class="chip">3</span><span class="chip">4</span><span class="chip">A</span><span class="chip">B</span><span class="chip">C</span><span class="chip">D</span></div></div>
+</a><a class="card" href="projects/03-bumper.html">
+<img src="assets/img/nxt-touch.png" alt="">
+<div class="card-body"><div class="card-head"><span class="num">03</span><h3>碰撞机器人</h3></div>
+<p>撞到东西后发出提示音，后退并转弯</p>
+<div class="chips"><span class="chips-label">端口</span><span class="chip">B</span><span class="chip">C</span><span class="chip">3</span></div></div>
+</a><a class="card" href="projects/04-obstacle-avoider.html">
+<img src="assets/img/nxt-ultrasonic.png" alt="">
+<div class="card-body"><div class="card-head"><span class="num">04</span><h3>避障机器人</h3></div>
+<p>障碍物近于 20 厘米时停下、后退、转弯</p>
+<div class="chips"><span class="chips-label">端口</span><span class="chip">B</span><span class="chip">C</span><span class="chip">2</span></div></div>
+</a><a class="card" href="projects/05-clap-start.html">
+<img src="assets/img/nxt-sound.png" alt="">
+<div class="card-body"><div class="card-head"><span class="num">05</span><h3>拍手启动</h3></div>
+<p>拍一下出发，再拍一下停下</p>
+<div class="chips"><span class="chips-label">端口</span><span class="chip">B</span><span class="chip">C</span><span class="chip">4</span></div></div>
+</a><a class="card" href="projects/06-line-follower.html">
+<img src="assets/img/nxt-light.png" alt="">
+<div class="card-body"><div class="card-head"><span class="num">06</span><h3>巡线机器人</h3></div>
+<p>沿着黑线的边缘走</p>
+<div class="chips"><span class="chips-label">端口</span><span class="chip">B</span><span class="chip">C</span><span class="chip">1</span></div></div>
+</a><a class="card" href="projects/07-distance-alarm.html">
+<img src="assets/img/nxt-ultrasonic.png" alt="">
+<div class="card-body"><div class="card-head"><span class="num">07</span><h3>距离警报</h3></div>
+<p>手靠近时灯变红并发声，手移开后灯变绿</p>
+<div class="chips"><span class="chips-label">端口</span><span class="chip">2</span></div></div>
+</a></div>
+<h3 class="group">更多项目</h3><p>★ = 不用搭建，★★ = 简单搭建，★★★ = 搭一个机器人。</p>
+<div class="cards"><a class="card" href="projects/08-theremin.html">
+<img src="assets/img/nxt-ultrasonic.png" alt="">
+<div class="card-body"><div class="card-head"><span class="num">08</span><h3>特雷门琴</h3><span class="stars" title="★">★</span></div>
+<p>手在超声波传感器上方移动就能弹出音符，越远音越高；触碰传感器开关声音</p>
+<div class="chips"><span class="chips-label">端口</span><span class="chip">2</span><span class="chip">3</span></div></div>
+</a><a class="card" href="projects/09-reaction-game.html">
+<img src="assets/img/nxt-touch.png" alt="">
+<div class="card-body"><div class="card-head"><span class="num">09</span><h3>反应速度游戏</h3><span class="stars" title="★">★</span></div>
+<p>灯变绿就按触碰传感器，屏幕显示反应时间和最好成绩</p>
+<div class="chips"><span class="chips-label">端口</span><span class="chip">3</span></div></div>
+</a><a class="card" href="projects/10-clap-o-meter.html">
+<img src="assets/img/nxt-sound.png" alt="">
+<div class="card-body"><div class="card-head"><span class="num">10</span><h3>拍手计</h3><span class="stars" title="★★">★★</span></div>
+<p>电机 A 上的指针显示声音有多大，屏幕上有音量条和最高纪录</p>
+<div class="chips"><span class="chips-label">端口</span><span class="chip">A</span><span class="chip">4</span></div></div>
+</a><a class="card" href="projects/11-remote-control-car.html">
+<img src="assets/img/nxt-motor.png" alt="">
+<div class="card-body"><div class="card-head"><span class="num">11</span><h3>遥控车</h3><span class="stars" title="★★★">★★★</span></div>
+<p>用手转动电机 D（速度）和电机 A（方向）来驾驶小车；前面有障碍物时自动停下</p>
+<div class="chips"><span class="chips-label">端口</span><span class="chip">A</span><span class="chip">B</span><span class="chip">C</span><span class="chip">D</span><span class="chip">2</span><span class="chip">3</span></div></div>
+</a><a class="card" href="projects/12-secret-treasure-box.html">
+<img src="assets/img/nxt-sound.png" alt="">
+<div class="card-body"><div class="card-head"><span class="num">12</span><h3>秘密宝箱</h3><span class="stars" title="★★">★★</span></div>
+<p>3 秒内拍手 3 次，电机 A 就打开盖子；按触碰传感器关上</p>
+<div class="chips"><span class="chips-label">端口</span><span class="chip">A</span><span class="chip">3</span><span class="chip">4</span></div></div>
+</a><a class="card" href="projects/13-robot-pet.html">
+<img src="assets/img/nxt-ultrasonic.png" alt="">
+<div class="card-body"><div class="card-head"><span class="num">13</span><h3>机器宠物</h3><span class="stars" title="★★★">★★★</span></div>
+<p>跟着你的手走，屏幕上的眼睛表示心情；摸它会发出呼噜声，拍手它会转圈</p>
+<div class="chips"><span class="chips-label">端口</span><span class="chip">B</span><span class="chip">C</span><span class="chip">2</span><span class="chip">3</span><span class="chip">4</span></div></div>
+</a><a class="card" href="projects/14-radar.html">
+<img src="assets/img/nxt-ultrasonic.png" alt="">
+<div class="card-body"><div class="card-head"><span class="num">14</span><h3>雷达</h3><span class="stars" title="★★">★★</span></div>
+<p>电机 A 带着超声波传感器左右扫描，在屏幕上画出周围的地图，并指向最近的物体</p>
+<div class="chips"><span class="chips-label">端口</span><span class="chip">A</span><span class="chip">2</span></div></div>
+</a><a class="card" href="projects/15-sumo.html">
+<img src="assets/img/nxt-light.png" alt="">
+<div class="card-body"><div class="card-head"><span class="num">15</span><h3>相扑机器人</h3><span class="stars" title="★★★">★★★</span></div>
+<p>在圆圈里寻找对手并把它推出去，看到黑色边线就后退</p>
+<div class="chips"><span class="chips-label">端口</span><span class="chip">B</span><span class="chip">C</span><span class="chip">1</span><span class="chip">2</span><span class="chip">3</span></div></div>
+</a><a class="card" href="projects/16-drawing-robot.html">
+<img src="assets/img/nxt-motor.png" alt="">
+<div class="card-body"><div class="card-head"><span class="num">16</span><h3>画画机器人</h3><span class="stars" title="★★★">★★★</span></div>
+<p>在小车后面装一支笔，用左右键选择图案（花、螺旋、波浪、惊喜），按中间键开始画</p>
+<div class="chips"><span class="chips-label">端口</span><span class="chip">B</span><span class="chip">C</span><span class="chip">A</span></div></div>
+</a><a class="card" href="projects/17-sorting-machine.html">
+<img src="assets/img/nxt-light.png" alt="">
+<div class="card-body"><div class="card-head"><span class="num">17</span><h3>分拣机</h3><span class="stars" title="★★">★★</span></div>
+<p>光线传感器分辨白色和黑色积木，电机 A 把它们推到两边并计数</p>
+<div class="chips"><span class="chips-label">端口</span><span class="chip">A</span><span class="chip">1</span><span class="chip">3</span></div></div>
+</a></div>
+</section>
+<section id="more" class="wrap two">
+<div class="panel"><h2>完整的使用指南</h2><p>每个部件的工作原理、测试方法、编程（积木和 Python）、更多点子和常见问题。</p><p><a class="button primary" href="guide.html">阅读指南</a></p></div>
+<div class="panel" id="print"><h2>打印版</h2><p>A4 小册子，可以和套装放在一起。</p><p class="buttons"><a class="button primary" href="print/vicky-robot-kit-zh.pdf">PDF · 中文</a><a class="button" href="print/vicky-robot-kit-en.pdf">PDF · English</a><a class="button" href="print/vicky-robot-kit-it.pdf">PDF · Italiano</a></p></div>
+</section>
+</main>
+<footer class="bottom">
+  <div class="wrap">
+    <p>LEGO® 和 MINDSTORMS® 是乐高集团的商标，乐高集团与本项目无关。设备图片来自 Pybricks 文档（MIT 许可）。</p>
+    <p><a href="https://github.com/faustinopalma/mindstorms-vicky">github.com/faustinopalma/mindstorms-vicky</a></p>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

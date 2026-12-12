@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11 Remote control car – Vicky&#x27;s robot kit</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="../../assets/img/ev3-brick.png">
+</head>
+<body class="lang-en">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../index.html"><img src="../../assets/img/ev3-brick.png" alt=""><span>Vicky's robot kit</span></a>
+    <nav class="menu">
+      <a href="../index.html">Home</a>
+      <a href="../guide.html">Guide</a>
+      <a class="active" href="../index.html#projects">Projects</a>
+      <a href="../index.html#print">Print</a>
+    </nav>
+    <nav class="langs"><a href="../../projects/11-remote-control-car.html" lang="zh-CN">中文</a><a class="current" href="11-remote-control-car.html" lang="en">English</a><a href="../../it/projects/11-remote-control-car.html" lang="it">Italiano</a></nav>
+  </div>
+</header>
+<main>
+<article class="wrap project">
+<p class="crumbs"><a href="../index.html#projects">← All projects</a></p>
+<div class="project-head">
+  <img src="../../assets/img/nxt-motor.png" alt="">
+  <div><h1><span class="num">11</span> Remote control car</h1><span class="stars" title="★★★">★★★</span><p class="lead">Turn motor D (speed) and motor A (steering) by hand to drive; stops by itself in front of an obstacle</p></div>
+</div>
+<div class="two">
+  <div><h2>How to build and play</h2><p>Remote-control car with motors as knobs. Motors B and C drive the car. Motors A and D are not driven: you turn them by hand, connected with the longest cables. D is the throttle (turn forward to go, back to reverse), A is the steering wheel. ENTER sets both knobs back to zero. The car refuses to hit anything closer than 15 cm in front, and the touch sensor is the horn.</p></div>
+  <div><h2>Ports</h2><ul class="plain portlist"><li><span class='chip'>A</span> Motor A (arm, gripper)</li><li><span class='chip'>B</span> Motor B (left wheel)</li><li><span class='chip'>C</span> Motor C (right wheel)</li><li><span class='chip'>D</span> Motor D (extra)</li><li><span class='chip'>2</span> Ultrasonic sensor</li><li><span class='chip'>3</span> Touch sensor</li></ul></div>
+</div>
+<h2>How to use it</h2>
+<ol class="steps"><li>In BrickCode create a project and add the extension <code>https://github.com/faustinopalma/mindstorms-vicky</code>.</li><li>Click <strong>JavaScript</strong> at the top and delete the code that is there.</li><li>Click <strong>Copy code</strong> and paste into BrickCode.</li><li>Switch back to <strong>Blocks</strong>, try it in the simulator, then <strong>Download</strong> it to the brick.</li></ol>
+<div class="code-head"><h2>Program · 11-remote-control-car.ts</h2>
+<button class="button copy" data-copied="Copied">Copy code</button>
+<a class="button" href="https://github.com/faustinopalma/mindstorms-vicky/blob/main/examples/11-remote-control-car.ts">View on GitHub</a></div>
+<pre class="code"><code>// EN: Remote-control car with motors as knobs. Motors B and C drive the car. Motors A and D are not driven:
+//     you turn them by hand, connected with the longest cables. D is the throttle (turn forward to go,
+//     back to reverse), A is the steering wheel. ENTER sets both knobs back to zero. The car refuses to hit
+//     anything closer than 15 cm in front, and the touch sensor is the horn.
+// 中文：用电机当旋钮的遥控车。电机 B 和 C 驱动小车。电机 A 和 D 不通电：用最长的连接线接上，
+//     用手转动它们。D 是油门（往前转就前进，往后转就后退），A 是方向盘。按中间键把两个旋钮归零。
+//     前方 15 厘米以内有东西时，小车不会撞上去；触碰传感器是喇叭。
+// IT: Auto radiocomandata con i motori come manopole. I motori B e C muovono l&#x27;auto. I motori A e D non
+//     sono alimentati: li giri a mano, collegati con i cavi più lunghi. D è l&#x27;acceleratore (avanti per
+//     andare, indietro per la retromarcia), A è il volante. ENTER riporta le due manopole a zero.
+//     L&#x27;auto si ferma se c&#x27;è qualcosa a meno di 15 cm davanti; il sensore di contatto è il clacson.
+//
+// Ports / 端口 / Porte: B = left motor 左电机 motore sinistro, C = right motor 右电机 motore destro,
+//                       D = throttle knob 油门旋钮 manopola acceleratore, A = steering knob 方向盘旋钮 manopola volante,
+//                       2 = ultrasonic 超声波 ultrasuoni, 3 = touch 触碰 contatto
+
+motors.largeA.clearCounts()
+motors.largeD.clearCounts()
+brick.buttonEnter.onEvent(ButtonEvent.Pressed, function () {
+    motors.largeA.clearCounts()
+    motors.largeD.clearCounts()
+    music.playTone(880, 100)
+})
+sensors.nxtTouch3.onEvent(ButtonEvent.Pressed, function () {
+    music.playSoundEffect(sounds.mechanicalHorn1)
+})
+
+brick.showLargeString(&quot;REMOTE CONTROL&quot;, 1)
+brick.showLargeString(&quot;D = speed&quot;, 2)
+brick.showLargeString(&quot;A = steer&quot;, 3)
+forever(function () {
+    let speed = Math.constrain(Math.idiv(motors.largeD.angle(), 2), -100, 100)
+    let steer = Math.constrain(Math.idiv(motors.largeA.angle(), 3), -60, 60)
+    if (Math.abs(speed) &lt; 8) {
+        speed = 0
+    }
+    let distance = sensors.nxtUltrasonic2.distance()
+    if (speed &gt; 0 &amp;&amp; distance &lt; 15) {
+        speed = 0
+        brick.setStatusLight(StatusLight.Red)
+        brick.showLargeString(&quot;STOP! &quot; + distance + &quot; cm&quot;, 6)
+    } else {
+        brick.setStatusLight(StatusLight.Green)
+        brick.showLargeString(&quot;ENTER = zero&quot;, 6)
+    }
+    if (speed == 0 &amp;&amp; steer == 0) {
+        motors.largeBC.stop()
+    } else {
+        motors.largeBC.tank(Math.constrain(speed + steer, -100, 100), Math.constrain(speed - steer, -100, 100))
+    }
+    brick.showLargeString(&quot;speed &quot; + speed + &quot; %&quot;, 4)
+    brick.showLargeValue(&quot;steer&quot;, steer, 5)
+    pause(20)
+})
+</code></pre>
+<nav class="pager"><a href="10-clap-o-meter.html">← 10 Clap-o-meter</a><a href="12-secret-treasure-box.html">12 Secret treasure box →</a></nav>
+</article>
+</main>
+<footer class="bottom">
+  <div class="wrap">
+    <p>LEGO® and MINDSTORMS® are trademarks of the LEGO Group, which is not associated with this project. Device images from the Pybricks documentation (MIT licence).</p>
+    <p><a href="https://github.com/faustinopalma/mindstorms-vicky">github.com/faustinopalma/mindstorms-vicky</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

@@ -26,7 +26,7 @@
 | 文件 | 作用 | 用到的端口 |
 |---|---|---|
 | [01-motor-check.ts](01-motor-check.ts) | 电机检查：按中间键，A、B、C、D 依次各转一圈 | A B C D |
-| [02-sensor-dashboard.ts](02-sensor-dashboard.ts) | 传感器面板：在屏幕上显示所有传感器的数值，也用来找光线和声音的阈值 | 1 2 3 4 |
+| [02-sensor-dashboard.ts](02-sensor-dashboard.ts) | 程序块探索器：在屏幕上显示所有传感器的数值（也用来找光线和声音的阈值）；用程序块上的按钮让每个电机转动 | 1 2 3 4 A B C D |
 | [03-bumper.ts](03-bumper.ts) | 碰撞机器人：撞到东西后发出提示音，后退并转弯 | B C 3 |
 | [04-obstacle-avoider.ts](04-obstacle-avoider.ts) | 避障机器人：障碍物近于 20 厘米时停下、后退、转弯 | B C 2 |
 | [05-clap-start.ts](05-clap-start.ts) | 拍手启动：拍一下出发，再拍一下停下 | B C 4 |

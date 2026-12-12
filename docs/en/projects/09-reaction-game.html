@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>09 Reaction game – Vicky&#x27;s robot kit</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="../../assets/img/ev3-brick.png">
+</head>
+<body class="lang-en">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../index.html"><img src="../../assets/img/ev3-brick.png" alt=""><span>Vicky's robot kit</span></a>
+    <nav class="menu">
+      <a href="../index.html">Home</a>
+      <a href="../guide.html">Guide</a>
+      <a class="active" href="../index.html#projects">Projects</a>
+      <a href="../index.html#print">Print</a>
+    </nav>
+    <nav class="langs"><a href="../../projects/09-reaction-game.html" lang="zh-CN">中文</a><a class="current" href="09-reaction-game.html" lang="en">English</a><a href="../../it/projects/09-reaction-game.html" lang="it">Italiano</a></nav>
+  </div>
+</header>
+<main>
+<article class="wrap project">
+<p class="crumbs"><a href="../index.html#projects">← All projects</a></p>
+<div class="project-head">
+  <img src="../../assets/img/nxt-touch.png" alt="">
+  <div><h1><span class="num">09</span> Reaction game</h1><span class="stars" title="★">★</span><p class="lead">Press the touch sensor when the light turns green; shows your time and the best time</p></div>
+</div>
+<div class="two">
+  <div><h2>How to build and play</h2><p>Reaction game. Press the touch sensor to start, wait while the light is red, and press again as soon as it turns green. The screen shows your time in milliseconds and the best time. Pressing too early loses the round. No building needed: play with friends and see who is fastest.</p></div>
+  <div><h2>Ports</h2><ul class="plain portlist"><li><span class='chip'>3</span> Touch sensor</li></ul></div>
+</div>
+<h2>How to use it</h2>
+<ol class="steps"><li>In BrickCode create a project and add the extension <code>https://github.com/faustinopalma/mindstorms-vicky</code>.</li><li>Click <strong>JavaScript</strong> at the top and delete the code that is there.</li><li>Click <strong>Copy code</strong> and paste into BrickCode.</li><li>Switch back to <strong>Blocks</strong>, try it in the simulator, then <strong>Download</strong> it to the brick.</li></ol>
+<div class="code-head"><h2>Program · 09-reaction-game.ts</h2>
+<button class="button copy" data-copied="Copied">Copy code</button>
+<a class="button" href="https://github.com/faustinopalma/mindstorms-vicky/blob/main/examples/09-reaction-game.ts">View on GitHub</a></div>
+<pre class="code"><code>// EN: Reaction game. Press the touch sensor to start, wait while the light is red, and press again as soon as
+//     it turns green. The screen shows your time in milliseconds and the best time. Pressing too early
+//     loses the round. No building needed: play with friends and see who is fastest.
+// 中文：反应速度游戏。按一下触碰传感器开始，灯是红色时等待，灯一变绿就马上再按。
+//     屏幕会显示你的反应时间（毫秒）和最好成绩。按早了这一轮就输了。
+//     不需要搭建：可以和朋友比一比谁最快。
+// IT: Gioco dei riflessi. Premi il sensore di contatto per iniziare, aspetta finché la luce è rossa e premi di
+//     nuovo appena diventa verde. Lo schermo mostra il tempo in millisecondi e il record. Chi preme troppo
+//     presto perde il turno. Non serve costruire nulla: sfida gli amici.
+//
+// Ports / 端口 / Porte: 3 = touch 触碰 contatto
+
+let best = 0
+
+brick.showLargeString(&quot;REACTION GAME&quot;, 1)
+forever(function () {
+    brick.setStatusLight(StatusLight.Off)
+    brick.showLargeString(&quot;touch = start&quot;, 2)
+    sensors.nxtTouch3.pauseUntil(ButtonEvent.Pressed)
+    sensors.nxtTouch3.pauseUntil(ButtonEvent.Released)
+
+    brick.showLargeString(&quot;wait GREEN...&quot;, 2)
+    brick.showLargeString(&quot;&quot;, 3)
+    brick.showLargeString(&quot;&quot;, 4)
+    brick.setStatusLight(StatusLight.Red)
+    let goTime = control.millis() + Math.randomRange(1500, 5000)
+    let early = false
+    while (control.millis() &lt; goTime) {
+        if (sensors.nxtTouch3.isPressed()) {
+            early = true
+            break
+        }
+        pause(5)
+    }
+
+    if (early) {
+        brick.setStatusLight(StatusLight.Orange)
+        brick.showLargeString(&quot;too early!&quot;, 3)
+        music.playSoundEffectUntilDone(sounds.expressionsBoo)
+    } else {
+        brick.setStatusLight(StatusLight.Green)
+        brick.showLargeString(&quot;GO!&quot;, 2)
+        let start = control.millis()
+        while (!(sensors.nxtTouch3.isPressed())) {
+            pause(1)
+        }
+        let time = control.millis() - start
+        brick.showLargeString(&quot;time &quot; + time + &quot; ms&quot;, 3)
+        if (best == 0 || time &lt; best) {
+            best = time
+            brick.showLargeString(&quot;NEW RECORD!&quot;, 4)
+            music.playSoundEffectUntilDone(sounds.expressionsCheering)
+        } else {
+            music.playTone(660, 200)
+        }
+        brick.showLargeString(&quot;best &quot; + best + &quot; ms&quot;, 5)
+    }
+    sensors.nxtTouch3.pauseUntil(ButtonEvent.Released)
+    pause(1000)
+})
+</code></pre>
+<nav class="pager"><a href="08-theremin.html">← 08 Theremin</a><a href="10-clap-o-meter.html">10 Clap-o-meter →</a></nav>
+</article>
+</main>
+<footer class="bottom">
+  <div class="wrap">
+    <p>LEGO® and MINDSTORMS® are trademarks of the LEGO Group, which is not associated with this project. Device images from the Pybricks documentation (MIT licence).</p>
+    <p><a href="https://github.com/faustinopalma/mindstorms-vicky">github.com/faustinopalma/mindstorms-vicky</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

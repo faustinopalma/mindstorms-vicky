@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>07 Distance alarm – Vicky&#x27;s robot kit</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="../../assets/img/ev3-brick.png">
+</head>
+<body class="lang-en">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../index.html"><img src="../../assets/img/ev3-brick.png" alt=""><span>Vicky's robot kit</span></a>
+    <nav class="menu">
+      <a href="../index.html">Home</a>
+      <a href="../guide.html">Guide</a>
+      <a class="active" href="../index.html#projects">Projects</a>
+      <a href="../index.html#print">Print</a>
+    </nav>
+    <nav class="langs"><a href="../../projects/07-distance-alarm.html" lang="zh-CN">中文</a><a class="current" href="07-distance-alarm.html" lang="en">English</a><a href="../../it/projects/07-distance-alarm.html" lang="it">Italiano</a></nav>
+  </div>
+</header>
+<main>
+<article class="wrap project">
+<p class="crumbs"><a href="../index.html#projects">← All projects</a></p>
+<div class="project-head">
+  <img src="../../assets/img/nxt-ultrasonic.png" alt="">
+  <div><h1><span class="num">07</span> Distance alarm</h1><p class="lead">Red light and beep when a hand comes closer than 15 cm, green when it moves away</p></div>
+</div>
+<div class="two">
+  <div><h2>How to build and play</h2><p>Distance alarm. Uses the event blocks of the NXT ultrasonic sensor: the brick light turns red and beeps when a hand comes closer than 15 cm, and turns green again when the hand moves away.</p></div>
+  <div><h2>Ports</h2><ul class="plain portlist"><li><span class='chip'>2</span> Ultrasonic sensor</li></ul></div>
+</div>
+<h2>How to use it</h2>
+<ol class="steps"><li>In BrickCode create a project and add the extension <code>https://github.com/faustinopalma/mindstorms-vicky</code>.</li><li>Click <strong>JavaScript</strong> at the top and delete the code that is there.</li><li>Click <strong>Copy code</strong> and paste into BrickCode.</li><li>Switch back to <strong>Blocks</strong>, try it in the simulator, then <strong>Download</strong> it to the brick.</li></ol>
+<div class="code-head"><h2>Program · 07-distance-alarm.ts</h2>
+<button class="button copy" data-copied="Copied">Copy code</button>
+<a class="button" href="https://github.com/faustinopalma/mindstorms-vicky/blob/main/examples/07-distance-alarm.ts">View on GitHub</a></div>
+<pre class="code"><code>// EN: Distance alarm. Uses the event blocks of the NXT ultrasonic sensor: the brick light turns red and beeps
+//     when a hand comes closer than 15 cm, and turns green again when the hand moves away.
+// 中文：距离警报。使用 NXT 超声波传感器的事件积木：手靠近到 15 厘米以内时，程序块的灯变红并发出提示音；
+//     手移开后，灯重新变绿。
+// IT: Allarme distanza. Usa i blocchi evento del sensore NXT a ultrasuoni: la luce del mattoncino diventa rossa e suona
+//     quando una mano si avvicina a meno di 15 cm, e torna verde quando la mano si allontana.
+//
+// Ports / 端口 / Porte: 2 = ultrasonic 超声波 ultrasuoni
+
+sensors.nxtUltrasonic2.setThreshold(NXTUltrasonicSensorEvent.ObjectNear, 15)
+sensors.nxtUltrasonic2.onEvent(NXTUltrasonicSensorEvent.ObjectNear, function () {
+    brick.setStatusLight(StatusLight.Red)
+    music.playTone(880, 300)
+})
+sensors.nxtUltrasonic2.onEvent(NXTUltrasonicSensorEvent.ObjectDetected, function () {
+    if (sensors.nxtUltrasonic2.distance() &gt; 15) {
+        brick.setStatusLight(StatusLight.Green)
+    }
+})
+forever(function () {
+    brick.showLargeValue(&quot;cm&quot;, sensors.nxtUltrasonic2.distance(), 1)
+    pause(100)
+})
+</code></pre>
+<nav class="pager"><a href="06-line-follower.html">← 06 Line follower</a><a href="08-theremin.html">08 Theremin →</a></nav>
+</article>
+</main>
+<footer class="bottom">
+  <div class="wrap">
+    <p>LEGO® and MINDSTORMS® are trademarks of the LEGO Group, which is not associated with this project. Device images from the Pybricks documentation (MIT licence).</p>
+    <p><a href="https://github.com/faustinopalma/mindstorms-vicky">github.com/faustinopalma/mindstorms-vicky</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

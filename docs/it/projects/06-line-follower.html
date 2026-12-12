@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>06 Segui-linea – Il kit robot di Vicky</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="../../assets/img/ev3-brick.png">
+</head>
+<body class="lang-it">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../index.html"><img src="../../assets/img/ev3-brick.png" alt=""><span>Il kit robot di Vicky</span></a>
+    <nav class="menu">
+      <a href="../index.html">Home</a>
+      <a href="../guide.html">Guida</a>
+      <a class="active" href="../index.html#projects">Progetti</a>
+      <a href="../index.html#print">Da stampare</a>
+    </nav>
+    <nav class="langs"><a href="../../projects/06-line-follower.html" lang="zh-CN">中文</a><a href="../../en/projects/06-line-follower.html" lang="en">English</a><a class="current" href="06-line-follower.html" lang="it">Italiano</a></nav>
+  </div>
+</header>
+<main>
+<article class="wrap project">
+<p class="crumbs"><a href="../index.html#projects">← Tutti i progetti</a></p>
+<div class="project-head">
+  <img src="../../assets/img/nxt-light.png" alt="">
+  <div><h1><span class="num">06</span> Segui-linea</h1><p class="lead">Segue il bordo di una linea nera</p></div>
+</div>
+<div class="two">
+  <div><h2>Come si costruisce e come si gioca</h2><p>Segui linea. Segue il bordo di una linea nera su una superficie bianca. Prima avvia il pannello sensori (02) e annota il valore della luce sul bianco e sul nero; metti in "target" il numero a metà tra i due.</p></div>
+  <div><h2>Porte</h2><ul class="plain portlist"><li><span class='chip'>B</span> Motore B (ruota sinistra)</li><li><span class='chip'>C</span> Motore C (ruota destra)</li><li><span class='chip'>1</span> Sensore di luce</li></ul></div>
+</div>
+<h2>Come si usa</h2>
+<ol class="steps"><li>In BrickCode crea un progetto e aggiungi l'estensione <code>https://github.com/faustinopalma/mindstorms-vicky</code>.</li><li>Fai clic su <strong>JavaScript</strong> in alto e cancella il codice presente.</li><li>Fai clic su <strong>Copia codice</strong> e incolla in BrickCode.</li><li>Torna a <strong>Blocchi</strong>, prova nel simulatore e poi fai <strong>Download</strong> sul mattoncino.</li></ol>
+<div class="code-head"><h2>Programma · 06-line-follower.ts</h2>
+<button class="button copy" data-copied="Copiato">Copia codice</button>
+<a class="button" href="https://github.com/faustinopalma/mindstorms-vicky/blob/main/examples/06-line-follower.ts">Apri su GitHub</a></div>
+<pre class="code"><code>// EN: Line follower. Follows the edge of a black line on a white surface.
+//     First run the sensor dashboard (02) and write down the light value on white and on black;
+//     put the number halfway between them in &quot;target&quot;.
+// 中文：巡线机器人。沿着白色地面上黑线的边缘走。
+//     先运行传感器面板（02），记下白色和黑色上的光线数值，把两者中间的数字填到 &quot;target&quot;。
+// IT: Segui linea. Segue il bordo di una linea nera su una superficie bianca.
+//     Prima avvia il pannello sensori (02) e annota il valore della luce sul bianco e sul nero;
+//     metti in &quot;target&quot; il numero a metà tra i due.
+//
+// Ports / 端口 / Porte: B = left motor 左电机 motore sinistro, C = right motor 右电机 motore destro, 1 = light 光线 luce
+
+let target = 45
+let error = 0
+brick.showLargeString(&quot;Press the&quot;, 1)
+brick.showLargeString(&quot;centre button&quot;, 2)
+brick.buttonEnter.pauseUntil(ButtonEvent.Pressed)
+forever(function () {
+    error = sensors.nxtLight1.light(NXTLightIntensityMode.Reflected) - target
+    motors.largeBC.tank(30 + error, 30 - error)
+    pause(10)
+})
+</code></pre>
+<nav class="pager"><a href="05-clap-start.html">← 05 Via con un applauso</a><a href="07-distance-alarm.html">07 Allarme di distanza →</a></nav>
+</article>
+</main>
+<footer class="bottom">
+  <div class="wrap">
+    <p>LEGO® e MINDSTORMS® sono marchi del Gruppo LEGO, che non è collegato a questo progetto. Immagini dei dispositivi dalla documentazione Pybricks (licenza MIT).</p>
+    <p><a href="https://github.com/faustinopalma/mindstorms-vicky">github.com/faustinopalma/mindstorms-vicky</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

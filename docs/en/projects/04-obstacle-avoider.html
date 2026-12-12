@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>04 Obstacle avoider – Vicky&#x27;s robot kit</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="../../assets/img/ev3-brick.png">
+</head>
+<body class="lang-en">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../index.html"><img src="../../assets/img/ev3-brick.png" alt=""><span>Vicky's robot kit</span></a>
+    <nav class="menu">
+      <a href="../index.html">Home</a>
+      <a href="../guide.html">Guide</a>
+      <a class="active" href="../index.html#projects">Projects</a>
+      <a href="../index.html#print">Print</a>
+    </nav>
+    <nav class="langs"><a href="../../projects/04-obstacle-avoider.html" lang="zh-CN">中文</a><a class="current" href="04-obstacle-avoider.html" lang="en">English</a><a href="../../it/projects/04-obstacle-avoider.html" lang="it">Italiano</a></nav>
+  </div>
+</header>
+<main>
+<article class="wrap project">
+<p class="crumbs"><a href="../index.html#projects">← All projects</a></p>
+<div class="project-head">
+  <img src="../../assets/img/nxt-ultrasonic.png" alt="">
+  <div><h1><span class="num">04</span> Obstacle avoider</h1><p class="lead">Stops, backs up and turns when an obstacle is closer than 20 cm</p></div>
+</div>
+<div class="two">
+  <div><h2>How to build and play</h2><p>Obstacle avoider. Drives forward; when the ultrasonic sensor sees something closer than 20 cm, it stops, backs up and turns, without touching the obstacle.</p></div>
+  <div><h2>Ports</h2><ul class="plain portlist"><li><span class='chip'>B</span> Motor B (left wheel)</li><li><span class='chip'>C</span> Motor C (right wheel)</li><li><span class='chip'>2</span> Ultrasonic sensor</li></ul></div>
+</div>
+<h2>How to use it</h2>
+<ol class="steps"><li>In BrickCode create a project and add the extension <code>https://github.com/faustinopalma/mindstorms-vicky</code>.</li><li>Click <strong>JavaScript</strong> at the top and delete the code that is there.</li><li>Click <strong>Copy code</strong> and paste into BrickCode.</li><li>Switch back to <strong>Blocks</strong>, try it in the simulator, then <strong>Download</strong> it to the brick.</li></ol>
+<div class="code-head"><h2>Program · 04-obstacle-avoider.ts</h2>
+<button class="button copy" data-copied="Copied">Copy code</button>
+<a class="button" href="https://github.com/faustinopalma/mindstorms-vicky/blob/main/examples/04-obstacle-avoider.ts">View on GitHub</a></div>
+<pre class="code"><code>// EN: Obstacle avoider. Drives forward; when the ultrasonic sensor sees something closer than 20 cm,
+//     it stops, backs up and turns, without touching the obstacle.
+// 中文：避障机器人。机器人向前走；当超声波传感器看到 20 厘米以内的东西时，它会停下、后退并转弯，
+//     不会碰到障碍物。
+// IT: Evita ostacoli. Va avanti; quando il sensore a ultrasuoni vede qualcosa a meno di 20 cm,
+//     si ferma, torna indietro e gira senza toccare l&#x27;ostacolo.
+//
+// Ports / 端口 / Porte: B = left motor 左电机 motore sinistro, C = right motor 右电机 motore destro,
+//                       2 = ultrasonic 超声波 ultrasuoni
+
+brick.showLargeString(&quot;Press the&quot;, 1)
+brick.showLargeString(&quot;centre button&quot;, 2)
+brick.buttonEnter.pauseUntil(ButtonEvent.Pressed)
+forever(function () {
+    if (sensors.nxtUltrasonic2.distance() &lt; 20) {
+        motors.largeBC.stop()
+        music.playTone(440, 200)
+        motors.largeBC.tank(-40, -40, 1, MoveUnit.Rotations)
+        motors.largeBC.tank(40, -40, 1, MoveUnit.Rotations)
+    } else {
+        motors.largeBC.tank(50, 50)
+    }
+    pause(20)
+})
+</code></pre>
+<nav class="pager"><a href="03-bumper.html">← 03 Bumper robot</a><a href="05-clap-start.html">05 Clap start →</a></nav>
+</article>
+</main>
+<footer class="bottom">
+  <div class="wrap">
+    <p>LEGO® and MINDSTORMS® are trademarks of the LEGO Group, which is not associated with this project. Device images from the Pybricks documentation (MIT licence).</p>
+    <p><a href="https://github.com/faustinopalma/mindstorms-vicky">github.com/faustinopalma/mindstorms-vicky</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

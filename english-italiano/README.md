@@ -15,6 +15,8 @@ A LEGO MINDSTORMS robot kit for Vicky: one EV3 brick plus four motors and the to
 
 | Item | Location |
 |---|---|
+| Online guide (website) | <https://faustinopalma.github.io/mindstorms-vicky/en/> |
+| Printable A4 booklet (PDF) | [English](../docs/print/vicky-robot-kit-en.pdf) · [中文](../docs/print/vicky-robot-kit-zh.pdf) |
 | User guide: how each device works, testing, programming, projects | [EV3-NXT-Guide.md](EV3-NXT-Guide.md) |
 | Seventeen BrickCode example programs (comments in Chinese, English and Italian) | [../examples/](../examples/) |
 | BrickCode extension *nxt-ultrasonic* | repository root ([nxt-ultrasonic.ts](../nxt-ultrasonic.ts)) |
@@ -42,7 +44,7 @@ To use an example: create a project, add the extension, switch to **JavaScript**
 | File | What it does | Ports |
 |---|---|---|
 | [01-motor-check.ts](../examples/01-motor-check.ts) | Press the centre button: A, B, C, D turn one rotation each | A B C D |
-| [02-sensor-dashboard.ts](../examples/02-sensor-dashboard.ts) | Shows every sensor value on the screen; use it to find thresholds | 1 2 3 4 |
+| [02-sensor-dashboard.ts](../examples/02-sensor-dashboard.ts) | Brick explorer: shows every sensor value on the screen (also to find thresholds); the brick buttons turn each motor | 1 2 3 4 A B C D |
 | [03-bumper.ts](../examples/03-bumper.ts) | Drives until it bumps into something, then beeps, backs up and turns | B C 3 |
 | [04-obstacle-avoider.ts](../examples/04-obstacle-avoider.ts) | Stops, backs up and turns when an obstacle is closer than 20 cm | B C 2 |
 | [05-clap-start.ts](../examples/05-clap-start.ts) | One clap starts the robot, the next one stops it | B C 4 |
@@ -97,6 +99,8 @@ BrickCode includes blocks for the NXT touch, light and sound sensors, but not fo
 
 **Releasing a new version.** BrickCode loads the latest Git tag of the extension. After a change, increase `version` in [pxt.json](../pxt.json) and push a matching tag (for example `v1.0.2`).
 
+**Updating the website and PDFs.** [site/build.py](../site/build.py) generates the GitHub Pages site (`docs/`) and the booklets from the texts in [site/content.py](../site/content.py), the example programs and the README tables. Run `.venv\Scripts\python.exe site\build.py --pdf` (needs the Python packages `markdown` and `segno`; Microsoft Edge prints the PDFs).
+
 ### Licence
 
 Code: [MIT](../LICENSE). Device images from the Pybricks documentation (<https://github.com/pybricks/pybricks-api>), MIT licence, © The Pybricks Authors. LEGO® and MINDSTORMS® are trademarks of the LEGO Group, which is not associated with this project.
@@ -111,6 +115,8 @@ Un set robotico LEGO MINDSTORMS per Vicky: un mattoncino EV3 con quattro motori 
 
 | Cosa | Dove |
 |---|---|
+| Guida online (sito) | <https://faustinopalma.github.io/mindstorms-vicky/it/> |
+| Libretto A4 da stampare (PDF) | [Italiano](../docs/print/vicky-robot-kit-it.pdf) · [中文](../docs/print/vicky-robot-kit-zh.pdf) |
 | Guida: come funziona ogni dispositivo, prove, programmazione, progetti | [Guida-EV3-NXT.md](Guida-EV3-NXT.md) |
 | Diciassette programmi di esempio per BrickCode (commenti in cinese, inglese e italiano) | [../examples/](../examples/) |
 | Estensione BrickCode *nxt-ultrasonic* | radice del repository ([nxt-ultrasonic.ts](../nxt-ultrasonic.ts)) |
@@ -138,7 +144,7 @@ Per usare un esempio: crea un progetto, aggiungi l'estensione, passa a **JavaScr
 | File | Cosa fa | Porte |
 |---|---|---|
 | [01-motor-check.ts](../examples/01-motor-check.ts) | Premi il pulsante centrale: A, B, C, D fanno un giro ciascuno | A B C D |
-| [02-sensor-dashboard.ts](../examples/02-sensor-dashboard.ts) | Mostra sullo schermo i valori di tutti i sensori; serve a trovare le soglie | 1 2 3 4 |
+| [02-sensor-dashboard.ts](../examples/02-sensor-dashboard.ts) | Esploratore del mattoncino: mostra sullo schermo i valori di tutti i sensori (serve anche a trovare le soglie); i pulsanti del mattoncino fanno girare ogni motore | 1 2 3 4 A B C D |
 | [03-bumper.ts](../examples/03-bumper.ts) | Va avanti finché urta qualcosa, poi suona, torna indietro e gira | B C 3 |
 | [04-obstacle-avoider.ts](../examples/04-obstacle-avoider.ts) | Si ferma, torna indietro e gira quando un ostacolo è a meno di 20 cm | B C 2 |
 | [05-clap-start.ts](../examples/05-clap-start.ts) | Un battito di mani lo fa partire, il successivo lo ferma | B C 4 |
@@ -192,6 +198,8 @@ BrickCode ha i blocchi per i sensori NXT di contatto, luce e suono, ma non per q
 | `mostra valore grande "light" = 0 alla riga 1` | `brick.showLargeValue("light", 0, 1)` |
 
 **Pubblicare una nuova versione.** BrickCode carica l'ultimo tag Git dell'estensione. Dopo una modifica, aumenta `version` in [pxt.json](../pxt.json) e pubblica un tag corrispondente (per esempio `v1.0.2`).
+
+**Aggiornare il sito e i PDF.** [site/build.py](../site/build.py) genera il sito GitHub Pages (`docs/`) e i libretti a partire dai testi in [site/content.py](../site/content.py), dai programmi di esempio e dalle tabelle dei README. Esegui `.venv\Scripts\python.exe site\build.py --pdf` (servono i pacchetti Python `markdown` e `segno`; i PDF li stampa Microsoft Edge).
 
 ### Licenza
 

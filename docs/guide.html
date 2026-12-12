@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>使用指南 – Vicky 的机器人套装</title>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="icon" href="assets/img/ev3-brick.png">
+</head>
+<body class="lang-zh">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="index.html"><img src="assets/img/ev3-brick.png" alt=""><span>Vicky 的机器人套装</span></a>
+    <nav class="menu">
+      <a href="index.html">首页</a>
+      <a class="active" href="guide.html">使用指南</a>
+      <a href="index.html#projects">项目</a>
+      <a href="index.html#print">打印版</a>
+    </nav>
+    <nav class="langs"><a class="current" href="guide.html" lang="zh-CN">中文</a><a href="en/guide.html" lang="en">English</a><a href="it/guide.html" lang="it">Italiano</a></nav>
+  </div>
+</header>
+<main>
+<article class="wrap guide"><h1 id="乐高-mindstorms-ev3-程序块--nxt-电机和传感器--使用指南">乐高 MINDSTORMS EV3 程序块 + NXT 电机和传感器 – 使用指南</h1>
+<p><img alt="EV3 程序块、NXT 电机和四个 NXT 传感器" src="assets/img/kit-overview.png" /></p>
+<p>这套组件包括一个 <strong>EV3 程序块</strong>（机器人的电脑）和六个来自上一代 MINDSTORMS 的 <strong>NXT</strong> 设备。本指南介绍每个部件的工作原理、怎样连接、怎样不写程序就能测试，以及怎样编程。</p>
+<h2 id="目录">目录</h2>
+<ol>
+<li><a href="#1-套装里有什么">套装里有什么</a></li>
+<li><a href="#2-ev3-程序块">EV3 程序块</a></li>
+<li><a href="#3-连接电机和传感器">连接电机和传感器</a></li>
+<li><a href="#4-nxt-伺服电机4">NXT 伺服电机（×4）</a></li>
+<li><a href="#5-触碰传感器">触碰传感器</a></li>
+<li><a href="#6-光线传感器">光线传感器</a></li>
+<li><a href="#7-声音传感器">声音传感器</a></li>
+<li><a href="#8-超声波传感器测距离">超声波传感器（测距离）</a></li>
+<li><a href="#9-不编程也能测试">不编程也能测试</a></li>
+<li><a href="#10-给机器人编程">给机器人编程</a></li>
+<li><a href="#11-第一批项目">第一批项目</a></li>
+<li><a href="#12-常见问题和保养">常见问题和保养</a></li>
+</ol>
+<hr />
+<h2 id="1-套装里有什么">1. 套装里有什么</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>图片</th>
+<th>设备</th>
+<th>乐高零件号</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img alt="" src="assets/img/ev3-brick.png" /></td>
+<td>EV3 智能程序块</td>
+<td>45500</td>
+<td>机器人的电脑：运行程序、读取传感器、驱动电机</td>
+</tr>
+<tr>
+<td><img alt="" src="assets/img/nxt-motor.png" /></td>
+<td>NXT 互动伺服电机（×4）</td>
+<td>9842</td>
+<td>让轮子、手臂和抓手转动，并测量转了多少</td>
+</tr>
+<tr>
+<td><img alt="" src="assets/img/nxt-touch.png" /></td>
+<td>NXT 触碰传感器</td>
+<td>9843</td>
+<td>一个按钮：按下或松开</td>
+</tr>
+<tr>
+<td><img alt="" src="assets/img/nxt-light.png" /></td>
+<td>NXT 光线传感器</td>
+<td>9844</td>
+<td>测量亮度（表面的深浅、房间的光线）</td>
+</tr>
+<tr>
+<td><img alt="" src="assets/img/nxt-sound.png" /></td>
+<td>NXT 声音传感器</td>
+<td>9845</td>
+<td>测量周围声音有多响</td>
+</tr>
+<tr>
+<td><img alt="" src="assets/img/nxt-ultrasonic.png" /></td>
+<td>NXT 超声波传感器</td>
+<td>9846</td>
+<td>像蝙蝠一样测量与物体的距离</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>NXT 和 EV3 可以一起用。</strong> 所有 NXT 电机和这四个 NXT 传感器都能接在 EV3 程序块上，用同样的连接线，程序块会自动识别它们。</p>
+<hr />
+<h2 id="2-ev3-程序块">2. EV3 程序块</h2>
+<p><img alt="EV3 程序块" src="assets/img/ev3-brick.png" /></p>
+<h3 id="里面有什么">里面有什么</h3>
+<ul>
+<li>一台小电脑（300 MHz ARM9 处理器，运行 Linux），64 MB 内存，16 MB 存储空间</li>
+<li>一块黑白屏幕（178 × 128 像素）和一个扬声器</li>
+<li>六个按钮，按钮后面有一个状态灯</li>
+<li>下边有 <strong>4 个输入端口（1、2、3、4）</strong>，接传感器</li>
+<li>上边有 <strong>4 个输出端口（A、B、C、D）</strong>，接电机</li>
+<li>上边有一个 <strong>mini-USB 接口</strong>（标着 PC），用来连接电脑</li>
+<li>侧面有一个 <strong>USB 主机接口</strong> 和一个 <strong>microSD 卡槽</strong></li>
+<li>内置蓝牙；插上 USB 无线网卡后可以用 Wi-Fi</li>
+</ul>
+<h3 id="电源">电源</h3>
+<p>程序块用 <strong>6 节 AA（5 号）电池</strong> 或 <strong>EV3 充电电池</strong>（45501）。也可以用 AA 镍氢充电电池，但电压低一些，电机会转得稍慢。如果几周不用，请把 AA 电池取出来。</p>
+<h3 id="按钮">按钮</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>按钮</th>
+<th>位置</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>中间键（深色方块）</td>
+<td>正中间</td>
+<td>开机；确认（OK）；启动程序</td>
+</tr>
+<tr>
+<td>上 / 下 / 左 / 右</td>
+<td>中间键四周</td>
+<td>在菜单里移动</td>
+</tr>
+<tr>
+<td>返回键</td>
+<td>屏幕下方左上角的灰色小按钮</td>
+<td>返回；停止正在运行的程序；关机</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>开机：</strong> 按中间键，启动大约需要 30 秒。</li>
+<li><strong>关机：</strong> 在主屏幕按 <strong>返回键</strong>，选 <strong>✓</strong>，再按中间键。</li>
+<li><strong>停止程序：</strong> 按 <strong>返回键</strong>。</li>
+</ul>
+<h3 id="状态灯">状态灯</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>颜色</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>绿色常亮</td>
+<td>准备好了</td>
+</tr>
+<tr>
+<td>绿色闪烁</td>
+<td>程序正在运行</td>
+</tr>
+<tr>
+<td>橙色常亮</td>
+<td>准备好了，但需要注意（例如电量低）</td>
+</tr>
+<tr>
+<td>橙色闪烁</td>
+<td>程序正在运行，需要注意</td>
+</tr>
+<tr>
+<td>红色常亮</td>
+<td>正在启动、更新或关机</td>
+</tr>
+<tr>
+<td>红色闪烁</td>
+<td>忙</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="主菜单的选项卡">主菜单的选项卡</h3>
+<p>程序块的菜单是英文的。屏幕上方有四个选项卡：</p>
+<ol>
+<li><strong>Run Recent</strong> – 最近运行过的程序</li>
+<li><strong>File Navigation</strong> – 程序块上所有的程序和文件</li>
+<li><strong>Brick Apps</strong> – 自带的小工具：<em>Port View</em>（端口查看）、<em>Motor Control</em>（电机控制）、<em>IR Control</em>、<em>Brick Program</em>、<em>Brick Datalog</em></li>
+<li><strong>Settings</strong> – 音量、休眠时间、蓝牙、Wi-Fi，以及 <strong>Brick Info</strong>（固件版本和剩余空间）</li>
+</ol>
+<hr />
+<h2 id="3-连接电机和传感器">3. 连接电机和传感器</h2>
+<ul>
+<li><strong>电机接 A、B、C、D。</strong> <strong>传感器接 1、2、3、4。</strong></li>
+<li>插头的卡扣偏在一边，只能从一个方向插进去。推到听见“咔哒”一声；拔的时候先按住卡扣。</li>
+<li>旧的 NXT 连接线和新的 EV3 连接线可以互换。</li>
+</ul>
+<p>下面的接法适合大多数机器人，本指南和<a href="index.html#projects">示例程序</a>都用这种接法：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>端口</th>
+<th>设备</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B</td>
+<td>左轮电机</td>
+</tr>
+<tr>
+<td>C</td>
+<td>右轮电机</td>
+</tr>
+<tr>
+<td>A</td>
+<td>备用电机（手臂、抓手）</td>
+</tr>
+<tr>
+<td>D</td>
+<td>备用电机</td>
+</tr>
+<tr>
+<td>1</td>
+<td>光线传感器</td>
+</tr>
+<tr>
+<td>2</td>
+<td>超声波传感器</td>
+</tr>
+<tr>
+<td>3</td>
+<td>触碰传感器</td>
+</tr>
+<tr>
+<td>4</td>
+<td>声音传感器</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="4-nxt-伺服电机4">4. NXT 伺服电机（×4）</h2>
+<p><img alt="NXT 电机" src="assets/img/nxt-motor.png" /></p>
+<h3 id="工作原理">工作原理</h3>
+<p>白色外壳里有一个小电动机和一组齿轮，齿轮让橙色的转盘转得更慢、力气更大。电机里面还有一个 <strong>转动传感器</strong>：一个带缝隙的圆盘和一道光束，用来数转盘转了多少，精度是 <strong>1 度</strong>。所以程序块可以做到“正好转 360 度”或“正好转 2.5 圈”，还能让两个轮子保持同样的速度，让机器人走直线。</p>
+<ul>
+<li>最高速度：电池充足时大约每分钟 160–170 圈</li>
+<li>橙色转盘中间有一个十字轴孔，周围有四个销孔</li>
+<li>电机外壳上的孔用来把电机固定在机器人的车架上</li>
+</ul>
+<h3 id="怎么用">怎么用</h3>
+<ul>
+<li>在 EV3 上，NXT 电机的用法和 <strong>EV3 大型电机</strong> 一样。在所有程序里都选“大型电机”（large motor）。</li>
+<li>可以按 <strong>功率或速度</strong>（例如 50 %）、<strong>时间</strong>（2 秒）、<strong>角度</strong>（90°）或 <strong>圈数</strong>（3 圈）来控制它。</li>
+<li>动作结束时可以选 <strong>刹车</strong>（brake，立刻停住并保持位置）或 <strong>滑行</strong>（coast，慢慢自己停下）。</li>
+<li>做小车时用两个电机（B 和 C），再用“坦克”（tank）或“转向”（steer）积木同时控制它们。</li>
+</ul>
+<h3 id="小提示">小提示</h3>
+<ul>
+<li>不要让电机长时间卡住不动（例如机器人全速顶着墙）。这样会浪费电，还会让电机发热。</li>
+<li>如果机器人本该直走却在转圈，检查两个电机是否装成同一个方向。如果有一个是反着装的，就在程序里把它的方向反过来。</li>
+</ul>
+<hr />
+<h2 id="5-触碰传感器">5. 触碰传感器</h2>
+<p><img alt="触碰传感器" src="assets/img/nxt-touch.png" /></p>
+<h3 id="工作原理_1">工作原理</h3>
+<p>橙色十字头是一根带弹簧的小推杆。按下去时，传感器里的开关就会接通。程序块能读到两种状态：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>状态</th>
+<th>数值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>松开</td>
+<td>0</td>
+</tr>
+<tr>
+<td>按下</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<p>程序还能识别 <strong>碰一下</strong>：按下后很快又松开，就像点一下鼠标。</p>
+<h3 id="怎么用_1">怎么用</h3>
+<ul>
+<li>当 <strong>启动按钮</strong>：程序一直等到传感器被按下。</li>
+<li>当 <strong>保险杠</strong>：把它装在机器人前面，在十字孔里插一根梁或轴，机器人撞到墙时就会按下它。按下后，机器人后退并转弯。</li>
+<li>当 <strong>限位开关</strong>：手臂碰到传感器时停止。</li>
+</ul>
+<p>在橙色十字孔里插一根梁或轴，可以扩大能感应的范围。</p>
+<hr />
+<h2 id="6-光线传感器">6. 光线传感器</h2>
+<p><img alt="光线传感器" src="assets/img/nxt-light.png" /></p>
+<h3 id="工作原理_2">工作原理</h3>
+<p>前面有两个小镜头：</p>
+<ul>
+<li>一个 <strong>红色 LED</strong>，照亮传感器前面的表面；</li>
+<li>一个 <strong>光线探测器</strong>（光敏三极管），测量反射回来的光有多少。</li>
+</ul>
+<p>白色表面反射的光多，黑色表面反射的光少。程序块把测量结果换算成 <strong>0（暗）到 100（亮）</strong> 的数值。</p>
+<h3 id="两种模式">两种模式</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>模式</th>
+<th>LED</th>
+<th>测量什么</th>
+<th>常见用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>反射光</td>
+<td>亮</td>
+<td>表面反射回来的光</td>
+<td>巡黑线；在桌子边缘停下</td>
+</tr>
+<tr>
+<td>环境光</td>
+<td>灭</td>
+<td>房间里的光</td>
+<td>关灯时机器人有反应，或者跟着手电筒走</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="怎么用_2">怎么用</h3>
+<ul>
+<li>巡线时让它 <strong>朝下，离地面大约 0.5–1 厘米</strong>。</li>
+<li>数值会随表面和房间光线变化。使用前先 <strong>测一下</strong>（见第 9 节的 Port View）黑色和白色上的数值，程序里用两者中间的数作为阈值。例如：黑色 = 30，白色 = 60 → 阈值 = 45。</li>
+<li>它只能看出亮度：一张红纸和一张绿纸可能得到差不多的数值。</li>
+</ul>
+<hr />
+<h2 id="7-声音传感器">7. 声音传感器</h2>
+<p><img alt="声音传感器" src="assets/img/nxt-sound.png" /></p>
+<h3 id="工作原理_3">工作原理</h3>
+<p>橙色海绵后面有一个 <strong>麦克风</strong>。传感器测量声音 <strong>有多响</strong>，范围是 <strong>0（安静）到 100（很响，大约 90 分贝）</strong>。它不会录音，也听不懂说话，只测量音量。</p>
+<h3 id="两种模式_1">两种模式</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>模式</th>
+<th>测量什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>dB</td>
+<td>所有声音，包括人耳几乎听不到的</td>
+</tr>
+<tr>
+<td>dBA</td>
+<td>按人耳的感受加权的声音（适合人声和拍手）</td>
+</tr>
+</tbody>
+</table></div>
+<p>大致数值：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>情况</th>
+<th>数值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>安静的房间</td>
+<td>4–5</td>
+</tr>
+<tr>
+<td>远处有人说话</td>
+<td>5–10</td>
+</tr>
+<tr>
+<td>在传感器旁边正常说话</td>
+<td>10–30</td>
+</tr>
+<tr>
+<td>喊叫、拍手、大声的音乐</td>
+<td>30–100</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="怎么用_3">怎么用</h3>
+<ul>
+<li><strong>拍手启动：</strong> 程序一直等到数值超过某个值（例如 60）。</li>
+<li><strong>噪音计：</strong> 把数值显示在屏幕上。</li>
+<li>电机的声音也会被听到。把传感器装得离电机远一点，或者在机器人移动时不理会它的读数。</li>
+</ul>
+<hr />
+<h2 id="8-超声波传感器测距离">8. 超声波传感器（测距离）</h2>
+<p><img alt="超声波传感器" src="assets/img/nxt-ultrasonic.png" /></p>
+<h3 id="工作原理_4">工作原理</h3>
+<p>两只“眼睛”其实是一个 <strong>超声波</strong> 喇叭和一个超声波麦克风（40 kHz，人耳听不到）。一只眼睛发出很短的声音脉冲，另一只听回声。回声回来得越慢，物体就越远。蝙蝠和汽车的倒车雷达用的也是这个原理。</p>
+<ul>
+<li>范围：<strong>0–255 厘米</strong>；大约 <strong>5 到 150 厘米</strong> 之间最可靠</li>
+<li>精度：大约 <strong>±3 厘米</strong></li>
+<li>前面什么都没有时，传感器返回 <strong>255 厘米</strong></li>
+</ul>
+<h3 id="怎么用_4">怎么用</h3>
+<ul>
+<li>让它朝前，装在和要探测的障碍物差不多高的位置。</li>
+<li>对 <strong>正对着传感器的硬而平的表面</strong>（墙、盒子）效果最好。软的东西（靠垫、衣服）、细的东西（椅子腿）和斜着的表面，可能读数不准或读不到。</li>
+<li>两个超声波传感器对着同一个地方时会互相干扰。</li>
+<li>常见用法：障碍物近于 20 厘米时停下或转弯；跟着手走；测量房间大小。</li>
+</ul>
+<hr />
+<h2 id="9-不编程也能测试">9. 不编程也能测试</h2>
+<p>程序块有自带的工具，可以检查每个部件是否正常。</p>
+<h3 id="port-view端口查看">Port View（端口查看）</h3>
+<ol>
+<li>接好传感器和电机。</li>
+<li>在程序块上进入 <strong>Brick Apps → Port View</strong>。</li>
+<li>屏幕上有八个小方框：上面一排是端口 A–D，下面一排是端口 1–4。每个方框显示识别到的设备和当前数值。</li>
+<li>用方向键选择端口，按中间键切换模式（例如反射光和环境光）。</li>
+</ol>
+<p>试一试：</p>
+<ul>
+<li>按触碰传感器：0 → 1。</li>
+<li>把光线传感器从白纸移到黑线上：数值会变。</li>
+<li>在声音传感器旁边拍手：数值跳高。</li>
+<li>在超声波传感器前面移动手：距离会变。</li>
+<li>用手转动电机的转盘：角度数会变。</li>
+</ul>
+<p>用同样的方法可以找到光线传感器的黑白数值和声音传感器的阈值。</p>
+<h3 id="motor-control电机控制">Motor Control（电机控制）</h3>
+<p><strong>Brick Apps → Motor Control</strong> 不用程序，用方向键就能让电机转动。用它检查每个电机是否正常、转动方向是否正确。</p>
+<hr />
+<h2 id="10-给机器人编程">10. 给机器人编程</h2>
+<p>乐高已经不再更新 EV3 的编程软件。推荐两个免费工具：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th><strong>BrickCode</strong>（MakeCode）</th>
+<th><strong>Pybricks EV3 MicroPython</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>方式</td>
+<td>彩色积木，或 JavaScript</td>
+<td>用 Python 写代码</td>
+</tr>
+<tr>
+<td>适合</td>
+<td>初学者，8 岁以上</td>
+<td>想学 Python 的大孩子和成年人</td>
+</tr>
+<tr>
+<td>在哪里用</td>
+<td>浏览器，<a href="https://brickcode.org">brickcode.org</a></td>
+<td>电脑上的 Visual Studio Code + 程序块里的 microSD 卡</td>
+</tr>
+<tr>
+<td>模拟器</td>
+<td>有，在屏幕上</td>
+<td>没有</td>
+</tr>
+<tr>
+<td>NXT 电机</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>NXT 触碰</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>NXT 光线</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>NXT 声音</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>NXT 超声波</td>
+<td>✅ 需要 <em>mindstorms-vicky</em> 扩展（见 10.1）</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>语言</td>
+<td>界面和积木有多种语言，包括简体中文</td>
+<td>命令是英文</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>建议的学习顺序：</strong> 先用 BrickCode，它支持这套组件里的所有设备。以后想学 Python 时再用 Pybricks。</p>
+<h3 id="101-brickcode在浏览器里拼积木">10.1 BrickCode（在浏览器里拼积木）</h3>
+<p>BrickCode 是由社区维护的 Microsoft MakeCode for EV3。</p>
+<p><strong>要求：</strong> 程序块固件 <strong>1.10E</strong> 或更新。在 <strong>Settings → Brick Info</strong> 里可以看到版本。如果版本更旧，用乐高的固件更新工具（EV3 Device Manager 或 EV3 Lab）更新。</p>
+<ol>
+<li>用 Edge 或 Chrome 打开 <a href="https://brickcode.org">brickcode.org</a>。如果界面不是中文，点 <strong>齿轮图标 → Language</strong>，选 <strong>简体中文</strong>。然后点 <strong>新建项目</strong>。</li>
+<li>添加这套组件的扩展（每个项目都要添加一次）：
+   - <strong>齿轮图标 → 扩展</strong>；
+   - 在搜索框里粘贴 <code>https://github.com/faustinopalma/mindstorms-vicky</code>，按回车；
+   - 点 <strong>nxt-ultrasonic</strong> 卡片。</li>
+</ol>
+<p>这个扩展会加入 NXT 超声波传感器的积木，同时也会加载 NXT 触碰、光线和声音传感器的积木。它们都在 <strong>传感器 → NXT</strong> 里。
+3. 拖动积木来编写程序。左边的模拟器会显示程序运行的效果；拖动传感器下面的滑块可以改变它的数值。
+4. 点 <strong>下载</strong>，保存 <code>.uf2</code> 文件。
+5. 用 mini-USB 线连接程序块。电脑上会出现一个名为 <strong>EV3</strong> 的驱动器，把 <code>.uf2</code> 文件复制进去。驱动器会消失一下，复制完成后 <strong>程序会自动运行</strong>。
+6. 以后想再次运行：在程序块上打开 <strong>File Navigation → BrkProg_SAVE</strong>，选中程序，按中间键。按 <strong>返回键</strong> 停止。</p>
+<p>常用积木（按中文界面里实际显示的文字；有些积木没有翻译，仍是英文）：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>分类</th>
+<th>积木</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>程序块</td>
+<td><code>pause until button enter pressed</code></td>
+<td>等待中间键</td>
+</tr>
+<tr>
+<td>程序块</td>
+<td><code>show string</code> / <code>show value</code></td>
+<td>在屏幕上显示文字（请用英文或数字：程序块屏幕只能显示拉丁字母）</td>
+</tr>
+<tr>
+<td>程序块</td>
+<td><code>显示大号字符串</code> / <code>显示大号数值</code></td>
+<td>用大字显示文字：6 行，每行 14 个字符，离远一点也看得清（来自本套组件的扩展）</td>
+</tr>
+<tr>
+<td>Motors</td>
+<td><code>run large motor A at 50 %</code></td>
+<td>启动一个电机</td>
+</tr>
+<tr>
+<td>Motors</td>
+<td><code>tank motors large motors B+C 50 % 50 %</code></td>
+<td>用两个电机行驶</td>
+</tr>
+<tr>
+<td>Motors</td>
+<td><code>停止所有电机</code></td>
+<td>全部停止</td>
+</tr>
+<tr>
+<td>传感器 → NXT</td>
+<td><code>pause until nxt touch sensor 3 pressed</code></td>
+<td>等待触碰传感器被按下</td>
+</tr>
+<tr>
+<td>传感器 → NXT</td>
+<td><code>nxt light sensor 1 反射光</code></td>
+<td>读取光线数值（0–100）</td>
+</tr>
+<tr>
+<td>传感器 → NXT</td>
+<td><code>nxt sound sensor 4 sound level dBA</code></td>
+<td>读取音量（0–100）</td>
+</tr>
+<tr>
+<td>传感器 → NXT</td>
+<td><code>NXT 超声波 2 距离</code></td>
+<td>读取距离，单位厘米（0–255）</td>
+</tr>
+<tr>
+<td>传感器 → NXT</td>
+<td><code>当 NXT 超声波 2 物体靠近 时</code></td>
+<td>有东西靠近到阈值以内时执行积木</td>
+</tr>
+<tr>
+<td>传感器 → NXT</td>
+<td><code>设置 NXT 超声波 2 物体靠近 为 20</code></td>
+<td>修改阈值（厘米）</td>
+</tr>
+<tr>
+<td>音乐</td>
+<td><code>play tone</code> / <code>play sound effect</code></td>
+<td>发出声音</td>
+</tr>
+</tbody>
+</table></div>
+<p>积木里常见的英文词：<em>pause until</em> = 等待直到，<em>pressed</em> = 按下，<em>run</em> = 运行，<em>stop</em> = 停止，<em>sound level</em> = 音量，<em>show</em> = 显示，<em>at line</em> = 在第几行。</p>
+<p><strong>现成的示例程序。</strong> <a href="index.html#projects">examples</a> 文件夹里有十七个完整的程序，从检查电机、巡线到相扑机器人和雷达，注释有中文、英文和意大利文。使用方法：新建项目，添加扩展（第 2 步），点上方的 <strong>JavaScript</strong>，把代码换成示例的代码，再点回 <strong>方块</strong>。</p>
+<h3 id="102-pybricks-ev3-micropythonpython">10.2 Pybricks EV3 MicroPython（Python）</h3>
+<p>这是乐高教育官方为 EV3 发布、由 Pybricks 团队开发的 Python 系统。它从 microSD 卡启动，所以程序块原来的软件不会被改动：取出卡后，程序块和以前一样启动。</p>
+<p><strong>需要准备：</strong> 一张 4–32 GB 的 microSD 卡（microSDHC）、读卡器、mini-USB 线、一台 Windows 或 Mac 电脑。</p>
+<p><strong>设置（只需一次）：</strong></p>
+<ol>
+<li>安装 <a href="https://code.visualstudio.com/Download">Visual Studio Code</a>。</li>
+<li>在 VS Code 里打开 <strong>扩展</strong>，安装 <strong>LEGO® MINDSTORMS® EV3 MicroPython</strong>。</li>
+<li>从 <a href="https://education.lego.com/en-us/support/mindstorms-ev3/python-for-ev3">乐高教育网站</a> 下载 <strong>EV3 MicroPython microSD 卡镜像</strong>。</li>
+<li>用 <a href="https://etcher.balena.io/">balenaEtcher</a> 把镜像写入 microSD 卡（卡上原有内容会被清除）。</li>
+<li>在程序块关机时插入卡，然后开机。第一次启动需要 1–2 分钟；屏幕上会出现另一个菜单（ev3dev）。</li>
+</ol>
+<p><strong>编写和运行程序：</strong></p>
+<ol>
+<li>在 VS Code 左边栏点 EV3 图标 → <strong>Create a new project</strong>，会出现一个 <code>main.py</code> 文件。</li>
+<li>用 USB 线连接程序块。在左下角的 <strong>EV3DEV DEVICE BROWSER</strong> 面板里点 <strong>Click here to connect to a device</strong>，选择程序块。</li>
+<li>写好程序后按 <strong>F5</strong>：VS Code 会把程序复制到程序块并运行。</li>
+</ol>
+<p>完整文档：<a href="https://pybricks.com/ev3-micropython/">pybricks.com/ev3-micropython</a>。</p>
+<p>包含这套组件所有设备的模板：</p>
+<pre><code class="language-python">#!/usr/bin/env pybricks-micropython
+from pybricks.hubs import EV3Brick
+from pybricks.ev3devices import Motor
+from pybricks.nxtdevices import TouchSensor, LightSensor, SoundSensor, UltrasonicSensor
+from pybricks.parameters import Port, Stop, Color
+from pybricks.robotics import DriveBase
+from pybricks.tools import wait
+
+ev3 = EV3Brick()
+
+# NXT 电机按 EV3 大型电机使用
+left_motor = Motor(Port.B)
+right_motor = Motor(Port.C)
+arm_motor = Motor(Port.A)
+
+touch = TouchSensor(Port.S3)
+sound = SoundSensor(Port.S4)
+light = LightSensor(Port.S1)
+distance = UltrasonicSensor(Port.S2)
+
+# 量一下轮子直径和两个轮子之间的距离（毫米），改成你自己的数值
+robot = DriveBase(left_motor, right_motor, wheel_diameter=56, axle_track=115)
+
+ev3.screen.print(&quot;Ready&quot;)
+ev3.speaker.beep()
+</code></pre>
+<p>主要命令：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>robot.straight(300)</code></td>
+<td>前进 300 毫米（负数 = 后退）</td>
+</tr>
+<tr>
+<td><code>robot.turn(90)</code></td>
+<td>原地转 90 度</td>
+</tr>
+<tr>
+<td><code>robot.drive(150, 0)</code></td>
+<td>以 150 毫米/秒一直走（第二个数是转弯速度）</td>
+</tr>
+<tr>
+<td><code>robot.stop()</code></td>
+<td>停下</td>
+</tr>
+<tr>
+<td><code>arm_motor.run_angle(200, 90)</code></td>
+<td>手臂以每秒 200 度的速度转 90°</td>
+</tr>
+<tr>
+<td><code>touch.pressed()</code></td>
+<td>按下时为 <code>True</code></td>
+</tr>
+<tr>
+<td><code>light.reflection()</code></td>
+<td>反射光 0–100</td>
+</tr>
+<tr>
+<td><code>light.ambient()</code></td>
+<td>环境光 0–100</td>
+</tr>
+<tr>
+<td><code>sound.intensity()</code></td>
+<td>音量 0–100</td>
+</tr>
+<tr>
+<td><code>distance.distance()</code></td>
+<td>距离，单位 <strong>毫米</strong></td>
+</tr>
+<tr>
+<td><code>ev3.screen.print(...)</code></td>
+<td>在屏幕上显示</td>
+</tr>
+<tr>
+<td><code>ev3.speaker.say("hello")</code></td>
+<td>说一个词（英语发音）</td>
+</tr>
+<tr>
+<td><code>wait(1000)</code></td>
+<td>等 1 秒</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="11-第一批项目">11. 第一批项目</h2>
+<p>所有项目都使用<a href="#3-连接电机和传感器">第 3 节</a>的接法和一辆简单的两轮小车（电机接 B 和 C）。可以按乐高“Robot Educator”的搭建说明来搭，也可以搭任何有两个驱动轮、后面有一个万向轮或滑块的小车。</p>
+<p><a href="index.html#projects">examples</a> 文件夹里有同样思路的 BrickCode 程序（拍手启动、巡线、避障、保险杠），可以直接粘贴使用。示例 08–17 是更多的项目：特雷门琴、反应速度游戏、拍手计、遥控车、秘密宝箱、机器宠物、雷达、相扑、画画机器人和分拣机，介绍见<a href="index.html#projects">示例列表</a>。</p>
+<h3 id="项目-1--按按钮出发触碰brickcode">项目 1 – 按按钮出发（触碰，BrickCode）</h3>
+<p>机器人等待触碰传感器被按下，向前走 2 秒，然后播放声音。</p>
+<p>积木：</p>
+<pre><code>当开机时
+    show string &quot;Press the button&quot; at line 1
+    pause until nxt touch sensor 3 pressed
+    tank motors large motors B+C 50 % 50 %
+    等待 2000 ms
+    停止所有电机
+    play sound effect expressions fanfare until done
+</code></pre>
+<h3 id="项目-2--拍一下出发再拍一下停下声音brickcode">项目 2 – 拍一下出发，再拍一下停下（声音，BrickCode）</h3>
+<pre><code>无限循环
+    如果为 (nxt sound sensor 4 sound level dB) &gt; 60 则
+        将 running 设为 (非 running)
+        如果为 running 则
+            tank motors large motors B+C 50 % 50 %
+        否则
+            stop large motors B+C
+        等待 500 ms
+    等待 10 ms
+</code></pre>
+<p>500 ms 的暂停可以避免同一次拍手被算成两次。完整程序：<a href="projects/05-clap-start.html">05-clap-start.ts</a>。</p>
+<h3 id="项目-3--沿黑线走光线python">项目 3 – 沿黑线走（光线，Python）</h3>
+<p>在浅色地板或白纸上贴黑色电工胶带。先用 Port View 测出黑色和白色的数值。</p>
+<pre><code class="language-python">BLACK = 30   # 黑线上测到的数值
+WHITE = 60   # 地板上测到的数值
+threshold = (BLACK + WHITE) / 2
+GAIN = 1.5   # 转向的力度
+
+while True:
+    error = light.reflection() - threshold
+    robot.drive(100, GAIN * error)
+    wait(10)
+</code></pre>
+<p>机器人沿着黑线的边缘走：在黑色上往一边转，在白色上往另一边转。如果它离开了线，把速度（100）调低，或者改一下 <code>GAIN</code>。如果它转错方向，把 <code>GAIN</code> 改成负数。</p>
+<h3 id="项目-4--躲避障碍物超声波python">项目 4 – 躲避障碍物（超声波，Python）</h3>
+<pre><code class="language-python">while True:
+    if distance.distance() &lt; 200:      # 近于 20 厘米
+        robot.stop()
+        ev3.speaker.beep()
+        robot.straight(-100)            # 后退 10 厘米
+        robot.turn(90)                  # 向右转
+    else:
+        robot.drive(150, 0)
+    wait(20)
+</code></pre>
+<h3 id="项目-5--碰碰车触碰--超声波python">项目 5 – 碰碰车（触碰 + 超声波，Python）</h3>
+<p>把触碰传感器装在前面当保险杠。机器人一直往前走，直到看见障碍物或撞上障碍物。</p>
+<pre><code class="language-python">while True:
+    if touch.pressed() or distance.distance() &lt; 150:
+        robot.straight(-150)
+        robot.turn(120)
+    else:
+        robot.drive(150, 0)
+    wait(10)
+</code></pre>
+<h3 id="更多点子">更多点子</h3>
+<ul>
+<li><strong>小夜灯：</strong> 房间变暗时（<code>light.ambient()</code>），手臂电机举起一面小旗。</li>
+<li><strong>卷尺：</strong> 在屏幕上用厘米显示超声波测到的距离。</li>
+<li><strong>桌边守卫：</strong> 光线传感器朝下；到桌子边缘时数值突然变小，机器人停下。先在地板上试。</li>
+<li><strong>机械臂：</strong> 电机 A 和 D 控制手臂和抓手；触碰传感器让手臂停在起始位置。</li>
+</ul>
+<hr />
+<h2 id="12-常见问题和保养">12. 常见问题和保养</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>检查什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>程序块不开机</td>
+<td>电池没电或装反了；换新电池试试</td>
+</tr>
+<tr>
+<td>Port View 里传感器没有显示</td>
+<td>插头插到底了吗？传感器接在 1–4 端口吗？换一根线试试</td>
+</tr>
+<tr>
+<td>电机不转</td>
+<td>电机接在 A–D 端口吗？用 Motor Control 试一下；检查齿轮有没有卡住</td>
+</tr>
+<tr>
+<td>机器人本该直走却在转弯</td>
+<td>有一个电机装反了；轮子大小不一样；轮胎打滑</td>
+</tr>
+<tr>
+<td>超声波一直显示 255 厘米</td>
+<td>范围内没有东西，或者物体是软的、斜的</td>
+</tr>
+<tr>
+<td>光线传感器的数值每天不一样</td>
+<td>房间光线变了：重新测黑色和白色</td>
+</tr>
+<tr>
+<td>BrickCode 下载不了</td>
+<td>固件比 1.10E 旧（用 <a href="https://github.com/faustinopalma/mindstorms-vicky/blob/main/tools/Update-EV3-Firmware.ps1">Update-EV3-Firmware.ps1</a> 或 EV3 Lab 更新）；请用 USB 线</td>
+</tr>
+<tr>
+<td>BrickCode：传感器里没有 NXT 积木</td>
+<td>重新添加扩展（10.1 第 2 步）；每个项目都需要添加</td>
+</tr>
+<tr>
+<td>BrickCode：程序没有运行</td>
+<td>复制完成后会自动运行；想再运行一次，用 <strong>File Navigation → BrkProg_SAVE</strong></td>
+</tr>
+<tr>
+<td>Pybricks：VS Code 找不到程序块</td>
+<td>程序块是从 microSD 卡启动的吗？USB 线接好了吗？等启动完成</td>
+</tr>
+<tr>
+<td>程序块死机</td>
+<td>按住 <strong>返回键</strong>，再同时按住 <strong>中间键 + 左键</strong>；屏幕变黑时松开 <strong>返回键</strong>；出现 “Starting” 时松开 <strong>中间键 + 左键</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>保养：</strong></p>
+<ul>
+<li>拔插头时按住卡扣，不要拉线。</li>
+<li>保持光线传感器的镜头和超声波的“眼睛”干净、没有划痕。</li>
+<li>保持声音传感器的海绵干燥。</li>
+<li>长时间不用时取出 AA 电池，以免漏液损坏触点。</li>
+</ul>
+<hr />
+<h3 id="资料来源">资料来源</h3>
+<ul>
+<li>Pybricks EV3 MicroPython 文档，NXT 设备：<a href="https://pybricks.com/ev3-micropython/nxtdevices.html">https://pybricks.com/ev3-micropython/nxtdevices.html</a></li>
+<li>Pybricks EV3 MicroPython 安装：<a href="https://pybricks.com/ev3-micropython/startinstall.html">https://pybricks.com/ev3-micropython/startinstall.html</a></li>
+<li>BrickCode（pxt-ev3）v1.6.0 发布说明，NXT 传感器支持：<a href="https://forum.makecode.com/t/brickcode-pxt-ev3-v1-6-0-released/46912">https://forum.makecode.com/t/brickcode-pxt-ev3-v1-6-0-released/46912</a></li>
+<li>BrickCode 源代码：<a href="https://github.com/THEb0nny/pxt-ev3">https://github.com/THEb0nny/pxt-ev3</a></li>
+<li>本套组件的项目（NXT 超声波扩展和示例）：<a href="https://github.com/faustinopalma/mindstorms-vicky">https://github.com/faustinopalma/mindstorms-vicky</a></li>
+</ul>
+<p>图片：设备渲染图来自 Pybricks 文档（<a href="https://github.com/pybricks/pybricks-api">https://github.com/pybricks/pybricks-api</a>），MIT 许可，© The Pybricks Authors。LEGO® 和 MINDSTORMS® 是乐高集团的商标。</p></article>
+</main>
+<footer class="bottom">
+  <div class="wrap">
+    <p>LEGO® 和 MINDSTORMS® 是乐高集团的商标，乐高集团与本项目无关。设备图片来自 Pybricks 文档（MIT 许可）。</p>
+    <p><a href="https://github.com/faustinopalma/mindstorms-vicky">github.com/faustinopalma/mindstorms-vicky</a></p>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+</body>
+</html>

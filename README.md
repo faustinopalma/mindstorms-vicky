@@ -10,6 +10,8 @@
 
 | 内容 | 位置 |
 |---|---|
+| 在线指南（网站） | <https://faustinopalma.github.io/mindstorms-vicky/> |
+| 可打印的 A4 小册子（PDF） | [docs/print/vicky-robot-kit-zh.pdf](docs/print/vicky-robot-kit-zh.pdf) |
 | 使用指南：每个设备的原理和用法、测试、编程、项目 | [guide/EV3-NXT-指南.md](guide/EV3-NXT-指南.md) |
 | 十七个 BrickCode 示例程序和项目 | [examples/](examples/) |
 | BrickCode 扩展 *nxt-ultrasonic* | 本仓库根目录（[nxt-ultrasonic.ts](nxt-ultrasonic.ts)） |
@@ -66,6 +68,16 @@ BrickCode 自带 NXT 触碰、光线和声音传感器的积木，但没有 NXT 
 ## 发布新版本
 
 BrickCode 加载扩展时使用最新的 Git 标签。修改扩展后，先把 [pxt.json](pxt.json) 里的 `version` 加一，再推送同名标签（例如 `v1.0.2`）。
+
+## 更新网站和 PDF
+
+网站（GitHub Pages，`docs/` 文件夹）和小册子由 [site/build.py](site/build.py) 生成，文字在 [site/content.py](site/content.py)，项目说明取自示例程序和 README 表格。修改后运行：
+
+```powershell
+.venv\Scripts\python.exe site\build.py --pdf
+```
+
+需要 Python 包 `markdown` 和 `segno`，PDF 由 Microsoft Edge 打印。
 
 ## 许可
 

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>15 Robot sumo – Il kit robot di Vicky</title>
+<link rel="stylesheet" href="../../assets/style.css">
+<link rel="icon" href="../../assets/img/ev3-brick.png">
+</head>
+<body class="lang-it">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../index.html"><img src="../../assets/img/ev3-brick.png" alt=""><span>Il kit robot di Vicky</span></a>
+    <nav class="menu">
+      <a href="../index.html">Home</a>
+      <a href="../guide.html">Guida</a>
+      <a class="active" href="../index.html#projects">Progetti</a>
+      <a href="../index.html#print">Da stampare</a>
+    </nav>
+    <nav class="langs"><a href="../../projects/15-sumo.html" lang="zh-CN">中文</a><a href="../../en/projects/15-sumo.html" lang="en">English</a><a class="current" href="15-sumo.html" lang="it">Italiano</a></nav>
+  </div>
+</header>
+<main>
+<article class="wrap project">
+<p class="crumbs"><a href="../index.html#projects">← Tutti i progetti</a></p>
+<div class="project-head">
+  <img src="../../assets/img/nxt-light.png" alt="">
+  <div><h1><span class="num">15</span> Robot sumo</h1><span class="stars" title="★★★">★★★</span><p class="lead">Cerca l'avversario nel ring e lo spinge fuori, arretra quando vede il bordo nero</p></div>
+</div>
+<div class="two">
+  <div><h2>Come si costruisce e come si gioca</h2><p>Robot sumo. Crea un ring su un pavimento chiaro con nastro nero (oppure usa un grande foglio bianco con un bordo nero spesso). Il robot cerca l'avversario, lo spinge quando il sensore a ultrasuoni lo vede e si allontana dal bordo nero, che vede con il sensore di luce. Premi il sensore di contatto: dopo 3 secondi l'incontro comincia. Con il pannello sensori (02) trova "EDGE": il valore a metà tra la luce sul ring e sul nastro nero.</p></div>
+  <div><h2>Porte</h2><ul class="plain portlist"><li><span class='chip'>B</span> Motore B (ruota sinistra)</li><li><span class='chip'>C</span> Motore C (ruota destra)</li><li><span class='chip'>1</span> Sensore di luce</li><li><span class='chip'>2</span> Sensore a ultrasuoni</li><li><span class='chip'>3</span> Sensore di contatto</li></ul></div>
+</div>
+<h2>Come si usa</h2>
+<ol class="steps"><li>In BrickCode crea un progetto e aggiungi l'estensione <code>https://github.com/faustinopalma/mindstorms-vicky</code>.</li><li>Fai clic su <strong>JavaScript</strong> in alto e cancella il codice presente.</li><li>Fai clic su <strong>Copia codice</strong> e incolla in BrickCode.</li><li>Torna a <strong>Blocchi</strong>, prova nel simulatore e poi fai <strong>Download</strong> sul mattoncino.</li></ol>
+<div class="code-head"><h2>Programma · 15-sumo.ts</h2>
+<button class="button copy" data-copied="Copiato">Copia codice</button>
+<a class="button" href="https://github.com/faustinopalma/mindstorms-vicky/blob/main/examples/15-sumo.ts">Apri su GitHub</a></div>
+<pre class="code"><code>// EN: Sumo robot. Make a ring on a light floor with black tape (or use a large white sheet with a thick black
+//     border). The robot searches for the opponent, pushes it when the ultrasonic sensor sees it and backs
+//     away from the black edge, which the light sensor sees. Press the touch sensor: after 3 seconds the
+//     match begins. Use the sensor dashboard (02) to find &quot;EDGE&quot;: halfway between the light value on the
+//     ring and on the black tape.
+// 中文：相扑机器人。在浅色地面上用黑色胶带围一个圆圈（也可以用一张边缘涂黑的大白纸）。机器人寻找对手，
+//     超声波传感器看到对手就去推它；光线传感器看到黑色边缘时就退回来。按触碰传感器，3 秒后比赛开始。
+//     用传感器面板（02）找出 &quot;EDGE&quot; 的数值：场地上和黑胶带上光线数值的中间值。
+// IT: Robot sumo. Crea un ring su un pavimento chiaro con nastro nero (oppure usa un grande foglio bianco con
+//     un bordo nero spesso). Il robot cerca l&#x27;avversario, lo spinge quando il sensore a ultrasuoni lo vede
+//     e si allontana dal bordo nero, che vede con il sensore di luce. Premi il sensore di contatto: dopo
+//     3 secondi l&#x27;incontro comincia. Con il pannello sensori (02) trova &quot;EDGE&quot;: il valore a metà tra la
+//     luce sul ring e sul nastro nero.
+//
+// Ports / 端口 / Porte: B = left motor 左电机 motore sinistro, C = right motor 右电机 motore destro,
+//                       1 = light (pointing down) 光线（朝下） luce (verso il basso),
+//                       2 = ultrasonic 超声波 ultrasuoni, 3 = touch 触碰 contatto
+
+let EDGE = 40
+let SEE = 40
+
+brick.showLargeString(&quot;SUMO&quot;, 1)
+brick.showLargeString(&quot;touch = start&quot;, 2)
+sensors.nxtTouch3.pauseUntil(ButtonEvent.Pressed)
+for (let i = 3; i &gt; 0; i--) {
+    brick.showLargeNumber(i, 4)
+    music.playTone(440, 200)
+    pause(800)
+}
+music.playTone(880, 400)
+brick.showLargeString(&quot;FIGHT!&quot;, 4)
+
+forever(function () {
+    if (sensors.nxtLight1.light(NXTLightIntensityMode.Reflected) &lt; EDGE) {
+        brick.setStatusLight(StatusLight.Orange)
+        motors.largeBC.tank(-60, -60, 0.8, MoveUnit.Rotations)
+        motors.largeBC.tank(60, -60, 0.7, MoveUnit.Rotations)
+    } else if (sensors.nxtUltrasonic2.distance() &lt; SEE) {
+        brick.setStatusLight(StatusLight.Red)
+        motors.largeBC.tank(100, 100)
+    } else {
+        brick.setStatusLight(StatusLight.Green)
+        motors.largeBC.tank(40, -40)
+    }
+    pause(10)
+})
+</code></pre>
+<nav class="pager"><a href="14-radar.html">← 14 Radar</a><a href="16-drawing-robot.html">16 Robot disegnatore →</a></nav>
+</article>
+</main>
+<footer class="bottom">
+  <div class="wrap">
+    <p>LEGO® e MINDSTORMS® sono marchi del Gruppo LEGO, che non è collegato a questo progetto. Immagini dei dispositivi dalla documentazione Pybricks (licenza MIT).</p>
+    <p><a href="https://github.com/faustinopalma/mindstorms-vicky">github.com/faustinopalma/mindstorms-vicky</a></p>
+  </div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

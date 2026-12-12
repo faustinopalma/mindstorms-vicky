@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11 遥控车 – Vicky 的机器人套装</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/img/ev3-brick.png">
+</head>
+<body class="lang-zh">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../index.html"><img src="../assets/img/ev3-brick.png" alt=""><span>Vicky 的机器人套装</span></a>
+    <nav class="menu">
+      <a href="../index.html">首页</a>
+      <a href="../guide.html">使用指南</a>
+      <a class="active" href="../index.html#projects">项目</a>
+      <a href="../index.html#print">打印版</a>
+    </nav>
+    <nav class="langs"><a class="current" href="11-remote-control-car.html" lang="zh-CN">中文</a><a href="../en/projects/11-remote-control-car.html" lang="en">English</a><a href="../it/projects/11-remote-control-car.html" lang="it">Italiano</a></nav>
+  </div>
+</header>
+<main>
+<article class="wrap project">
+<p class="crumbs"><a href="../index.html#projects">← 所有项目</a></p>
+<div class="project-head">
+  <img src="../assets/img/nxt-motor.png" alt="">
+  <div><h1><span class="num">11</span> 遥控车</h1><span class="stars" title="★★★">★★★</span><p class="lead">用手转动电机 D（速度）和电机 A（方向）来驾驶小车；前面有障碍物时自动停下</p></div>
+</div>
+<div class="two">
+  <div><h2>怎么搭、怎么玩</h2><p>用电机当旋钮的遥控车。电机 B 和 C 驱动小车。电机 A 和 D 不通电：用最长的连接线接上，用手转动它们。D 是油门（往前转就前进，往后转就后退），A 是方向盘。按中间键把两个旋钮归零。前方 15 厘米以内有东西时，小车不会撞上去；触碰传感器是喇叭。</p></div>
+  <div><h2>端口</h2><ul class="plain portlist"><li><span class='chip'>A</span> 电机 A（手臂、抓手）</li><li><span class='chip'>B</span> 电机 B（左轮）</li><li><span class='chip'>C</span> 电机 C（右轮）</li><li><span class='chip'>D</span> 电机 D（备用）</li><li><span class='chip'>2</span> 超声波传感器</li><li><span class='chip'>3</span> 触碰传感器</li></ul></div>
+</div>
+<h2>怎么使用</h2>
+<ol class="steps"><li>在 BrickCode 里新建项目，添加扩展 <code>https://github.com/faustinopalma/mindstorms-vicky</code>。</li><li>点上方的 <strong>JavaScript</strong>，删掉原来的代码。</li><li>点 <strong>复制代码</strong>，粘贴到 BrickCode 里。</li><li>点回 <strong>方块</strong>，先在模拟器里试一试，再 <strong>下载</strong> 到程序块。</li></ol>
+<div class="code-head"><h2>程序 · 11-remote-control-car.ts</h2>
+<button class="button copy" data-copied="已复制">复制代码</button>
+<a class="button" href="https://github.com/faustinopalma/mindstorms-vicky/blob/main/examples/11-remote-control-car.ts">在 GitHub 上查看</a></div>
+<pre class="code"><code>// EN: Remote-control car with motors as knobs. Motors B and C drive the car. Motors A and D are not driven:
+//     you turn them by hand, connected with the longest cables. D is the throttle (turn forward to go,
+//     back to reverse), A is the steering wheel. ENTER sets both knobs back to zero. The car refuses to hit
+//     anything closer than 15 cm in front, and the touch sensor is the horn.
+// 中文：用电机当旋钮的遥控车。电机 B 和 C 驱动小车。电机 A 和 D 不通电：用最长的连接线接上，
+//     用手转动它们。D 是油门（往前转就前进，往后转就后退），A 是方向盘。按中间键把两个旋钮归零。
+//     前方 15 厘米以内有东西时，小车不会撞上去；触碰传感器是喇叭。
+// IT: Auto radiocomandata con i motori come manopole. I motori B e C muovono l&#x27;auto. I motori A e D non
+//     sono alimentati: li giri a mano, collegati con i cavi più lunghi. D è l&#x27;acceleratore (avanti per
+//     andare, indietro per la retromarcia), A è il volante. ENTER riporta le due manopole a zero.
+//     L&#x27;auto si ferma se c&#x27;è qualcosa a meno di 15 cm davanti; il sensore di contatto è il clacson.
+//
+// Ports / 端口 / Porte: B = left motor 左电机 motore sinistro, C = right motor 右电机 motore destro,
+//                       D = throttle knob 油门旋钮 manopola acceleratore, A = steering knob 方向盘旋钮 manopola volante,
+//                       2 = ultrasonic 超声波 ultrasuoni, 3 = touch 触碰 contatto
+
+motors.largeA.clearCounts()
+motors.largeD.clearCounts()
+brick.buttonEnter.onEvent(ButtonEvent.Pressed, function () {
+    motors.largeA.clearCounts()
+    motors.largeD.clearCounts()
+    music.playTone(880, 100)
+})
+sensors.nxtTouch3.onEvent(ButtonEvent.Pressed, function () {
+    music.playSoundEffect(sounds.mechanicalHorn1)
+})
+
+brick.showLargeString(&quot;REMOTE CONTROL&quot;, 1)
+brick.showLargeString(&quot;D = speed&quot;, 2)
+brick.showLargeString(&quot;A = steer&quot;, 3)
+forever(function () {
+    let speed = Math.constrain(Math.idiv(motors.largeD.angle(), 2), -100, 100)
+    let steer = Math.constrain(Math.idiv(motors.largeA.angle(), 3), -60, 60)
+    if (Math.abs(speed) &lt; 8) {
+        speed = 0
+    }
+    let distance = sensors.nxtUltrasonic2.distance()
+    if (speed &gt; 0 &amp;&amp; distance &lt; 15) {
+        speed = 0
+        brick.setStatusLight(StatusLight.Red)
+        brick.showLargeString(&quot;STOP! &quot; + distance + &quot; cm&quot;, 6)
+    } else {
+        brick.setStatusLight(StatusLight.Green)
+        brick.showLargeString(&quot;ENTER = zero&quot;, 6)
+    }
+    if (speed == 0 &amp;&amp; steer == 0) {
+        motors.largeBC.stop()
+    } else {
+        motors.largeBC.tank(Math.constrain(speed + steer, -100, 100), Math.constrain(speed - steer, -100, 100))
+    }
+    brick.showLargeString(&quot;speed &quot; + speed + &quot; %&quot;, 4)
+    brick.showLargeValue(&quot;steer&quot;, steer, 5)
+    pause(20)
+})
+</code></pre>
+<nav class="pager"><a href="10-clap-o-meter.html">← 10 拍手计</a><a href="12-secret-treasure-box.html">12 秘密宝箱 →</a></nav>
+</article>
+</main>
+<footer class="bottom">
+  <div class="wrap">
+    <p>LEGO® 和 MINDSTORMS® 是乐高集团的商标，乐高集团与本项目无关。设备图片来自 Pybricks 文档（MIT 许可）。</p>
+    <p><a href="https://github.com/faustinopalma/mindstorms-vicky">github.com/faustinopalma/mindstorms-vicky</a></p>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

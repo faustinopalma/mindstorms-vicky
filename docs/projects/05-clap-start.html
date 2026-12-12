@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>05 拍手启动 – Vicky 的机器人套装</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/img/ev3-brick.png">
+</head>
+<body class="lang-zh">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../index.html"><img src="../assets/img/ev3-brick.png" alt=""><span>Vicky 的机器人套装</span></a>
+    <nav class="menu">
+      <a href="../index.html">首页</a>
+      <a href="../guide.html">使用指南</a>
+      <a class="active" href="../index.html#projects">项目</a>
+      <a href="../index.html#print">打印版</a>
+    </nav>
+    <nav class="langs"><a class="current" href="05-clap-start.html" lang="zh-CN">中文</a><a href="../en/projects/05-clap-start.html" lang="en">English</a><a href="../it/projects/05-clap-start.html" lang="it">Italiano</a></nav>
+  </div>
+</header>
+<main>
+<article class="wrap project">
+<p class="crumbs"><a href="../index.html#projects">← 所有项目</a></p>
+<div class="project-head">
+  <img src="../assets/img/nxt-sound.png" alt="">
+  <div><h1><span class="num">05</span> 拍手启动</h1><p class="lead">拍一下出发，再拍一下停下</p></div>
+</div>
+<div class="two">
+  <div><h2>怎么搭、怎么玩</h2><p>拍手启动和停止。大声拍一次手，机器人开始走；再拍一次，机器人停下。如果机器人对普通说话也有反应，就把数字 60 调高；如果听不到拍手，就调低。</p></div>
+  <div><h2>端口</h2><ul class="plain portlist"><li><span class='chip'>B</span> 电机 B（左轮）</li><li><span class='chip'>C</span> 电机 C（右轮）</li><li><span class='chip'>4</span> 声音传感器</li></ul></div>
+</div>
+<h2>怎么使用</h2>
+<ol class="steps"><li>在 BrickCode 里新建项目，添加扩展 <code>https://github.com/faustinopalma/mindstorms-vicky</code>。</li><li>点上方的 <strong>JavaScript</strong>，删掉原来的代码。</li><li>点 <strong>复制代码</strong>，粘贴到 BrickCode 里。</li><li>点回 <strong>方块</strong>，先在模拟器里试一试，再 <strong>下载</strong> 到程序块。</li></ol>
+<div class="code-head"><h2>程序 · 05-clap-start.ts</h2>
+<button class="button copy" data-copied="已复制">复制代码</button>
+<a class="button" href="https://github.com/faustinopalma/mindstorms-vicky/blob/main/examples/05-clap-start.ts">在 GitHub 上查看</a></div>
+<pre class="code"><code>// EN: Clap to start and stop. One loud clap starts the robot, the next clap stops it.
+//     If the robot reacts to normal talking, raise the number 60; if it does not hear the clap, lower it.
+// 中文：拍手启动和停止。大声拍一次手，机器人开始走；再拍一次，机器人停下。
+//     如果机器人对普通说话也有反应，就把数字 60 调高；如果听不到拍手，就调低。
+// IT: Battimano per partire e fermarsi. Un battito forte fa partire il robot, il successivo lo ferma.
+//     Se il robot reagisce anche a chi parla, alza il numero 60; se non sente il battito, abbassalo.
+//
+// Ports / 端口 / Porte: B = left motor 左电机 motore sinistro, C = right motor 右电机 motore destro, 4 = sound 声音 suono
+
+let running = false
+brick.showLargeString(&quot;Clap!&quot;, 1)
+forever(function () {
+    if (sensors.nxtSound4.soundLevel(NXTSoundSensorMode.Db) &gt; 60) {
+        running = !(running)
+        if (running) {
+            motors.largeBC.tank(50, 50)
+        } else {
+            motors.largeBC.stop()
+        }
+        pause(500)
+    }
+    pause(10)
+})
+</code></pre>
+<nav class="pager"><a href="04-obstacle-avoider.html">← 04 避障机器人</a><a href="06-line-follower.html">06 巡线机器人 →</a></nav>
+</article>
+</main>
+<footer class="bottom">
+  <div class="wrap">
+    <p>LEGO® 和 MINDSTORMS® 是乐高集团的商标，乐高集团与本项目无关。设备图片来自 Pybricks 文档（MIT 许可）。</p>
+    <p><a href="https://github.com/faustinopalma/mindstorms-vicky">github.com/faustinopalma/mindstorms-vicky</a></p>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

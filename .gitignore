@@ -5,3 +5,6 @@ built/
 pxt_modules/
 .venv/
 *.uf2
+
+site/_print/
+site/__pycache__/
