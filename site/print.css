@@ -1,4 +1,9 @@
-@page { size: A4; margin: 14mm 14mm 14mm 14mm; }
+@page {
+  size: A4; margin: 14mm 14mm 14mm 14mm;
+  @bottom-center { content: counter(page) " / " counter(pages); font: 9pt "Segoe UI", sans-serif; color: #5a6573; }
+}
+@page cover { @bottom-center { content: none; } }
+.cover { page: cover; }
 
 :root {
   --red: #d01012;
