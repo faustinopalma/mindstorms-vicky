@@ -21,8 +21,8 @@ import segno
 sys.path.insert(0, str(Path(__file__).parent))
 from content import (EXT_URL, GUIDE_MD, HTML_LANG, LANG_NAMES, LANGS, PORT_NAMES, PREFIX,  # noqa: E402
                      PROJECT_IMAGE, PROJECT_TITLES, REPO_URL, SITE_URL, T)
-from lessons import (BLOCKS, CAT_ORDER, CATS, LESSON0, LESSONS, LT, PROJECT_FLOWS,  # noqa: E402
-                     PROJECT_LESSONS, lesson_projects)
+from lessons import (BLOCKS, CAT_ORDER, CATS, DEV, DEVICES, LESSON0, LESSONS, LT, PROJECT_FLOWS,  # noqa: E402
+                     PROJECT_LESSONS, ZH_GLOSS, ZH_HELP, lesson_projects)
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
@@ -697,14 +697,106 @@ def badge(lang, lesson):
     return f'<span class="badge robot">{LT[lang]["robot_needed"]}</span>'
 
 
+def gloss_html(lang, key):
+    """For Chinese readers: meaning of a block whose text stays English in the zh-CN editor."""
+    if lang != "zh" or key not in ZH_GLOSS:
+        return ""
+    en, zh = ZH_GLOSS[key]
+    return (f'<p class="gloss"><span class="gloss-label">{ZH_HELP["gloss_label"]}</span> '
+            f'<code>{html.escape(en)}</code> → {html.escape(zh)}</p>')
+
+
+def block_card(lang, key, src):
+    b = BLOCKS[key]
+    return (f'<div class="newblock"><div class="newblock-img">{block_img(lang, "b-" + key, src)}</div>'
+            f'<div><p class="newblock-cat">{cat_chip(lang, b["cat"])}</p><p>{inline(b["desc"][lang])}</p>{gloss_html(lang, key)}</div></div>')
+
+
 def new_blocks_html(lang, lesson, src):
     lt = LT[lang]
-    cards = []
-    for key in lesson["new"]:
-        b = BLOCKS[key]
-        cards.append(f'<div class="newblock"><div class="newblock-img">{block_img(lang, "b-" + key, src)}</div>'
-                     f'<div><p class="newblock-cat">{cat_chip(lang, b["cat"])}</p><p>{inline(b["desc"][lang])}</p></div></div>')
+    cards = [block_card(lang, key, src) for key in lesson["new"]]
     return f'<div class="keep"><h2>{lt["new_h"]}</h2><div class="newblocks">{"".join(cards)}</div></div>' if cards else ""
+
+
+def zh_shot(name, src, cls="zh-shot", density=1):
+    f = BLOCK_IMAGES / "zh" / f"{name}.png"
+    if not f.exists():
+        print("missing block picture zh", name)
+        return ""
+    w, h = png_size(f)
+    return (f'<img class="{cls}" src="{src(f"assets/blocks/zh/{name}.png")}" width="{w / density:.0f}" '
+            f'height="{h / density:.0f}" alt="" loading="lazy">')
+
+
+def zh_help_html(src):
+    """Section of lesson 0 for Chinese readers: switching BrickCode to Chinese and reading the English blocks."""
+    z = ZH_HELP
+    switch = "".join(f"<li>{inline(x)}</li>" for x in z["switch"])
+    words = z["words"]
+    half = (len(words) + 1) // 2
+    rows = []
+    for i in range(half):
+        cells = []
+        for en, zh in (words[i], words[i + half] if i + half < len(words) else ("", "")):
+            cells.append(f"<td><code>{html.escape(en)}</code></td><td>{html.escape(zh)}</td>" if en else "<td></td><td></td>")
+        rows.append(f"<tr>{''.join(cells)}</tr>")
+    examples = []
+    for ex in z["examples"]:
+        lines = "".join(f"<tr><td><code>{html.escape(a)}</code></td><td>{html.escape(b)}</td></tr>" for a, b in ex["lines"])
+        examples.append(f"""<div class="zh-example"><div class="keep"><h3>{html.escape(ex['title'])}</h3>{zh_shot(ex['img'], src, density=2)}</div>
+<table class="read-table">{lines}</table></div>""")
+    return f"""<div class="zh-help">
+<div class="keep"><h2>{z['h']}</h2>
+<p>{inline(z['intro'])}</p>
+<h3>{z['switch_h']}</h3>
+<ol class="steps">{switch}</ol>
+<div class="zh-switch">{zh_shot('zh-language-1', src, 'zh-shot zh-menu', density=2)}{zh_shot('zh-language-2', src, 'zh-shot zh-dialog', density=2)}</div></div>
+<div class="keep"><h3>{z['words_h']}</h3>
+<table class="gloss-table">{''.join(rows)}</table></div>
+<div class="keep"><h3>{z['ex_h']}</h3><p>{inline(z['ex_intro'])}</p></div>
+{''.join(examples)}
+</div>"""
+
+
+def devices_path(lang):
+    return f"{PREFIX[lang]}learn/devices.html"
+
+
+def devices_body(lang, src, photo):
+    """Reference chapter: every device, how it works and its blocks (shared by the web page and the booklet)."""
+    d = DEV
+    ways = "".join(f'<div class="way"><h3>{name[lang]}</h3><p>{inline(text[lang])}</p></div>' for name, text in d["ways"])
+    parts = [f"""<p class="lead">{inline(d['intro'][lang])}</p>
+<div class="keep"><h2>{d['ways_h'][lang]}</h2><div class="ways">{ways}</div>
+<p class="note">{inline(d['ports_note'][lang])}</p></div>"""]
+    for dev in DEVICES:
+        ports = ""
+        if dev["ports"]:
+            chips = "".join(f'<span class="chip">{p}</span>' for p in dev["ports"])
+            ports = f'<span class="chips"><span class="chips-label">{d["port_label"][lang]}</span>{chips}</span>'
+        how = "".join(f"<li>{inline(x[lang])}</li>" for x in dev["how"])
+        cards = [block_card(lang, k, src) for k in dev["blocks"]]
+        parts.append(f"""<section class="device" id="{dev['id']}">
+<div class="keep"><div class="device-head"><img class="device-photo" src="{photo(dev['img'])}" alt="">
+<div><h2>{html.escape(dev['name'][lang])} {ports}</h2><p class="lead">{inline(dev['what'][lang])}</p></div></div>
+<h3>{d['how_h'][lang]}</h3><ul class="plain">{how}</ul></div>
+<div class="keep"><h3>{d['blocks_h'][lang]}</h3><div class="newblocks">{cards[0]}{''.join(cards[1:2])}</div></div>
+<div class="newblocks">{''.join(cards[2:])}</div>
+<p class="tip"><strong>{d['tip_h'][lang]}:</strong> {inline(dev['tip'][lang])}</p>
+</section>""")
+    return "\n".join(parts)
+
+
+def build_devices(lang):
+    path = devices_path(lang)
+    src = lambda p: rel(path, p)  # noqa: E731
+    photo = lambda n: rel(path, f"assets/img/{n}.png")  # noqa: E731
+    body = f"""<article class="wrap lesson devices">
+<p class="crumbs"><a href="{rel(path, PREFIX[lang] + 'learn/index.html')}">← {LT[lang]['all_lessons']}</a></p>
+<h1>{html.escape(DEV['title'][lang])}</h1>
+{devices_body(lang, src, photo)}
+</article>"""
+    write(path, page(lang, path, f"{DEV['title'][lang]} – {T[lang]['site_title']}", body, "learn"))
 
 
 def program_html(lang, prog, src, with_code=True, head=""):
@@ -767,6 +859,7 @@ def lesson0_body(lang, src, editor_src):
 <h2>{z['editor_h'][lang]}</h2>
 {editor_img}
 <ol class="steps">{editor}</ol>
+{zh_help_html(src) if lang == "zh" else ""}
 <h2>{z['shapes_h'][lang]}</h2>
 <p>{inline(z['shapes_intro'][lang])}</p>
 <div class="shapes">{''.join(shapes)}</div>
@@ -781,8 +874,8 @@ def lesson0_body(lang, src, editor_src):
 <h2>{z['flow_h'][lang]}</h2>
 <p>{inline(z['flow_intro'][lang])}</p>
 <div class="flow-legend"><div>{flow_svg(z['flow_example'], lang)}</div><ul class="plain">{flow_items}</ul></div>
-<h2>{z['test_h'][lang]}</h2>
-<p class="tip">{inline(z['test'][lang])}</p>"""
+<div class="keep"><h2>{z['test_h'][lang]}</h2>
+<p class="tip">{inline(z['test'][lang])}</p></div>"""
 
 
 def lesson_links(lang, path, nums):
@@ -800,6 +893,9 @@ def build_learn_index(lang):
         cards.append(f"""<a class="lesson-card" href="{rel(path, lesson_path(lang, x))}">
 <span class="lesson-num">{x['num']}</span>
 <div><h3>{html.escape(x['title'][lang])}</h3><p>{inline(x['goal'][lang])}</p><p class="lesson-meta">{chips}{badge(lang, x)}</p></div></a>""")
+    cards.append(f"""<a class="lesson-card" href="{rel(path, devices_path(lang))}">
+<span class="lesson-num dev-num">⚙</span>
+<div><h3>{html.escape(DEV['title'][lang])}</h3><p>{inline(DEV['card_text'][lang])}</p></div></a>""")
     body = f"""<article class="wrap learn">
 <h1>{lt['learn_h']}</h1>
 <p class="lead">{inline(lt['learn_intro'])}</p>
@@ -843,6 +939,7 @@ def build_lesson(lang, index, projects):
 def section_learn(lang, path):
     lt = LT[lang]
     links = lesson_links(lang, path, [x["num"] for x in all_lessons()])
+    links += f'<a class="lesson-chip" href="{rel(path, devices_path(lang))}">⚙ {html.escape(DEV["title"][lang])}</a>'
     return f"""<section id="learn" class="wrap">
 <h2>{lt['learn_h']}</h2>
 <p>{inline(lt['home_learn_text'])}</p>
@@ -868,15 +965,6 @@ def build_print(lang, projects):
     start = "".join(f"<li>{inline(s)}</li>" for s in t["start"])
     tips = "".join(f"<li>{inline(x)}</li>" for x in t["tips"])
 
-    def card(p):
-        tab = p["table"][lang]
-        chips = "".join(f'<span class="chip">{x}</span>' for x in ports_list(tab["ports"]))
-        return f"""<div class="pcard"><div class="pcard-text"><div class="card-head"><span class="num">{p['num']}</span><h3>{PROJECT_TITLES[lang][p['num']]}</h3>{stars(tab['level'])}</div>
-<p>{inline(tab['summary'])}</p><div class="chips"><span class="chips-label">{t['ports_label']}</span>{chips}</div></div>
-{qr_svg(SITE_URL + project_path(lang, p), 'qr qr-small')}</div>"""
-
-    first = "".join(card(p) for p in projects if p["num"] <= "07")
-    more = "".join(card(p) for p in projects if p["num"] > "07")
     lt = LT[lang]
     src = lambda u: (SITE / "blocks" / u.split("assets/blocks/", 1)[1]).resolve().as_uri()  # noqa: E731
     VIEW.update(flow_scale=0.85, density=1.3)
@@ -892,6 +980,10 @@ def build_print(lang, projects):
   <div class="lesson-title"><h2><span class="lesson-num">{x['num']}</span> {html.escape(x['title'][lang])} {badge(lang, x)}</h2>{qr_svg(SITE_URL + lesson_path(lang, x), 'qr qr-small')}</div>
   {lesson_body(lang, x, src, with_code=False)}
 </section>""")
+    devices = f"""<section class="sheet devices">
+  <div class="lesson-title"><h2>{html.escape(DEV['title'][lang])}</h2>{qr_svg(SITE_URL + devices_path(lang), 'qr qr-small')}</div>
+  {devices_body(lang, src, img)}
+</section>"""
     VIEW.update(flow_scale=1.3, density=1.0)
     learn = "\n".join(learn)
     css = (SITE / "print.css").resolve().as_uri()
@@ -903,7 +995,7 @@ def build_print(lang, projects):
   <p class="cover-sub">{t['subtitle']}</p>
   <h1>{t['site_title']}</h1>
   <img class="cover-img" src="{img('kit-overview')}" alt="">
-  <p class="cover-intro">{inline(t['intro'])}</p>
+  <p class="cover-intro">{inline(t['print_intro'])}</p>
   <div class="cover-qr">{qr_svg(url)}<div><p class="qr-caption">{t['qr_caption']}</p><p class="url">{url}</p></div></div>
 </section>
 <section class="sheet">
@@ -934,18 +1026,7 @@ def build_print(lang, projects):
   <ul class="plain">{tips}</ul>
 </section>
 {learn}
-<section class="sheet">
-  <h2>{t['projects_h']}</h2>
-  <p>{inline(t['print_projects_note'])}</p>
-  <h3 class="group">{t['first_h']}</h3>
-  <p>{inline(t['first_intro'])}</p>
-  <div class="pcards">{first}</div>
-</section>
-<section class="sheet">
-  <h3 class="group">{t['more_h']}</h3>
-  <p>{inline(t['more_intro'])}</p>
-  <div class="pcards">{more}</div>
-</section>
+{devices}
 <section class="sheet back">
   <h2>{t['back_h']}</h2>
   <p>{inline(t['back_text'])}</p>
@@ -1004,6 +1085,7 @@ def main():
         build_home(lang, projects)
         build_guide(lang, projects)
         build_learn_index(lang)
+        build_devices(lang)
         for i in range(len(all_lessons())):
             build_lesson(lang, i, projects)
         for i in range(len(projects)):

@@ -193,9 +193,35 @@ ul.cats .cat { min-width: 90px; text-align: center; margin-right: 8px; }
 .flow-legend { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: center; }
 .flow-legend > div { background: var(--soft); border-radius: var(--radius); padding: 14px; }
 
+/* Chinese help for English blocks */
+.gloss { font-size: 0.92rem; color: var(--muted); }
+.gloss code { color: var(--ink); background: var(--soft); border-radius: 4px; padding: 0 4px; }
+.gloss-label { display: inline-block; font-size: 0.78rem; font-weight: 700; color: #7a5b00; background: #fff6cc; border: 1px solid #e8c400; border-radius: 4px; padding: 0 5px; margin-right: 4px; }
+.zh-help { border: 2px solid var(--line); border-radius: var(--radius); padding: 4px 22px 18px; margin: 28px 0; background: #fbfcfe; }
+.zh-switch { display: flex; gap: 20px; align-items: flex-start; flex-wrap: wrap; }
+.zh-switch .zh-menu { flex: none; width: 240px; }
+.zh-switch .zh-dialog { flex: 1 1 360px; min-width: 0; width: auto; }
+.zh-shot { max-width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); margin: 8px 0 12px; }
+table.gloss-table, table.read-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.gloss-table td, .read-table td { border-bottom: 1px solid var(--line); padding: 5px 8px; vertical-align: top; }
+.gloss-table td:nth-child(3) { border-left: 2px solid var(--line); }
+.read-table td:first-child { width: 55%; }
+.zh-example { margin-bottom: 22px; }
+
+/* devices chapter */
+.ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.way { background: var(--soft); border-radius: var(--radius); padding: 10px 16px; }
+.way h3 { margin: 4px 0; }
+.device { margin-top: 40px; border-top: 2px solid var(--line); }
+.device-head { display: grid; grid-template-columns: 170px 1fr; gap: 22px; align-items: center; margin-top: 20px; }
+.device-photo { width: 170px; height: auto; }
+.device-head h2 { margin-top: 0; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.device .newblocks { margin-bottom: 12px; }
+.dev-num { font-size: 1.1rem !important; background: var(--blue) !important; }
+
 @media (max-width: 800px) {
   .hero-inner, .two, .project-head { grid-template-columns: 1fr; }
-  .program, .flow-legend, .shape, .newblock { grid-template-columns: 1fr; }
+  .program, .flow-legend, .shape, .newblock, .ways, .device-head { grid-template-columns: 1fr; }
   .how { flex-direction: column; }
   .how-arrow { transform: rotate(90deg); }
   .hero h1 { font-size: 2rem; }

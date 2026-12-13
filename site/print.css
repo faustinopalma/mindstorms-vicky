@@ -141,3 +141,33 @@ ul.cats .cat { min-width: 20mm; text-align: center; margin-right: 2mm; }
 .keep { break-inside: avoid; page-break-inside: avoid; }
 .program.wide { display: block; break-inside: auto; page-break-inside: auto; }
 .program.wide > * { margin-bottom: 3mm; break-inside: avoid; page-break-inside: avoid; }
+
+/* Chinese help for English blocks */
+.gloss { font-size: 8.5pt !important; color: var(--muted); }
+.gloss code { color: var(--ink); background: var(--soft); border-radius: 3px; padding: 0 2px; font-size: 8pt; }
+.gloss-label { display: inline-block; font-size: 7.5pt; font-weight: 700; color: #7a5b00; background: #fff6cc; border: 1px solid #e8c400; border-radius: 3px; padding: 0 3px; margin-right: 2px; }
+.zh-help { border: 1.5px solid var(--line); border-radius: 6px; padding: 0 4mm 3mm; margin: 4mm 0; }
+.zh-switch { display: flex; gap: 4mm; align-items: flex-start; }
+.zh-switch .zh-menu { flex: none; width: 40mm; height: auto; }
+.zh-switch .zh-dialog { flex: 1; min-width: 0; width: auto; height: auto; }
+.zh-shot { max-width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 4px; margin: 1mm 0 2mm; }
+table.gloss-table, table.read-table { width: 100%; border-collapse: collapse; font-size: 8.5pt; }
+.gloss-table td, .read-table td { border-bottom: 1px solid var(--line); padding: 1mm 2mm; vertical-align: top; }
+.gloss-table td:nth-child(3) { border-left: 1.5px solid var(--line); }
+.read-table td:first-child { width: 55%; }
+.read-table tr { break-inside: avoid; }
+.zh-example { margin-bottom: 4mm; }
+
+/* devices chapter */
+.ways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2mm; }
+.way { background: var(--soft); border-radius: 6px; padding: 2mm 3mm; }
+.way p { font-size: 9pt; margin: 1mm 0; }
+.device { break-before: page; page-break-before: always; }
+.device:first-of-type { break-before: auto; page-break-before: auto; margin-top: 5mm; }
+.device-head { display: grid; grid-template-columns: 34mm 1fr; gap: 4mm; align-items: center; }
+.device-photo { width: 34mm; height: auto; }
+.device-head h2 { font-size: 16pt; display: flex; align-items: center; gap: 3mm; flex-wrap: wrap; margin-top: 0; }
+.device-head h2::after { display: none; }
+.device .newblocks { margin-bottom: 2mm; }
+.devices h3 { break-after: avoid; page-break-after: avoid; }
+.devices li { font-size: 9.5pt; break-inside: avoid; }

@@ -165,7 +165,8 @@ T = {
             "**长时间不用：** 把电池取出来。",
         ],
         "back_h": "在线指南",
-        "back_text": "更多项目、完整的程序和使用指南都在网站上：",
+        "back_text": "网站上有十七个项目，每个都有完整的程序、积木图和说明，还有这本手册里的所有课程：",
+        "print_intro": "用积木搭一个机器人，再在电脑上拼一段程序，机器人就能走路、听到拍手、感觉到触碰、测出前面的东西有多远。这本手册介绍盒子里的部件、怎么开始、积木编程的一步一步的课程，以及每个部件用哪些积木。十七个项目在网站上。",
         "guide_page_title": "使用指南",
     },
     "en": {
@@ -263,7 +264,8 @@ T = {
             "**Not using the kit for a while:** take the batteries out.",
         ],
         "back_h": "Online guide",
-        "back_text": "More projects, the full programs and the guide are on the website:",
+        "back_text": "The website has seventeen projects, each with the full program, the block pictures and instructions, plus every lesson of this booklet:",
+        "print_intro": "Build a robot, put a program together on the computer, and the robot drives, hears claps, feels a touch and measures how far away things are. This booklet covers the parts in the box, how to start, a step-by-step course in block programming and the blocks that use each device. The seventeen projects are on the website.",
         "guide_page_title": "Guide",
     },
     "it": {
@@ -361,7 +363,8 @@ T = {
             "**Se il kit resta fermo a lungo:** togli le pile.",
         ],
         "back_h": "Guida online",
-        "back_text": "Altri progetti, i programmi completi e la guida sono sul sito:",
+        "back_text": "Sul sito ci sono diciassette progetti, ciascuno con il programma completo, le immagini dei blocchi e le istruzioni, e tutte le lezioni di questo libretto:",
+        "print_intro": "Si costruisce un robot, si mette insieme un programma al computer, e il robot cammina, sente gli applausi, si accorge quando viene toccato e misura quanto sono lontane le cose. Questo libretto presenta i pezzi della scatola, come cominciare, un percorso passo passo di programmazione a blocchi e i blocchi che usano ciascun dispositivo. I diciassette progetti sono sul sito.",
         "guide_page_title": "Guida",
     },
 }

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>部件和它们的积木 – Vicky 的机器人套装</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/img/ev3-brick.png">
+</head>
+<body class="lang-zh">
+<header class="top">
+  <div class="wrap top-inner">
+    <a class="brand" href="../index.html"><img src="../assets/img/ev3-brick.png" alt=""><span>Vicky 的机器人套装</span></a>
+    <nav class="menu">
+      <a href="../index.html">首页</a>
+      <a class="active" href="index.html">学编程</a>
+      <a href="../guide.html">使用指南</a>
+      <a href="../index.html#projects">项目</a>
+      <a href="../index.html#print">打印版</a>
+    </nav>
+    <nav class="langs"><a class="current" href="devices.html" lang="zh-CN">中文</a><a href="../en/learn/devices.html" lang="en">English</a><a href="../it/learn/devices.html" lang="it">Italiano</a></nav>
+  </div>
+</header>
+<main>
+<article class="wrap lesson devices">
+<p class="crumbs"><a href="index.html">← 所有课程</a></p>
+<h1>部件和它们的积木</h1>
+<p class="lead">这一章一个一个地介绍套装里的部件：它做什么、里面是怎么工作的、程序里用哪些积木。</p>
+<div class="keep"><h2>程序怎样使用传感器</h2><div class="ways"><div class="way"><h3>读数值</h3><p>圆形积木回答一个数字（比如距离），六边形积木回答“是”或“否”。把它们放进别的积木的空位里：<strong>显示大号数值</strong>、<strong>如果为</strong> 里的比较……</p></div><div class="way"><h3>等待</h3><p><strong>pause until</strong>（暂停，直到……）积木让程序停在那里，直到发生某件事，比如传感器被按下。</p></div><div class="way"><h3>反应</h3><p><strong>on …</strong>（当……时）这样的事件积木像帽子一样放在最上面。每次发生这件事，它就运行里面的积木，程序的其他部分照常运行。</p></div></div>
+<p class="note">传感器积木里有端口菜单（1–4），电机积木里有字母（A–D）：选连接线插着的那个端口。</p></div>
+<section class="device" id="brick">
+<div class="keep"><div class="device-head"><img class="device-photo" src="../assets/img/ev3-brick.png" alt="">
+<div><h2>EV3 程序块 </h2><p class="lead">机器人的大脑：一台小电脑。它运行你的程序，读取传感器，控制电机。</p></div></div>
+<h3>它是怎么工作的</h3><ul class="plain"><li><strong>屏幕：</strong> 用大字积木时有 6 行，每行大约 14 个字母。第 1 行在最上面。</li><li><strong>按钮：</strong> 上、下、左、右、中间和返回。程序可以用前五个；返回键总是停止程序。</li><li><strong>状态灯：</strong> 按钮周围的灯，可以是绿色、橙色或红色，常亮或闪烁。</li><li><strong>扬声器：</strong> 演奏音调和存好的声音。</li><li><strong>端口：</strong> 上边 A–D 接电机，下边 1–4 接传感器，PC 口接电脑的 USB 线。用 6 节 AA 电池供电。</li></ul></div>
+<div class="keep"><h3>积木</h3><div class="newblocks"><div class="newblock"><div class="newblock-img"><img class="blk" src="../assets/blocks/zh/b-showLargeString.png" width="332" height="58" alt="" loading="lazy"></div><div><p class="newblock-cat"><span class="cat" style="background:#68C3E2;color:#1d2733">程序块</span></p><p>在屏幕的某一行写大字。屏幕有 6 行，每行大约 14 个字母。</p></div></div><div class="newblock"><div class="newblock-img"><img class="blk" src="../assets/blocks/zh/b-showLargeValue.png" width="354" height="58" alt="" loading="lazy"></div><div><p class="newblock-cat"><span class="cat" style="background:#68C3E2;color:#1d2733">程序块</span></p><p>写一个名字和一个数值，比如“cm 23”。圆形空位里可以放传感器积木。</p></div></div></div></div>
+<div class="newblocks"><div class="newblock"><div class="newblock-img"><img class="blk" src="../assets/blocks/zh/b-clearScreen.png" width="82" height="58" alt="" loading="lazy"></div><div><p class="newblock-cat"><span class="cat" style="background:#68C3E2;color:#1d2733">程序块</span></p><p>把屏幕擦干净。</p></div></div><div class="newblock"><div class="newblock-img"><img class="blk" src="../assets/blocks/zh/b-statusLight.png" width="245" height="58" alt="" loading="lazy"></div><div><p class="newblock-cat"><span class="cat" style="background:#68C3E2;color:#1d2733">程序块</span></p><p>让按钮周围的灯亮绿色、橙色或红色，也可以闪烁或关掉。</p><p class="gloss"><span class="gloss-label">英文意思</span> <code>set status light to 绿</code> → 把状态灯设为绿色</p></div></div><div class="newblock"><div class="newblock-img"><img class="blk" src="../assets/blocks/zh/b-buttonEvent.png" width="233" height="106" alt="" loading="lazy"></div><div><p class="newblock-cat"><span class="cat" style="background:#68C3E2;color:#1d2733">程序块</span></p><p>按下程序块上的某个按钮时，运行里面的积木。</p><p class="gloss"><span class="gloss-label">英文意思</span> <code>on 上按钮 pressed</code> → 当上按钮被按下时</p></div></div><div class="newblock"><div class="newblock-img"><img class="blk" src="../assets/blocks/zh/b-buttonPressed.png" width="280" height="42" alt="" loading="lazy"></div><div><p class="newblock-cat"><span class="cat" style="background:#68C3E2;color:#1d2733">程序块</span></p><p>回答“程序块上的这个按钮现在被按着吗？”：是或否。</p><p class="gloss"><span class="gloss-label">英文意思</span> <code>button enter is pressed</code> → 中间键（enter）被按下了吗？</p></div></div><div class="newblock"><div class="newblock-img"><img class="blk" src="../assets/blocks/zh/b-playTone.png" width="248" height="58" alt="" loading="lazy"></div><div><p class="newblock-cat"><span class="cat" style="background:#D67923;color:#fff">音乐</span></p><p>演奏一个音。可以选音高和长短（拍）。</p></div></div><div class="newblock"><div class="newblock-img"><img class="blk" src="../assets/blocks/zh/b-soundEffect.png" width="483" height="58" alt="" loading="lazy"></div><div><p class="newblock-cat"><span class="cat" style="background:#D67923;color:#fff">音乐</span></p><p>播放程序块里存好的声音（说话、动物、机器……），播完才继续。</p><p class="gloss"><span class="gloss-label">英文意思</span> <code>play sound effect communication hello until done</code> → 播放声音效果“communication hello”（打招呼），播完再继续</p></div></div></div>
+<p class="tip"><strong>小建议:</strong> 用 <strong>显示大号数值</strong> 把传感器的数值写在屏幕上，就能看到机器人感觉到了什么。</p>
+</section>
+<section class="device" id="motor">
+<div class="keep"><div class="device-head"><img class="device-photo" src="../assets/img/nxt-motor.png" alt="">
+<div><h2>电机 <span class="chips"><span class="chips-label">端口</span><span class="chip">A</span><span class="chip">B</span><span class="chip">C</span><span class="chip">D</span></span></h2><p class="lead">转动轮子、手臂和抓手。B 和 C 是左轮和右轮，A 用来做手臂或抓手，D 备用。</p></div></div>
+<h3>它是怎么工作的</h3><ul class="plain"><li>里面有一个电动机和一组齿轮。齿轮让转动变慢、变有力。</li><li>一个旋转传感器数轴转了多少度：360 度是一整圈。所以程序块能让它正好转 1 圈或者 90 度。</li><li>速度从 -100 到 100。负数让电机往反方向转，0 是不动。</li><li>刹车开着时，电机停下就马上停住；关着时会再滑一点。用手用力转，刹着的电机还是能转动。</li></ul></div>
+<div class="keep"><h3>积木</h3><div class="newblocks"><div class="newblock"><div class="newblock-img"><img class="blk" src="../assets/blocks/zh/b-motorRun.png" width="546" height="58" alt="" loading="lazy"></div><div><p class="newblock-cat"><span class="cat" style="background:#00852B;color:#fff">Motors</span></p><p>电机以某个速度转一段距离：几圈、几度或几秒。转完才继续下一块。</p><p class="gloss"><span class="gloss-label">英文意思</span> <code>run large motor A at 50 % for 1 rotations</code> → 让大型电机 A 以 50% 的速度转 1 圈</p></div></div><div class="newblock"><div class="newblock-img"><img class="blk" src="../assets/blocks/zh/b-motorRunForever.png" width="340" height="58" alt="" loading="lazy"></div><div><p class="newblock-cat"><span class="cat" style="background:#00852B;color:#fff">Motors</span></p><p>电机开始转动，程序马上继续。电机一直转，直到 <strong>stop</strong>（停止）。</p><p class="gloss"><span class="gloss-label">英文意思</span> <code>run large motor A at 30 %</code> → 让大型电机 A 以 30% 的速度一直转</p></div></div></div></div>
+<div class="newblocks"><div class="newblock"><div class="newblock-img"><img class="blk" src="../assets/blocks/zh/b-motorStop.png" width="220" height="58" alt="" loading="lazy"></div><div><p class="newblock-cat"><span class="cat" style="background:#00852B;color:#fff">Motors</span></p><p>让电机停下。</p><p class="gloss"><span class="gloss-label">英文意思</span> <code>stop large motor A</code> → 让大型电机 A 停下</p></div></div><div class="newblock"><div class="newblock-img"><img class="blk" src="../assets/blocks/zh/b-motorBrake.png" width="339" height="58" alt="" loading="lazy"></div><div><p class="newblock-cat"><span class="cat" style="background:#00852B;color:#fff">Motors</span></p><p>刹车开：电机停下时马上停住，不会继续滑行。</p><p class="gloss"><span class="gloss-label">英文意思</span> <code>set large motor A brake 开</code> → 把大型电机 A 的刹车打开</p></div></div><div class="newblock"><div class="newblock-img"><img class="blk" src="../assets/blocks/zh/b-tank.png" width="677" height="58" alt="" loading="lazy"></div><div><p class="newblock-cat"><span class="cat" style="background:#00852B;color:#fff">Motors</span></p><p>同时控制两个轮子：第一个数是左轮（B），第二个数是右轮（C）。</p><p class="gloss"><span class="gloss-label">英文意思</span> <code>tank motors large motors B+C 50 % 50 % for 2 rotations</code> → 坦克式驱动大型电机 B+C：左轮 50%，右轮 50%，转 2 圈</p></div></div><div class="newblock"><div class="newblock-img"><img class="blk" src="../assets/blocks/zh/b-tankStop.png" width="262" height="58" alt="" loading="lazy"></div><div><p class="newblock-cat"><span class="cat" style="background:#00852B;color:#fff">Motors</span></p><p>让两个轮子都停下。</p><p class="gloss"><span class="gloss-label">英文意思</span> <code>stop large motors B+C</code> → 让大型电机 B 和 C 停下</p></div></div><div class="newblock"><div class="newblock-img"><img class="blk" src="../assets/blocks/zh/b-motorAngle.png" width="228" height="42" alt="" loading="lazy"></div><div><p class="newblock-cat"><span class="cat" style="background:#00852B;color:#fff">Motors</span></p><p>电机从上次清零以来转了多少度。转一圈是 360 度，反方向转时数字变小。</p><p class="gloss"><span class="gloss-label">英文意思</span> <code>large motor A angle</code> → 大型电机 A 转过的角度</p></div></div><div class="newblock"><div class="newblock-img"><img class="blk" src="../assets/blocks/zh/b-motorClearCounts.png" width="307" height="58" alt="" loading="lazy"></div><div><p class="newblock-cat"><span class="cat" style="background:#00852B;color:#fff">Motors</span></p><p>把电机的角度清零，从 0 重新开始数。</p><p class="gloss"><span class="gloss-label">英文意思</span> <code>clear large motor A counters</code> → 把大型电机 A 的计数清零</p></div></div></div>
+<p class="tip"><strong>小建议:</strong> 机器人往后走的话，把速度的正负号换过来（50 → -50）。它转圈而不是直走的话，检查 B 是不是左轮、C 是不是右轮。</p>
+</section>
+<section class="device" id="touch">
+<div class="keep"><div class="device-head"><img class="device-photo" src="../assets/img/nxt-touch.png" alt="">
+<div><h2>触碰传感器 <span class="chips"><span class="chips-label">端口</span><span class="chip">3</span></span></h2><p class="lead">机器人能感觉到的按钮：它知道有没有东西在按它。</p></div></div>
+<h3>它是怎么工作的</h3><ul class="plain"><li>里面有一个开关。橙色的头被按进去时，开关接通，程序块读到“按下”。</li><li>它只有两种状态：按下或松开。</li><li>事件积木的菜单里可以选 <strong>pressed</strong>（按下）、<strong>released</strong>（松开）或 <strong>bumped</strong>（按一下再松开）。</li></ul></div>
+<div class="keep"><h3>积木</h3><div class="newblocks"><div class="newblock"><div class="newblock-img"><img class="blk" src="../assets/blocks/zh/b-touchEvent.png" width="370" height="120" alt="" loading="lazy"></div><div><p class="newblock-cat"><span class="cat" style="background:#C8509B;color:#fff">NXT</span></p><p>每次按下触碰传感器，就运行里面的积木。</p><p class="gloss"><span class="gloss-label">英文意思</span> <code>on nxt touch sensor 3 pressed</code> → 当 3 号口的触碰传感器被按下时</p></div></div><div class="newblock"><div class="newblock-img"><img class="blk" src="../assets/blocks/zh/b-touchPauseUntil.png" width="449" height="72" alt="" loading="lazy"></div><div><p class="newblock-cat"><span class="cat" style="background:#C8509B;color:#fff">NXT</span></p><p>程序停在这里，直到触碰传感器被按下。</p><p class="gloss"><span class="gloss-label">英文意思</span> <code>pause until nxt touch sensor 3 pressed</code> → 暂停，直到 3 号口的触碰传感器被按下</p></div></div></div></div>
+<div class="newblocks"><div class="newblock"><div class="newblock-img"><img class="blk" src="../assets/blocks/zh/b-touchPressed.png" width="359" height="56" alt="" loading="lazy"></div><div><p class="newblock-cat"><span class="cat" style="background:#C8509B;color:#fff">NXT</span></p><p>回答“触碰传感器现在被按着吗？”：是或否。</p><p class="gloss"><span class="gloss-label">英文意思</span> <code>nxt touch sensor 3 is pressed</code> → 3 号口的触碰传感器被按下了吗？</p></div></div></div>
+<p class="tip"><strong>小建议:</strong> 把它装在机器人前面当保险杠：撞到墙时，机器人就后退。</p>
+</section>
+<section class="device" id="light">
+<div class="keep"><div class="device-head"><img class="device-photo" src="../assets/img/nxt-light.png" alt="">
+<div><h2>光线传感器 <span class="chips"><span class="chips-label">端口</span><span class="chip">1</span></span></h2><p class="lead">测量照到它上面的光有多少：能分出浅色和深色的表面，也能分出亮的房间和暗的房间。</p></div></div>
+<h3>它是怎么工作的</h3><ul class="plain"><li>前面有一个红色的小灯（LED）和一个光线探测器。</li><li><strong>反射光：</strong> 小灯亮着，探测器测量从下面表面反射回来的光。白色反射得多（数字大），黑色反射得少（数字小）。</li><li><strong>环境光：</strong> 小灯关着，探测器测量房间里的光。</li><li>数值从 0 到 100。测反射光时，让传感器离表面大约 1 厘米。</li></ul></div>
+<div class="keep"><h3>积木</h3><div class="newblocks"><div class="newblock"><div class="newblock-img"><img class="blk" src="../assets/blocks/zh/b-light.png" width="339" height="56" alt="" loading="lazy"></div><div><p class="newblock-cat"><span class="cat" style="background:#C8509B;color:#fff">NXT</span></p><p>光线传感器看到的亮度：0 很暗，100 很亮。白纸数值高，黑纸数值低。</p><p class="gloss"><span class="gloss-label">英文意思</span> <code>nxt light sensor 1 反射光</code> → 1 号口的光线传感器测到的亮度（反射光）</p></div></div></div></div>
+<div class="newblocks"></div>
+<p class="tip"><strong>小建议:</strong> 做巡线程序以前，先读白色和黑色上的数值，用两者中间的数字做界限。</p>
+</section>
+<section class="device" id="sound">
+<div class="keep"><div class="device-head"><img class="device-photo" src="../assets/img/nxt-sound.png" alt="">
+<div><h2>声音传感器 <span class="chips"><span class="chips-label">端口</span><span class="chip">4</span></span></h2><p class="lead">测量周围的声音有多响：拍手、说话、音乐。</p></div></div>
+<h3>它是怎么工作的</h3><ul class="plain"><li>里面是一个麦克风。它只测量音量，听不懂说的话，也分不出音高。</li><li>数值从 0 到 100：安静的房间数字很小，在旁边拍手数字很大。</li><li><strong>dB</strong> 测量所有的声音；<strong>dBA</strong> 像人的耳朵一样测量，对很低和很高的声音不太敏感。</li></ul></div>
+<div class="keep"><h3>积木</h3><div class="newblocks"><div class="newblock"><div class="newblock-img"><img class="blk" src="../assets/blocks/zh/b-sound.png" width="422" height="56" alt="" loading="lazy"></div><div><p class="newblock-cat"><span class="cat" style="background:#C8509B;color:#fff">NXT</span></p><p>声音传感器听到的音量：0 很安静，100 很响。</p><p class="gloss"><span class="gloss-label">英文意思</span> <code>nxt sound sensor 4 sound level dBA</code> → 4 号口的声音传感器测到的音量（dBA）</p></div></div></div></div>
+<div class="newblocks"></div>
+<p class="tip"><strong>小建议:</strong> 拍手声很短：在 <strong>无限循环</strong> 里经常读取声音，和一个界限比较，比如大于 50。</p>
+</section>
+<section class="device" id="ultrasonic">
+<div class="keep"><div class="device-head"><img class="device-photo" src="../assets/img/nxt-ultrasonic.png" alt="">
+<div><h2>超声波传感器 <span class="chips"><span class="chips-label">端口</span><span class="chip">2</span></span></h2><p class="lead">测量前面的东西有多远，单位是厘米。</p></div></div>
+<h3>它是怎么工作的</h3><ul class="plain"><li>一只“眼睛”发出很高的声音（超声波），人听不见；另一只“眼睛”听回声。</li><li>程序块算出回声回来用了多长时间：时间越长，东西越远。蝙蝠和海豚也是这样找路的。</li><li>距离从 0 到 255 厘米；255 表示前面什么也没有。硬的、平的、正对着它的东西测得最准；软的（靠垫、衣服）、很小的或者斜着的东西回声很弱。</li><li>事件菜单里：<strong>物体靠近</strong> 表示东西在 20 厘米以内（可以用 <strong>设置 NXT 超声波 … 物体靠近 为 20</strong> 积木改）；<strong>检测到物体</strong> 表示距离变了，前面有东西在动。</li></ul></div>
+<div class="keep"><h3>积木</h3><div class="newblocks"><div class="newblock"><div class="newblock-img"><img class="blk" src="../assets/blocks/zh/b-distance.png" width="229" height="56" alt="" loading="lazy"></div><div><p class="newblock-cat"><span class="cat" style="background:#C8509B;color:#fff">NXT</span></p><p>超声波传感器测到的距离，单位是厘米（0–255，255 表示前面什么也没有）。</p></div></div><div class="newblock"><div class="newblock-img"><img class="blk" src="../assets/blocks/zh/b-usEvent.png" width="337" height="120" alt="" loading="lazy"></div><div><p class="newblock-cat"><span class="cat" style="background:#C8509B;color:#fff">NXT</span></p><p>东西靠近（20 厘米以内）或者前面有东西移动时，运行里面的积木。</p></div></div></div></div>
+<div class="newblocks"><div class="newblock"><div class="newblock-img"><img class="blk" src="../assets/blocks/zh/b-usPauseUntil.png" width="361" height="72" alt="" loading="lazy"></div><div><p class="newblock-cat"><span class="cat" style="background:#C8509B;color:#fff">NXT</span></p><p>程序停在这里，直到有东西靠近。</p></div></div><div class="newblock"><div class="newblock-img"><img class="blk" src="../assets/blocks/zh/b-usSetThreshold.png" width="403" height="72" alt="" loading="lazy"></div><div><p class="newblock-cat"><span class="cat" style="background:#C8509B;color:#fff">NXT</span></p><p>改变“靠近”的距离，单位是厘米。</p></div></div></div>
+<p class="tip"><strong>小建议:</strong> 要在墙前停下：在 <strong>无限循环</strong> 里比较 <strong>距离 &lt; 20</strong>，或者用 <strong>暂停直到 NXT 超声波 … 物体靠近</strong>。</p>
+</section>
+</article>
+</main>
+<footer class="bottom">
+  <div class="wrap">
+    <p>LEGO® 和 MINDSTORMS® 是乐高集团的商标，乐高集团与本项目无关。设备图片来自 Pybricks 文档（MIT 许可）。</p>
+    <p><a href="https://github.com/faustinopalma/mindstorms-vicky">github.com/faustinopalma/mindstorms-vicky</a></p>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

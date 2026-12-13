@@ -2,7 +2,7 @@
 
 Usage (from the repository root, global Python with Playwright and Microsoft Edge):
     python site\\render_blocks.py                 # every language, every picture
-    python site\\render_blocks.py en --only L01   # one language, ids starting with L01
+    python site\\render_blocks.py en --only l01,b-tank   # one language, ids starting with l01 or b-tank
 
 For each language the script opens brickcode.org in Edge with a fresh profile, creates a project,
 adds the extension of this repository, converts every snippet of lessons.RENDER from JavaScript to
@@ -149,6 +149,28 @@ def setup(page, lang):
     time.sleep(2)
 
 
+def scale_of(page):
+    return page.evaluate("() => window.devicePixelRatio")
+
+
+def numbered(img, spots, s):
+    draw = ImageDraw.Draw(img)
+    try:
+        font = ImageFont.truetype("arialbd.ttf", int(22 * s))
+    except OSError:
+        font = ImageFont.load_default()
+    r = 17 * s
+    for n, cx, cy in spots:
+        cx, cy = cx * s, cy * s
+        draw.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(230, 40, 60), outline="white", width=int(3 * s))
+        draw.text((cx, cy), str(n), fill="white", font=font, anchor="mm")
+
+
+def frame(img, box, s):
+    x0, y0, x1, y1 = (v * s for v in box)
+    ImageDraw.Draw(img).rounded_rectangle([x0, y0, x1, y1], radius=int(6 * s), outline=(230, 40, 60), width=int(3 * s))
+
+
 def annotate_editor(page, lang, path):
     """Screenshot of the editor with numbered markers on its main parts."""
     set_code(page, "brick.showLargeString(\"Hello\", 1)\nmusic.playTone(Note.C, music.beat(BeatFraction.Whole))\n")
@@ -166,11 +188,6 @@ def annotate_editor(page, lang, path):
     }""")
     page.screenshot(path=str(path))
     img = Image.open(path).convert("RGB")
-    draw = ImageDraw.Draw(img)
-    try:
-        font = ImageFont.truetype("arialbd.ttf", 22)
-    except OSError:
-        font = ImageFont.load_default()
     spots = []
     for i, b in enumerate(boxes):
         if not b:
@@ -188,18 +205,89 @@ def annotate_editor(page, lang, path):
         else:           # Blocks / JavaScript switch
             cx, cy = x + w + 4, y + h / 2
         spots.append((i + 1, cx, cy))
-    for n, cx, cy in spots:
-        r = 17
-        draw.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(230, 40, 60), outline="white", width=3)
-        draw.text((cx, cy), str(n), fill="white", font=font, anchor="mm")
+    numbered(img, spots, scale_of(page))
     img.save(path)
+
+
+GEAR = "Array.from(document.querySelectorAll('i.icon')).find(i => /setting/.test(i.className) && i.offsetParent).closest('button, .item')"
+ZH_LEAF = ("Array.from(document.querySelectorAll('*')).find(e => e.children.length == 0 "
+           "&& /^(中文\\s*[(（]简体[)）]|Chinese \\(Simplified\\))$/.test(e.textContent.trim()) && e.getBoundingClientRect().width > 0)")
+RECT = "const r = e => { const b = e.getBoundingClientRect(); return [b.x, b.y, b.right, b.bottom]; };"
+
+
+def zh_example_shots(page, out):
+    """Two lesson programs in the Chinese editor, with the toolbox."""
+    from lessons import LESSONS
+    progs = {p["id"]: p for x in LESSONS for p in x["programs"]}
+    for name, pid in [("zh-example-1", "l07"), ("zh-example-2", "l08")]:
+        set_code(page, strip_comments(progs[pid]["code"]))
+        page.evaluate("""() => { const ws = pxt.blocks.requireBlockly().getMainWorkspace();
+            ws.getTopBlocks(true).forEach(b => { const xy = b.getRelativeToSurfaceXY(); b.moveBy(20 - xy.x, 20 - xy.y); });
+            ws.scroll(0, 0); }""")
+        page.mouse.click(5, 300)
+        time.sleep(2)
+        box = page.evaluate("""() => {
+            const r = e => e.getBoundingClientRect();
+            const tb = r(document.querySelector('.blocklyToolbox, .blocklyToolboxDiv'));
+            const ws = r(document.querySelector('.blocklyMainBackground'));
+            const bl = Array.from(document.querySelectorAll('.blocklyBlockCanvas > g')).map(r);
+            const right = Math.max(...bl.map(b => b.right)), bottom = Math.max(...bl.map(b => b.bottom));
+            return [tb.x, tb.y, Math.min(ws.right, right + 40), Math.min(ws.bottom, Math.max(bottom + 30, tb.y + 420))];
+        }""")
+        x0, y0, x1, y1 = box
+        page.screenshot(path=str(out / f"{name}.png"), clip={"x": x0, "y": y0, "width": x1 - x0, "height": y1 - y0})
+        print("zh", name)
+
+
+def language_shots(page, out):
+    """From the English editor: the settings menu with Language, then the language list with 简体中文."""
+    s = scale_of(page)
+    page.evaluate(f"() => {GEAR}.click()")
+    time.sleep(1.5)
+    info = page.evaluate(f"""() => {{ {RECT}
+        const items = Array.from(document.querySelectorAll('.common-menu-dropdown-item')).filter(e => e.offsetParent);
+        const lang = items.find(i => /^(Language|语言)$/.test(i.innerText.trim()));
+        const boxes = items.map(r);
+        return {{gear: r({GEAR}), lang: r(lang),
+                 menu: [Math.min(...boxes.map(b => b[0])), Math.min(...boxes.map(b => b[1])),
+                        Math.max(...boxes.map(b => b[2])), Math.max(...boxes.map(b => b[3]))]}}; }}""")
+    f = out / "zh-language-1.png"
+    page.screenshot(path=str(f))
+    img = Image.open(f).convert("RGB")
+    frame(img, info["gear"], s)
+    frame(img, info["lang"], s)
+    numbered(img, [(1, (info["gear"][0] + info["gear"][2]) / 2, info["gear"][3] + 22),
+                   (2, info["lang"][0] - 22, (info["lang"][1] + info["lang"][3]) / 2)], s)
+    m = info["menu"]
+    img.crop((int((m[0] - 50) * s), 0, int(min(info["gear"][2] + 4, img.width / s) * s), int((m[3] + 10) * s))).save(f)
+    print("zh zh-language-1")
+    page.evaluate("() => Array.from(document.querySelectorAll('.common-menu-dropdown-item')).find(i => /^(Language|语言)$/.test(i.innerText.trim())).click()")
+    page.wait_for_function(f"() => !!({ZH_LEAF})", timeout=30000)
+    page.mouse.move(1395, 855)
+    time.sleep(1.5)
+    info = page.evaluate(f"""() => {{ {RECT}
+        const zh = {ZH_LEAF};
+        let card = zh; while (card.parentElement && card.getBoundingClientRect().width < 200) card = card.parentElement;
+        while (card.parentElement && card.getBoundingClientRect().height < 60) card = card.parentElement;
+        const dlg = zh.closest('.modal, [role=dialog]') || card.parentElement.parentElement;
+        return {{zh: r(card), dlg: r(dlg)}}; }}""")
+    f = out / "zh-language-2.png"
+    page.screenshot(path=str(f))
+    img = Image.open(f).convert("RGB")
+    frame(img, [v + d for v, d in zip(info["zh"], (-3, -3, 3, 3))], s)
+    numbered(img, [(3, info["zh"][0] - 4, info["zh"][1] - 4)], s)
+    d = info["dlg"]
+    img.crop((int(d[0] * s), int(d[1] * s), int(d[2] * s), int(d[3] * s))).save(f)
+    print("zh zh-language-2")
+    page.keyboard.press("Escape")
+    time.sleep(1)
 
 
 def render_lang(pw, lang, only):
     profile = WORK / f"profile-{lang}"
     shutil.rmtree(profile, ignore_errors=True)
     ctx = pw.chromium.launch_persistent_context(str(profile), channel="msedge", headless=False,
-                                                viewport={"width": 1400, "height": 860})
+                                                viewport={"width": 1400, "height": 860}, device_scale_factor=2)
     page = ctx.pages[0] if ctx.pages else ctx.new_page()
     out = OUT / lang
     out.mkdir(parents=True, exist_ok=True)
@@ -210,11 +298,16 @@ def render_lang(pw, lang, only):
         except Exception:
             page.screenshot(path=str(WORK / f"setup-failed-{lang}.png"))
             raise
-        if not only or "editor".startswith(only) or only.startswith("editor"):
+        if not only or "editor" in only:
             annotate_editor(page, lang, out / "editor.png")
             print(lang, "editor.png")
+        if not only or any(o.startswith("zh-") for o in only):
+            if lang == "zh":
+                zh_example_shots(page, out)
+            else:
+                language_shots(page, OUT / "zh")
         for item in RENDER:
-            if only and not item["id"].startswith(only):
+            if only and not item["id"].startswith(tuple(only)):
                 continue
             uri = "ERROR not converted"
             for attempt in range(3):
@@ -239,10 +332,10 @@ def render_lang(pw, lang, only):
 
 def main():
     args = [a for a in sys.argv[1:]]
-    only = ""
+    only = []
     if "--only" in args:
         i = args.index("--only")
-        only = args[i + 1]
+        only = args[i + 1].split(",")
         del args[i:i + 2]
     langs = args or ["zh", "en"]
     failed = {}
